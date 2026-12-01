@@ -1,0 +1,172 @@
+{
+  "note": "Threshold-free evaluation on Taglish test predictions. No threshold tuned; nothing fitted on Taglish.",
+  "label_convention": {
+    "not_credible_positive": 0,
+    "credible_negative": 1
+  },
+  "score_definition": "P(not credible) = 1 - prob_credible",
+  "predictions_dir": "E:\\repos\\tsektxt-model-training\\data\\external\\taglish_final",
+  "n": 152,
+  "n_not_credible": 34,
+  "n_credible": 118,
+  "base_rate_not_credible": 0.2236842105263158,
+  "resamples": 2000,
+  "seed": 42,
+  "min_class_for_route_auc": 30,
+  "per_model": {
+    "roberta-tagalog": {
+      "n": 152,
+      "n_not_credible": 34,
+      "n_credible": 118,
+      "roc_auc": 0.6465603190428714,
+      "roc_auc_ci95": [
+        0.5362771672771672,
+        0.7478076791272007
+      ],
+      "pr_auc": 0.3611380590918374,
+      "pr_auc_ci95": [
+        0.24221781133478887,
+        0.5355969467395277
+      ],
+      "precision_at_10": 0.5,
+      "tp_at_10": 5,
+      "precision_at_20": 0.5,
+      "tp_at_20": 10
+    },
+    "mbert": {
+      "n": 152,
+      "n_not_credible": 34,
+      "n_credible": 118,
+      "roc_auc": 0.6779661016949152,
+      "roc_auc_ci95": [
+        0.5599261522790935,
+        0.7871892102593644
+      ],
+      "pr_auc": 0.4178710019364977,
+      "pr_auc_ci95": [
+        0.28741880065991154,
+        0.590443896718725
+      ],
+      "precision_at_10": 0.4,
+      "tp_at_10": 4,
+      "precision_at_20": 0.5,
+      "tp_at_20": 10
+    },
+    "xlmr": {
+      "n": 152,
+      "n_not_credible": 34,
+      "n_credible": 118,
+      "roc_auc": 0.6328514456630111,
+      "roc_auc_ci95": [
+        0.5196138649425287,
+        0.7398920058413416
+      ],
+      "pr_auc": 0.3244861653742784,
+      "pr_auc_ci95": [
+        0.2192614782985217,
+        0.4924017621915071
+      ],
+      "precision_at_10": 0.4,
+      "tp_at_10": 4,
+      "precision_at_20": 0.3,
+      "tp_at_20": 6
+    },
+    "baseline-tfidf": {
+      "n": 152,
+      "n_not_credible": 34,
+      "n_credible": 118,
+      "roc_auc": 0.5014955134596212,
+      "roc_auc_ci95": [
+        0.38447673784630304,
+        0.6205793517356577
+      ],
+      "pr_auc": 0.26328755397882375,
+      "pr_auc_ci95": [
+        0.1718564201966169,
+        0.41029911805468827
+      ],
+      "precision_at_10": 0.3,
+      "tp_at_10": 3,
+      "precision_at_20": 0.3,
+      "tp_at_20": 6
+    }
+  },
+  "paired_roc_auc_difference": {
+    "roberta-tagalog minus mbert": {
+      "observed_roc_auc_diff": -0.03140578265204386,
+      "bootstrap_mean_diff": -0.03306904374241431,
+      "roc_auc_diff_ci95": [
+        -0.14358782938956877,
+        0.07248505522214528
+      ],
+      "ci_excludes_zero": false
+    },
+    "roberta-tagalog minus xlmr": {
+      "observed_roc_auc_diff": 0.013708873379860265,
+      "bootstrap_mean_diff": 0.012030789599320208,
+      "roc_auc_diff_ci95": [
+        -0.0743758652094717,
+        0.09917837386220815
+      ],
+      "ci_excludes_zero": false
+    },
+    "roberta-tagalog minus baseline-tfidf": {
+      "observed_roc_auc_diff": 0.1450648055832502,
+      "bootstrap_mean_diff": 0.14448609064319065,
+      "roc_auc_diff_ci95": [
+        0.006810644138009844,
+        0.2780884967398597
+      ],
+      "ci_excludes_zero": true
+    },
+    "mbert minus xlmr": {
+      "observed_roc_auc_diff": 0.04511465603190412,
+      "bootstrap_mean_diff": 0.045099833341734515,
+      "roc_auc_diff_ci95": [
+        -0.06470629007198672,
+        0.15356406953407986
+      ],
+      "ci_excludes_zero": false
+    },
+    "mbert minus baseline-tfidf": {
+      "observed_roc_auc_diff": 0.17647058823529405,
+      "bootstrap_mean_diff": 0.177555134385605,
+      "roc_auc_diff_ci95": [
+        0.035930328097147905,
+        0.32518127364438815
+      ],
+      "ci_excludes_zero": true
+    },
+    "xlmr minus baseline-tfidf": {
+      "observed_roc_auc_diff": 0.13135593220338992,
+      "bootstrap_mean_diff": 0.13245530104387046,
+      "roc_auc_diff_ci95": [
+        -0.009552983889267135,
+        0.2722094645026667
+      ],
+      "ci_excludes_zero": false
+    }
+  },
+  "within_route": {
+    "with_factcheck_link": {
+      "route": "with_factcheck_link",
+      "status": "not enough data",
+      "reason": "smaller class has 29 posts (< 30 required)",
+      "n": 62,
+      "n_not_credible": 33,
+      "n_credible": 29,
+      "roc_auc": "not enough data",
+      "pr_auc": "not enough data"
+    },
+    "without_factcheck_link": {
+      "route": "without_factcheck_link",
+      "status": "not enough data",
+      "reason": "smaller class has 1 posts (< 30 required)",
+      "n": 90,
+      "n_not_credible": 1,
+      "n_credible": 89,
+      "roc_auc": "not enough data",
+      "pr_auc": "not enough data"
+    }
+  }
+}

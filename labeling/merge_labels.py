@@ -51,6 +51,19 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def read_many(paths):
+    """Concatenate annotator files (one per pair). The same post in two files is an error, never a silent overwrite."""
+    rows, seen = [], {}
+    for path in paths:
+        for r in read_csv(path):
+            pid = (r.get("post_id") or "").strip()
+            if pid in seen and seen[pid] != str(path):
+                raise ValueError(f"Post {pid!r} is in both {seen[pid]} and {path}; one annotator column takes one label")
+            seen[pid] = str(path)
+            rows.append(r)
+    return rows
+
+
 def write_csv(path, fieldnames, rows):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
@@ -203,15 +216,15 @@ def merge_labels(batch_rows, a1_rows, a2_rows, tiebreak_rows=None):
 def main():
     ap = argparse.ArgumentParser(description="Merge annotator CSVs into annotated.csv and disagreements.csv.")
     ap.add_argument("--batch", required=True, help="Path to batch.csv")
-    ap.add_argument("--a1", required=True, help="Path to Annotator 1 exported CSV")
-    ap.add_argument("--a2", required=True, help="Path to Annotator 2 exported CSV")
+    ap.add_argument("--a1", required=True, nargs="+", help="Annotator 1 CSV(s); one per pair if there are two pairs")
+    ap.add_argument("--a2", required=True, nargs="+", help="Annotator 2 CSV(s); one per pair if there are two pairs")
     ap.add_argument("--tiebreak", default=None, help="Optional tiebreak CSV filled by third person")
     ap.add_argument("--out-dir", default="data/external/labeling", help="Output directory")
     args = ap.parse_args()
 
     batch_rows = read_csv(args.batch)
-    a1_rows = read_csv(args.a1)
-    a2_rows = read_csv(args.a2)
+    a1_rows = read_many(args.a1)
+    a2_rows = read_many(args.a2)
     tb_rows = read_csv(args.tiebreak) if args.tiebreak else None
 
     annotated, disagreements, stats = merge_labels(batch_rows, a1_rows, a2_rows, tb_rows)

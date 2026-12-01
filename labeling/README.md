@@ -11,6 +11,9 @@ Labels: **1 = Credible**, **0 = Not credible** (not credible is the positive cla
 ## 2. How to label each post
 1. Click **Open post** and check that the text on the page matches the real post and was posted during **Feb 8 – May 9, 2022**.
    - If the post is gone, the text differs, or it is outside Feb 8 – May 9, 2022 -> click **Skip** and choose the matching reason.
+   - Many texts under a "Where to look" link are **quotes taken from the fact-check** (words said in a video or image), sometimes with an English translation in brackets. If the post contains that statement, it **matches**; ignore the bracketed translation and do not skip for it.
+   - Another language (for example Ilocano or Cebuano) -> **Skip** (`unsure`) and write `other language` in the note.
+   - A **Skip by either annotator removes the post** from the test set.
 2. Decide **1 = Credible**, **0 = Not credible**, or **Skip** using the rules below.
 3. For **1** or **0**, paste a real **Evidence URL** (starting with `http`, e.g., fact-check article, COMELEC page, or independent news report). A label does **not** count until an evidence URL is entered.
 4. **Unsure?** Click **Skip** and choose `unsure`. Never guess.
@@ -32,6 +35,8 @@ Labels: **1 = Credible**, **0 = Not credible** (not credible is the positive cla
 ## 5. Saving, exporting, and sending your file
 - Your browser autosaves as you go, **but always click `Export CSV` at the end of every session** (`labels_a1.csv` or `labels_a2.csv`) and send the exported file to the coordinator.
 - To continue on another computer, open `labeler.html`, select your annotator number, and click **Import CSV**.
+
+- **With four annotators (two pairs):** pair A takes posts 1–110 and pair B takes 111–220. Each pair has its own Annotator 1 and 2, and settles the **other** pair's disagreements. The coordinator lists both files after `--a1` (and after `--a2`).
 
 ## 6. Third-person tiebreak
 - A **third person** (neither Annotator 1 nor Annotator 2) opens `disagreements.csv` (only rows where Annotator 1 and Annotator 2 gave different `0`/`1` labels), reads both evidence links and notes, fills `final_label` (`0` or `1`), `label_source` (evidence URL), and `decided_by`, and returns the file.

@@ -1,0 +1,151 @@
+{
+  "line": "line_c_training_association",
+  "label": "predicts the source-based label on formal news",
+  "frozen_date": "2026-12-01",
+  "input_csv": "E:\\repos\\tsektxt-model-training\\data\\processed\\train.csv",
+  "n_rows": 17746,
+  "label_counts": {
+    "0_not_credible": 6348,
+    "1_credible": 11398
+  },
+  "target_positive_class": "0_not_credible",
+  "model": "L2 LogisticRegression (C=1.0, StandardScaler inside folds)",
+  "cv_folds": 5,
+  "n_perm_repeats": 10,
+  "seed": 42,
+  "cv_roc_auc_mean": 0.773741,
+  "cv_roc_auc_sd": 0.011264,
+  "oof_roc_auc": 0.773707,
+  "cv_accuracy_mean": 0.742928,
+  "majority_class_accuracy": 0.642286,
+  "runtime_seconds": 44.822,
+  "notes": [
+    "Predicts the source-based label on formal news (training split).",
+    "Labels in the training corpus follow the source website/outlet reputation, not claim truth.",
+    "Single seed; cross-validated association, not cause."
+  ],
+  "ranked_order": [
+    "tagalog_function",
+    "numbers_dates",
+    "hearsay_attribution",
+    "candidate_names",
+    "links_tags",
+    "news_outlets",
+    "emphasis",
+    "english_function",
+    "accusation_verdict",
+    "election_terms"
+  ],
+  "categories": {
+    "candidate_names": {
+      "category": "candidate_names",
+      "n_present": 7292,
+      "presence_share": 0.41091,
+      "mean_rate": 0.006267,
+      "mean_auc_drop": 0.030736,
+      "sd_auc_drop_across_folds": 0.002743,
+      "std_coef_presence": -0.317945,
+      "std_coef_rate": 0.515227,
+      "rank": 4
+    },
+    "election_terms": {
+      "category": "election_terms",
+      "n_present": 4013,
+      "presence_share": 0.226135,
+      "mean_rate": 0.001813,
+      "mean_auc_drop": 5.6e-05,
+      "sd_auc_drop_across_folds": 0.000216,
+      "std_coef_presence": 0.009914,
+      "std_coef_rate": 0.014529,
+      "rank": 10
+    },
+    "news_outlets": {
+      "category": "news_outlets",
+      "n_present": 3099,
+      "presence_share": 0.174631,
+      "mean_rate": 0.001125,
+      "mean_auc_drop": 0.010797,
+      "sd_auc_drop_across_folds": 0.001896,
+      "std_coef_presence": -0.269618,
+      "std_coef_rate": 0.226868,
+      "rank": 6
+    },
+    "hearsay_attribution": {
+      "category": "hearsay_attribution",
+      "n_present": 4826,
+      "presence_share": 0.271949,
+      "mean_rate": 0.001761,
+      "mean_auc_drop": 0.042879,
+      "sd_auc_drop_across_folds": 0.00869,
+      "std_coef_presence": -0.217898,
+      "std_coef_rate": -0.404081,
+      "rank": 3
+    },
+    "accusation_verdict": {
+      "category": "accusation_verdict",
+      "n_present": 1029,
+      "presence_share": 0.057985,
+      "mean_rate": 0.000358,
+      "mean_auc_drop": 0.002894,
+      "sd_auc_drop_across_folds": 0.001123,
+      "std_coef_presence": 0.111593,
+      "std_coef_rate": 0.004256,
+      "rank": 9
+    },
+    "numbers_dates": {
+      "category": "numbers_dates",
+      "n_present": 14558,
+      "presence_share": 0.820354,
+      "mean_rate": 0.018188,
+      "mean_auc_drop": 0.067756,
+      "sd_auc_drop_across_folds": 0.004567,
+      "std_coef_presence": -0.414186,
+      "std_coef_rate": -0.189954,
+      "rank": 2
+    },
+    "emphasis": {
+      "category": "emphasis",
+      "n_present": 12691,
+      "presence_share": 0.715147,
+      "mean_rate": 0.011661,
+      "mean_auc_drop": 0.009402,
+      "sd_auc_drop_across_folds": 0.001364,
+      "std_coef_presence": -0.175858,
+      "std_coef_rate": -0.055785,
+      "rank": 7
+    },
+    "links_tags": {
+      "category": "links_tags",
+      "n_present": 424,
+      "presence_share": 0.023893,
+      "mean_rate": 0.000148,
+      "mean_auc_drop": 0.017163,
+      "sd_auc_drop_across_folds": 0.001721,
+      "std_coef_presence": 0.272739,
+      "std_coef_rate": 0.002271,
+      "rank": 5
+    },
+    "english_function": {
+      "category": "english_function",
+      "n_present": 17560,
+      "presence_share": 0.989519,
+      "mean_rate": 0.284469,
+      "mean_auc_drop": 0.007479,
+      "sd_auc_drop_across_folds": 0.001222,
+      "std_coef_presence": -0.12985,
+      "std_coef_rate": 0.20816,
+      "rank": 8
+    },
+    "tagalog_function": {
+      "category": "tagalog_function",
+      "n_present": 13687,
+      "presence_share": 0.771272,
+      "mean_rate": 0.047751,
+      "mean_auc_drop": 0.088373,
+      "sd_auc_drop_across_folds": 0.00418,
+      "std_coef_presence": -0.245265,
+      "std_coef_rate": 0.736323,
+      "rank": 1
+    }
+  }
+}

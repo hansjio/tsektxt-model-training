@@ -1,0 +1,157 @@
+{
+  "stages": {
+    "all_merged_candidates": {
+      "n": 895,
+      "duplicates_merged_before": 224,
+      "rejected_before_merge": {
+        "factcheck_date_outside_window": 86,
+        "not_a_recognised_post_link": 13,
+        "share_button_not_a_post": 1,
+        "page_or_profile_not_a_post": 34
+      }
+    },
+    "with_text": {
+      "n": 834,
+      "dropped_no_text": 61
+    },
+    "screening_csv": {
+      "n_usable": 718,
+      "ready": 614,
+      "check": 104,
+      "dropped": 177,
+      "drop_reasons_multi_tag": {
+        "under_5_words": 27,
+        "duplicate": 70,
+        "no_text": 61,
+        "outside_window": 9,
+        "post_by_factchecker": 66
+      },
+      "check_reasons_multi_tag": {
+        "no_election_terms_found": 102,
+        "post_date_unknown": 3
+      }
+    },
+    "annotation_tab_import": {
+      "n_in_tab": 825,
+      "left_out_no_text": 61,
+      "left_out_outside_window": 9,
+      "screen": {
+        "ready": 612,
+        "check": 106,
+        "drop": 107
+      },
+      "n_usable_in_tab": 718,
+      "drop_reasons_in_tab_multi_tag": {
+        "duplicate": 68,
+        "under_5_words": 25,
+        "post_by_factchecker": 61,
+        "off_topic: AI/spam, not election": 4
+      }
+    },
+    "t05_eligible": {
+      "n": 448,
+      "rules": {
+        "screen_not_drop": true,
+        "language_check_not_english": true,
+        "min_words": 10,
+        "url_starts_with_http": true
+      },
+      "excluded_total": 377,
+      "excluded_primary_sequential": {
+        "language_english": 255,
+        "below_10_words": 15,
+        "screen_drop": 107
+      },
+      "excluded_condition_counts": {
+        "language_english": 264,
+        "below_10_words": 71,
+        "screen_drop": 107
+      },
+      "screen_breakdown": {
+        "ready": 392,
+        "check": 56
+      },
+      "has_factcheck_link": 98,
+      "no_factcheck_link": 350
+    },
+    "core_batch": {
+      "n": 220,
+      "has_factcheck_link": 98,
+      "no_factcheck_link": 122,
+      "spares_available": 228,
+      "batch_report_matches": true
+    },
+    "labeled_posts": {
+      "status": "PENDING",
+      "n": null
+    },
+    "final_taglish_test_set": {
+      "status": "PENDING",
+      "n": null
+    }
+  },
+  "discrepancies": [
+    {
+      "topic": "Usable candidates after screening (ready + check)",
+      "committed_results": {
+        "results/candidate_screening_summary.json": {
+          "rows_in": 895,
+          "drop": 177,
+          "ready": 614,
+          "check": 104,
+          "usable": 718
+        },
+        "results/length_distribution.json": {
+          "n_before": 834,
+          "n_after": 715,
+          "note": "Stale snapshot (715 after screening) created before screening was updated to 718."
+        },
+        "THESIS_INPUTS.md_sec_14": {
+          "usable": 701,
+          "ready": 607,
+          "check": 94,
+          "drop": 194,
+          "note": "Earlier 10-word screening snapshot (74 under 10 words) before screen_candidates.py reverted MIN_WORDS to 5."
+        }
+      },
+      "current_csvs": {
+        "data/external/candidate_screening.csv": {
+          "rows_in": 895,
+          "drop": 177,
+          "ready": 614,
+          "check": 104,
+          "usable": 718
+        },
+        "data/external/annotation_tab_import.csv": {
+          "rows_in_tab": 825,
+          "left_out_before_tab": 70,
+          "drop_in_tab": 107,
+          "ready": 612,
+          "check": 106,
+          "usable": 718,
+          "note": "Merges language_check.csv notes: 4 off_topic drops and 2 ready->check moves."
+        }
+      }
+    },
+    {
+      "topic": "Fact-check link counts across stages",
+      "committed_results": {
+        "results/candidate_screening_summary.json": {
+          "usable_with_factcheck_link": 199
+        },
+        "data/external/merged_for_annotation.report.json": {
+          "with_factcheck_link_all_895": 374
+        },
+        "data/external/labeling/batch_report.json": {
+          "eligible_with_factcheck_link": 98,
+          "core_with_factcheck_link": 98
+        }
+      },
+      "current_csvs": {
+        "merged_for_annotation_with_text": 313,
+        "annotation_tab_import_all_825": 304,
+        "eligible_448": 98
+      }
+    }
+  ]
+}

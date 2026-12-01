@@ -1,0 +1,163 @@
+{
+  "split": "train",
+  "matching_rule": "Whole word; capitalised or all-caps forms only; 'Sara' only when directly followed by 'Duterte' (T02 decision 4).",
+  "corpus_base_rate": {
+    "n_articles": 17746,
+    "n_not_credible": 6348,
+    "share_not_credible": 0.357714,
+    "wilson_ci95": [
+      0.350694,
+      0.364797
+    ]
+  },
+  "per_candidate": [
+    {
+      "candidate": "marcos",
+      "aliases": [
+        "marcos",
+        "bongbong",
+        "bbm"
+      ],
+      "n_articles": 1247,
+      "n_not_credible": 462,
+      "n_credible": 785,
+      "share_not_credible": 0.370489,
+      "wilson_ci95": [
+        0.344121,
+        0.397653
+      ],
+      "diff_from_corpus_base_pp": 1.28
+    },
+    {
+      "candidate": "robredo",
+      "aliases": [
+        "robredo",
+        "leni"
+      ],
+      "n_articles": 936,
+      "n_not_credible": 507,
+      "n_credible": 429,
+      "share_not_credible": 0.541667,
+      "wilson_ci95": [
+        0.509641,
+        0.573352
+      ],
+      "diff_from_corpus_base_pp": 18.4
+    },
+    {
+      "candidate": "duterte",
+      "aliases": [
+        "duterte",
+        "digong",
+        "rodrigo",
+        "Sara Duterte"
+      ],
+      "n_articles": 5959,
+      "n_not_credible": 1933,
+      "n_credible": 4026,
+      "share_not_credible": 0.324383,
+      "wilson_ci95": [
+        0.312614,
+        0.336379
+      ],
+      "diff_from_corpus_base_pp": -3.33
+    },
+    {
+      "candidate": "pacquiao",
+      "aliases": [
+        "pacquiao"
+      ],
+      "n_articles": 335,
+      "n_not_credible": 223,
+      "n_credible": 112,
+      "share_not_credible": 0.665672,
+      "wilson_ci95": [
+        0.613528,
+        0.714059
+      ],
+      "diff_from_corpus_base_pp": 30.8
+    },
+    {
+      "candidate": "moreno",
+      "aliases": [
+        "moreno",
+        "isko"
+      ],
+      "n_articles": 57,
+      "n_not_credible": 17,
+      "n_credible": 40,
+      "share_not_credible": 0.298246,
+      "wilson_ci95": [
+        0.195326,
+        0.426643
+      ],
+      "diff_from_corpus_base_pp": -5.95
+    },
+    {
+      "candidate": "lacson",
+      "aliases": [
+        "lacson"
+      ],
+      "n_articles": 372,
+      "n_not_credible": 44,
+      "n_credible": 328,
+      "share_not_credible": 0.11828,
+      "wilson_ci95": [
+        0.0893,
+        0.155062
+      ],
+      "diff_from_corpus_base_pp": -23.94
+    },
+    {
+      "candidate": "sotto",
+      "aliases": [
+        "sotto"
+      ],
+      "n_articles": 285,
+      "n_not_credible": 72,
+      "n_credible": 213,
+      "share_not_credible": 0.252632,
+      "wilson_ci95": [
+        0.205703,
+        0.30614
+      ],
+      "diff_from_corpus_base_pp": -10.51
+    },
+    {
+      "candidate": "pangilinan",
+      "aliases": [
+        "pangilinan",
+        "kiko"
+      ],
+      "n_articles": 325,
+      "n_not_credible": 85,
+      "n_credible": 240,
+      "share_not_credible": 0.261538,
+      "wilson_ci95": [
+        0.216743,
+        0.311905
+      ],
+      "diff_from_corpus_base_pp": -9.62
+    }
+  ],
+  "any_candidate_by_label": {
+    "not_credible_0": {
+      "n_articles": 6348,
+      "n_mentioning_any_candidate": 2511,
+      "share_mentioning_any_candidate": 0.395558,
+      "wilson_ci95": [
+        0.383596,
+        0.407646
+      ]
+    },
+    "credible_1": {
+      "n_articles": 11398,
+      "n_mentioning_any_candidate": 4781,
+      "share_mentioning_any_candidate": 0.41946,
+      "wilson_ci95": [
+        0.410429,
+        0.428545
+      ]
+    }
+  }
+}

@@ -10,7 +10,7 @@ import argparse, json
 from pathlib import Path
 import pandas as pd, torch, yaml
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-from train import metrics_from
+from eval_metrics import metrics_from
 from calibrate import calibrate_p_credible, load_temperature
 
 

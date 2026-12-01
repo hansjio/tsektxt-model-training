@@ -120,6 +120,28 @@ def format_notes(r1, r2, tb):
     return "; ".join(parts)
 
 
+def apply_removals(rows, removal_rows):
+    """Delete passages the fact-checker added (translations, [sic]) from the merged text. batch.csv is never changed.
+
+    removal_rows have post_id and remove_text. A passage that is not found is an error, so nothing is skipped silently.
+    Returns the number of passages removed.
+    """
+    by_id = {(r.get("post_id") or "").strip(): r for r in rows}
+    done = 0
+    for item in removal_rows:
+        row, passage = by_id.get((item.get("post_id") or "").strip()), item.get("remove_text") or ""
+        if row is None or not passage:
+            continue
+        if passage not in row["text"]:
+            raise ValueError(f"Passage to remove not found in post {row['post_id']!r}: {passage[:60]!r}")
+        text = " ".join(row["text"].replace(passage, " ").split())
+        for mark in (".", ",", "!", "?"):
+            text = text.replace(" " + mark, mark)
+        row["text"] = text
+        done += 1
+    return done
+
+
 def merge_labels(batch_rows, a1_rows, a2_rows, tiebreak_rows=None):
     """Merge batch, annotator 1, annotator 2, and optional tiebreak rows."""
     a1_map = index_annotator_rows(a1_rows, expected_annotator=1)
@@ -219,6 +241,7 @@ def main():
     ap.add_argument("--a1", required=True, nargs="+", help="Annotator 1 CSV(s); one per pair if there are two pairs")
     ap.add_argument("--a2", required=True, nargs="+", help="Annotator 2 CSV(s); one per pair if there are two pairs")
     ap.add_argument("--tiebreak", default=None, help="Optional tiebreak CSV filled by third person")
+    ap.add_argument("--removals", default=None, help="CSV (post_id, remove_text); default: text_removals.csv next to --batch, if present")
     ap.add_argument("--out-dir", default="data/external/labeling", help="Output directory")
     args = ap.parse_args()
 
@@ -228,6 +251,11 @@ def main():
     tb_rows = read_csv(args.tiebreak) if args.tiebreak else None
 
     annotated, disagreements, stats = merge_labels(batch_rows, a1_rows, a2_rows, tb_rows)
+    removals = Path(args.removals) if args.removals else Path(args.batch).with_name("text_removals.csv")
+    if removals.exists():
+        stats["added_passages_removed"] = apply_removals(annotated, read_csv(removals))
+    elif args.removals:
+        raise FileNotFoundError(removals)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

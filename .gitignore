@@ -19,3 +19,8 @@ data/external/*
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Antigravity kit (worker copies, runs, reports)
+.agy/worktrees/
+.agy/runs/
+.tmp/

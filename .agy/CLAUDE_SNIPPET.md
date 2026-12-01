@@ -1,0 +1,11 @@
+## Delegating to Antigravity (owner's rule: Claude usage is scarce, Antigravity's is large)
+
+Claude is the lead: it decides what is done and in what order, writes task files, checks what comes back, and merges. Antigravity workers (Gemini, run by `.agy\start_task.ps1`) do the work that produces a lot of text or tokens: literature searches and summaries, first drafts of sections, data cleaning and analysis scripts, figures, formatting, reference lists, proofreading passes, code. Claude keeps for itself: the thesis argument and structure, judging results, short edits, and checking.
+
+- **Task file:** `.agy/tasks/<ID>_<short_name>.md`, from `.agy/TEMPLATE.md`: the Allow line (folders, not single files), 5 to 20 numbered decisions, Must not, Acceptance. The worker finds file names and details itself. Rules every worker gets are in `.agy/COMMON.md`; keep it short.
+- **Launch:** `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .agy\start_task.ps1 -Task <ID>`. Launch several at once only if their Allow areas do not overlap. Commit the task files before launching (the worktree starts from the current branch).
+- **No waiting or polling:** after launching, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .agy\watch_tasks.ps1 -Tasks <ID1>,<ID2>` in the background and end the turn. It exits 0 when every report exists, 4 when time runs out.
+- **Check (a report is a claim):** read `.agy/worktrees/<id>/.tmp/REPORT.md` and `git diff --stat <main>...agy/<id>`. Read the full diff only where it changes the thesis's claims, numbers, data or citations. Open two or three of the cited DOIs/links and confirm they say what the text says; rerun one listed command and compare the number. Anything marked UNVERIFIED stays out until checked.
+- **Merge:** small fixes Claude makes itself in the merge; anything larger goes back once as an exact correction (`-Resume` after editing the task file). Then `git merge agy/<id>` and `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .agy\remove_task.ps1 -Task <id>`.
+- **Quota stop:** if a worker stops on Antigravity quota, the owner switches Google account in Antigravity, then `start_task.ps1 -Task <ID> -Resume`.
+- **Record AI help** in the thesis's AI-use or acknowledgement section as the university requires.

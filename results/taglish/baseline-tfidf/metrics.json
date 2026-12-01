@@ -1,0 +1,23 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "accuracy": 0.9266368656323954,
+  "precision_not_credible": 0.8751733703190014,
+  "recall_not_credible": 0.9272593681116826,
+  "f1_not_credible": 0.9004637887977167,
+  "macro_f1": 0.9211875471159102,
+  "weighted_f1": 0.9270782604322308,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      2262,
+      180
+    ],
+    [
+      99,
+      1262
+    ]
+  ],
+  "n": 3803,
+  "model": "baseline-tfidf",
+  "base_model": "TF-IDF(1-2gram)+LogReg, first 128 words"
+}

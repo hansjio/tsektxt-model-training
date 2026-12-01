@@ -1,0 +1,63 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "n": 152,
+  "alpha": 0.05,
+  "correction": "Holm over the 3 pairwise transformer tests",
+  "tests": [
+    {
+      "pair": "roberta-tagalog vs mbert",
+      "b": 10,
+      "c": 4,
+      "p": 0.1795654296875,
+      "family": true,
+      "p_holm": 0.5386962890625,
+      "significant_holm_0.05": false
+    },
+    {
+      "pair": "roberta-tagalog vs xlmr",
+      "b": 9,
+      "c": 6,
+      "p": 0.6072387695312499,
+      "family": true,
+      "p_holm": 1.0,
+      "significant_holm_0.05": false
+    },
+    {
+      "pair": "roberta-tagalog vs baseline-tfidf",
+      "b": 16,
+      "c": 13,
+      "p": 0.7103465689955667,
+      "family": false,
+      "p_holm": null,
+      "note": "descriptive, uncorrected"
+    },
+    {
+      "pair": "mbert vs xlmr",
+      "b": 4,
+      "c": 7,
+      "p": 0.548828125,
+      "family": true,
+      "p_holm": 1.0,
+      "significant_holm_0.05": false
+    },
+    {
+      "pair": "mbert vs baseline-tfidf",
+      "b": 8,
+      "c": 11,
+      "p": 0.6476058959960938,
+      "family": false,
+      "p_holm": null,
+      "note": "descriptive, uncorrected"
+    },
+    {
+      "pair": "xlmr vs baseline-tfidf",
+      "b": 11,
+      "c": 11,
+      "p": 1.0,
+      "family": false,
+      "p_holm": null,
+      "note": "descriptive, uncorrected"
+    }
+  ]
+}

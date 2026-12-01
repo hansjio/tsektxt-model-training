@@ -32,6 +32,11 @@ Labels: **1 = Credible**, **0 = Not credible** (not credible is the positive cla
 - Both **Taglish** and **Tagalog / Filipino** posts are in scope.
 - Posts that are **fully English** or unrelated to the 2022 Philippine elections -> **Skip** (`fully English` or `off topic`).
 
+## AI-assisted part (agreed with the adviser, 2026-12-01; the paper states it)
+- **Posts 1–60:** label them on your own. Do **not** open or ask about any AI suggestion for these posts.
+- **Posts 61–220:** the coordinator sends a sheet of AI suggestions with evidence links. **Both annotators** still decide independently: open the evidence, check that it says what the quote says and that it is about this post, then enter **your own** label and evidence URL in the page. Disagree freely. If the evidence does not open or does not fit, find your own or **Skip**.
+- Never copy a suggestion without opening its evidence.
+
 ## 5. Saving, exporting, and sending your file
 - Your browser autosaves as you go, **but always click `Export CSV` at the end of every session** (`labels_a1.csv` or `labels_a2.csv`) and send the exported file to the coordinator.
 - To continue on another computer, open `labeler.html`, select your annotator number, and click **Import CSV**.

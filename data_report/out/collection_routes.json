@@ -1,0 +1,181 @@
+{
+  "all_candidates_with_text": {
+    "cohort": "all_candidates_with_text",
+    "n_total": 834,
+    "routes": {
+      "with_factcheck_link": {
+        "n": 313,
+        "share_of_cohort": 0.3753,
+        "platform": {
+          "facebook": 229,
+          "x": 84
+        },
+        "source_type": {
+          "unknown": 295,
+          "public_figure_or_influencer": 14,
+          "politician_or_official": 2,
+          "news_outlet": 2
+        },
+        "missing_engagement": {
+          "reactions_missing": 267,
+          "shares_missing": 267,
+          "comments_missing": 274,
+          "any_engagement_missing": 275,
+          "all_engagement_missing": 266,
+          "share_reactions_missing": 0.853,
+          "share_all_engagement_missing": 0.8498
+        },
+        "length": {
+          "words_summary": {
+            "filled": 313,
+            "missing": 0,
+            "share_filled": 1.0,
+            "min": 2.0,
+            "q25": 11.0,
+            "median": 25.0,
+            "mean": 35.03,
+            "q75": 42.0,
+            "max": 196.0
+          },
+          "length_bins": {
+            "under_20": 118,
+            "20_39": 104,
+            "40_99": 68,
+            "100_plus": 23
+          }
+        }
+      },
+      "without_factcheck_link": {
+        "n": 521,
+        "share_of_cohort": 0.6247,
+        "platform": {
+          "x": 521
+        },
+        "source_type": {
+          "news_outlet": 218,
+          "ordinary_user": 128,
+          "public_figure_or_influencer": 86,
+          "politician_or_official": 74,
+          "page_or_group": 15
+        },
+        "missing_engagement": {
+          "reactions_missing": 56,
+          "shares_missing": 77,
+          "comments_missing": 126,
+          "any_engagement_missing": 135,
+          "all_engagement_missing": 56,
+          "share_reactions_missing": 0.1075,
+          "share_all_engagement_missing": 0.1075
+        },
+        "length": {
+          "words_summary": {
+            "filled": 521,
+            "missing": 0,
+            "share_filled": 1.0,
+            "min": 8.0,
+            "q25": 26.0,
+            "median": 34.0,
+            "mean": 32.98,
+            "q75": 41.0,
+            "max": 53.0
+          },
+          "length_bins": {
+            "under_20": 60,
+            "20_39": 298,
+            "40_99": 163,
+            "100_plus": 0
+          }
+        }
+      }
+    }
+  },
+  "eligible_subset_t05": {
+    "cohort": "eligible_subset_t05",
+    "n_total": 448,
+    "routes": {
+      "with_factcheck_link": {
+        "n": 98,
+        "share_of_cohort": 0.2188,
+        "platform": {
+          "facebook": 59,
+          "x": 39
+        },
+        "source_type": {
+          "unknown": 96,
+          "politician_or_official": 1,
+          "news_outlet": 1
+        },
+        "missing_engagement": {
+          "reactions_missing": 73,
+          "shares_missing": 73,
+          "comments_missing": 76,
+          "any_engagement_missing": 77,
+          "all_engagement_missing": 72,
+          "share_reactions_missing": 0.7449,
+          "share_all_engagement_missing": 0.7347
+        },
+        "length": {
+          "words_summary": {
+            "filled": 98,
+            "missing": 0,
+            "share_filled": 1.0,
+            "min": 10.0,
+            "q25": 21.0,
+            "median": 34.0,
+            "mean": 35.84,
+            "q75": 42.75,
+            "max": 107.0
+          },
+          "length_bins": {
+            "under_20": 23,
+            "20_39": 42,
+            "40_99": 31,
+            "100_plus": 2
+          }
+        }
+      },
+      "without_factcheck_link": {
+        "n": 350,
+        "share_of_cohort": 0.7812,
+        "platform": {
+          "x": 350
+        },
+        "source_type": {
+          "ordinary_user": 126,
+          "news_outlet": 108,
+          "politician_or_official": 58,
+          "public_figure_or_influencer": 43,
+          "page_or_group": 15
+        },
+        "missing_engagement": {
+          "reactions_missing": 6,
+          "shares_missing": 23,
+          "comments_missing": 68,
+          "any_engagement_missing": 75,
+          "all_engagement_missing": 6,
+          "share_reactions_missing": 0.0171,
+          "share_all_engagement_missing": 0.0171
+        },
+        "length": {
+          "words_summary": {
+            "filled": 350,
+            "missing": 0,
+            "share_filled": 1.0,
+            "min": 10.0,
+            "q25": 26.0,
+            "median": 34.0,
+            "mean": 32.92,
+            "q75": 40.0,
+            "max": 53.0
+          },
+          "length_bins": {
+            "under_20": 36,
+            "20_39": 209,
+            "40_99": 105,
+            "100_plus": 0
+          }
+        }
+      }
+    }
+  }
+}

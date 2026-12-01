@@ -74,26 +74,93 @@ def fig_a():
             f"Internal test set (n = {d['n_test']})", "fig_a_internal_metrics", ALL)
 
 
-def cm_axes(ax, y, p, title):
-    m = np.zeros((2, 2), int)
-    for t, q in zip(y, p): m[t, q] += 1  # labels: 0 = not credible (positive) -> row/col 0, 1 = credible -> row/col 1
-    ax.imshow(m / m.sum(1, keepdims=True), cmap="Blues", vmin=0, vmax=1)
+def _cm_plot(ax, m, title):
+    row_sums = np.maximum(m.sum(1, keepdims=True), 1)
+    shares = m / row_sums
+    ax.imshow(shares, cmap="Blues", vmin=0, vmax=1)
     for i in range(2):
         for j in range(2):
-            ax.text(j, i, f"{m[i, j]}\n({m[i, j] / m[i].sum():.1%})", ha="center", va="center", fontsize=8, color="white" if m[i, j] / m[i].sum() > .5 else "black")
+            ax.text(j, i, f"{m[i, j]}\n({shares[i, j]:.1%})", ha="center", va="center", fontsize=8, color="white" if shares[i, j] > .5 else "black")
     ax.set_xticks([0, 1]); ax.set_xticklabels(["not credible", "credible"]); ax.set_yticks([0, 1]); ax.set_yticklabels(["not credible", "credible"])
     ax.set_xlabel("predicted"); ax.set_title(title); ax.grid(False)
 
 
-def fig_b():
+def cm_axes(ax, y, p, title):
+    m = np.zeros((2, 2), int)
+    for t, q in zip(y, p): m[t, q] += 1  # labels: 0 = not credible (positive) -> row/col 0, 1 = credible -> row/col 1
+    _cm_plot(ax, m, title)
+
+
+def _external_cm(m_name):
+    """Load Taglish confusion matrix (0=not credible row/col 0, 1=credible row/col 1) from external_metrics.json or external_predictions.csv."""
+    metrics_path = RES / f"{m_name}/external_metrics.json"
+    if metrics_path.exists():
+        d = json.loads(metrics_path.read_text(encoding="utf-8"))
+        cm_key = "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible"
+        if cm_key in d:
+            [[tn, fp], [fn, tp]] = d[cm_key]
+            # Row 0 = true not credible (TP, FN); Row 1 = true credible (FP, TN)
+            return np.array([[tp, fn], [fp, tn]], dtype=int), int(d.get("n", tn + fp + fn + tp))
+    r = preds(f"{m_name}/external_predictions.csv")
+    if r:
+        m = np.zeros((2, 2), int)
+        for x in r: m[x["y_true"], x["y_pred"]] += 1
+        return m, len(r)
+    return None, None
+
+
+def _draw_cm_grid(matrices, suptitle, out_name):
     fig, axes = plt.subplots(1, 4, figsize=(W * 1.6, 2.9)); ok = 0
     for ax, m in zip(axes, ALL):
-        r = preds(f"{m}/test_predictions.csv")
-        if not r: ax.axis("off"); print(f"  (fig_b: no predictions for {m})"); continue
-        cm_axes(ax, [x["y_true"] for x in r], [x["y_pred"] for x in r], NAME[m]); ok += 1
+        mat = matrices.get(m)
+        if mat is None: ax.axis("off"); print(f"  ({out_name}: no predictions for {m})"); continue
+        _cm_plot(ax, mat, NAME[m]); ok += 1
     axes[0].set_ylabel("true")
-    if not ok: plt.close(fig); return skip("fig_b_confusion_matrices", "results/<model>/test_predictions.csv")
-    fig.suptitle("Internal test set: confusion matrices (cell = count and share of true class)", y=1.02); fig.tight_layout(); save(fig, "fig_b_confusion_matrices")
+    if not ok: plt.close(fig); return False
+    fig.suptitle(suptitle, y=1.02); fig.tight_layout(); save(fig, out_name)
+    return True
+
+
+def fig_b():
+    has_int_transformers = any((RES / f"{m}/test_predictions.csv").exists() for m in MODELS)
+    ext_cms, ext_ns = {}, []
+    for m in ALL:
+        mat, n_m = _external_cm(m)
+        if mat is not None:
+            ext_cms[m] = mat
+            ext_ns.append(n_m)
+
+    if has_int_transformers:
+        int_cms = {}
+        for m in ALL:
+            r = preds(f"{m}/test_predictions.csv")
+            if r:
+                mat = np.zeros((2, 2), int)
+                for x in r: mat[x["y_true"], x["y_pred"]] += 1
+                int_cms[m] = mat
+        if not _draw_cm_grid(int_cms, "Internal test set: confusion matrices (cell = count and share of true class)", "fig_b_confusion_matrices"):
+            return skip("fig_b_confusion_matrices", "results/<model>/test_predictions.csv")
+        if ext_cms:
+            n_lbl = f", n = {ext_ns[0]}" if ext_ns and len(set(ext_ns)) == 1 else ""
+            _draw_cm_grid(ext_cms, f"Taglish test set: confusion matrices (cell = count and share of true class{n_lbl})", "fig_b_taglish_confusion_matrices")
+        return
+
+    if ext_cms:
+        n_lbl = f", n = {ext_ns[0]}" if ext_ns and len(set(ext_ns)) == 1 else ""
+        if not _draw_cm_grid(ext_cms, f"Taglish test set: confusion matrices (cell = count and share of true class{n_lbl})", "fig_b_confusion_matrices"):
+            return skip("fig_b_confusion_matrices", "<model>/external_metrics.json")
+        return
+
+    # Fallback: internal baseline-only if present
+    int_cms = {}
+    for m in ALL:
+        r = preds(f"{m}/test_predictions.csv")
+        if r:
+            mat = np.zeros((2, 2), int)
+            for x in r: mat[x["y_true"], x["y_pred"]] += 1
+            int_cms[m] = mat
+    if not _draw_cm_grid(int_cms, "Internal test set: confusion matrices (cell = count and share of true class)", "fig_b_confusion_matrices"):
+        return skip("fig_b_confusion_matrices", "results/<model>/test_predictions.csv")
 
 
 def fig_c():
@@ -163,10 +230,14 @@ def word_counts():
     Training side: data/processed/cleaned.csv if present, else data/raw (labelled 'raw corpus before cleaning').
     Posts: collected posts minus rows screen_candidates.py marks 'drop' (data/external/candidate_screening.csv by post_id);
     if that file is missing, texts with at least 5 words (labelled)."""
+    old = load("length_distribution.json") or {}  # keep parts whose source files are absent (e.g. on Colab)
     out, meta = {}, {}
     cleaned, raw = ROOT / "data/processed/cleaned.csv", ROOT / "data/raw/combined_dataset_clean.csv"
+    old_train_src = (old.get("meta") or {}).get("training_articles", {}).get("source")
     for path, lab, src_name in [(cleaned, "cleaned corpus", "data/processed/cleaned.csv"), (raw, "raw corpus before cleaning", "data/raw/combined_dataset_clean.csv")]:
         if not path.exists(): continue
+        if src_name != "data/processed/cleaned.csv" and old_train_src == "data/processed/cleaned.csv":
+            break  # never downgrade an existing cleaned-corpus snapshot to raw when cleaned.csv is absent
         c = {"0": [], "1": []}
         for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
             lbl = r.get("Label", r.get("label")); txt = r.get("Content", r.get("text")) or ""
@@ -184,11 +255,11 @@ def word_counts():
             keep = [r for r in rows if len(r["text"].split()) >= 5]
             meta["collected_posts"] = {"label": "collected posts with at least 5 words (screening file missing)", "n_before": len(rows), "n_after": len(keep)}
         out["collected_posts"] = [len(r["text"].split()) for r in keep]
-    old = load("length_distribution.json") or {}  # keep parts whose source files are absent (e.g. on Colab)
     for k, v in old.get("counts", {}).items():
         if k not in out: out[k] = v; meta[k] = old.get("meta", {}).get(k, {})
     if not out: return None
-    (RES / "length_distribution.json").write_text(json.dumps({"note": "word counts (whitespace split) only, no text", "meta": meta, "counts": out}), encoding="utf-8")
+    if out != old.get("counts") or meta != old.get("meta"):
+        (RES / "length_distribution.json").write_text(json.dumps({"note": "word counts (whitespace split) only, no text", "meta": meta, "counts": out}), encoding="utf-8")
     return out
 
 

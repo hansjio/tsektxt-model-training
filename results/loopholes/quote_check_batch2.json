@@ -1,0 +1,149 @@
+{
+ "checked_at": "2026-12-02T19:22:09",
+ "sampled": 20,
+ "summary": {
+  "quote_found": 20
+ },
+ "rows": [
+  {
+   "order": 455,
+   "ai_label": 0,
+   "evidence_url": "https://www.factrakers.org/post/diokno-s-credentials-are-real",
+   "quote": "Senatorial bet Chel Diokno’s credentials are not fabricated",
+   "result": "quote_found"
+  },
+  {
+   "order": 477,
+   "ai_label": 0,
+   "evidence_url": "https://thebaguiochronicle.com/2022/03/21/fact-check-luke-espiritu-is-recruiting-kristy-halili-on-his-team-factsfirstph/",
+   "quote": "It is not true that Luke Espiritu is recruiting Kristy Halili",
+   "result": "quote_found"
+  },
+  {
+   "order": 485,
+   "ai_label": 0,
+   "evidence_url": "https://www.altermidya.net/fact-check-twitter-user-accuses-presidential-candidates-leni-robredo-ping-lacson-of-violating-comelec-rules/",
+   "quote": "practically allowing candidates to engage in premature campaigning without incurring election offenses.",
+   "result": "quote_found"
+  },
+  {
+   "order": 503,
+   "ai_label": 0,
+   "evidence_url": "https://pressone.ph/fact-check-bbm-is-not-leading-in-exit-polls-in-hong-kong-overseas-voting/",
+   "quote": "her original tweet did not imply or even attempted to imply that it was posted",
+   "result": "quote_found"
+  },
+  {
+   "order": 597,
+   "ai_label": 0,
+   "evidence_url": "https://www.abs-cbn.com/news/05/02/22/april-polls-of-pulse-asia-topped-by-marcos-pacquiao-overtakes-isko",
+   "quote": "Vice President Leni Robredo, meanwhile, got 23 percent, one point down from her rating",
+   "result": "quote_found"
+  },
+  {
+   "order": 635,
+   "ai_label": 0,
+   "evidence_url": "https://www.philstar.com/headlines/2022/05/09/2179924/national-board-canvassers-suspends-session-proceedings-resume-tuesday",
+   "quote": "clarified that the actual canvassing of votes will not be postponed.",
+   "result": "quote_found"
+  },
+  {
+   "order": 663,
+   "ai_label": 0,
+   "evidence_url": "https://interaksyon.philstar.com/trends-spotlights/2022/02/16/210783/campaign-team-member-with-never-again-statement-shirt-poses-with-prexy-bet/",
+   "quote": "entrepreneur Faisal Mangondato and cardiologist Jose Montemayor Jr. did not attend as well.",
+   "result": "quote_found"
+  },
+  {
+   "order": 675,
+   "ai_label": 0,
+   "evidence_url": "https://www.gmanetwork.com/news/topstories/ulatfilipino/275120/mga-nabiktima-ng-batas-militar-naghahanap-pa-rin-ng-hustisya/story/",
+   "quote": "aabot sa 3,257 ang naitalang extrajudicial killings; 35,000 ang na-torture; 70,000 ang nakulong;",
+   "result": "quote_found"
+  },
+  {
+   "order": 670,
+   "ai_label": 1,
+   "evidence_url": "https://fulcrum.sg/article/commentaries/is-an-opposition-alliance-still-possible-in-the-2022-philippine-presidential-elections/",
+   "quote": "poll conducted by Social Weather Stations (SWS) further confirmed Marcos Jr. held the lead",
+   "result": "quote_found"
+  },
+  {
+   "order": 472,
+   "ai_label": 1,
+   "evidence_url": "https://philstarlife.com/index.php/news-and-views/703079-twitter-top-hashtags-emojis-ph-elections",
+   "quote": "to \"just come back\" later due to his polling precinct's malfunctioning VCM.",
+   "result": "quote_found"
+  },
+  {
+   "order": 453,
+   "ai_label": 1,
+   "evidence_url": "https://www.abs-cbn.com/spotlight/03/05/22/mas-maraming-sasakyan-sagot-sa-trapik-hindi-sinabi-ni-leni",
+   "quote": "totoo na sinabi ni Senator Manny Pacquiao na kailangan umano magdagdag ng skyway",
+   "result": "quote_found"
+  },
+  {
+   "order": 708,
+   "ai_label": 1,
+   "evidence_url": "https://www.gmanetwork.com/news/topstories/nation/825625/is-the-philippines-ready-for-another-surge-of-covid-19-nine-presidential-bets-give-their-take/story/",
+   "quote": "from the very start of Resolution No. 1 nila banning all nurses yung mga may",
+   "result": "quote_found"
+  },
+  {
+   "order": 526,
+   "ai_label": 1,
+   "evidence_url": "https://www.gmanetwork.com/news/topstories/nation/825626/most-prexy-bets-favor-4-day-workweek-but-with-caveats/story/",
+   "quote": "Kailangan dito i-amend pa natin yung Labor Code para payagan",
+   "result": "quote_found"
+  },
+  {
+   "order": 517,
+   "ai_label": 1,
+   "evidence_url": "https://www.gmanetwork.com/news/topstories/nation/829815/marcos-jr-says-weak-leader-remark-by-duterte-just-plain-politics/story/",
+   "quote": "Duterte in November 2021 called Marcos \"a weak leader\"",
+   "result": "quote_found"
+  },
+  {
+   "order": 507,
+   "ai_label": 1,
+   "evidence_url": "https://www.rappler.com/newsbreak/fact-check/statement-video-vice-ganda-toni-gonzaga-hosting-marcos-rally/",
+   "quote": "Walang ulat, recording, o bidyo na nagpapatunay na nagsalita si Vice Ganda",
+   "result": "quote_found"
+  },
+  {
+   "order": 481,
+   "ai_label": 1,
+   "evidence_url": "https://www.factrakers.org/post/flyers-claiming-makabayan-party-lists-disqualified-fabricated",
+   "quote": "Party-lists from the Makabayan bloc are not disqualified to run in the May 9 elections",
+   "result": "quote_found"
+  },
+  {
+   "order": 471,
+   "ai_label": 1,
+   "evidence_url": "https://interaksyon.philstar.com/rumor-cop/2022/05/05/216527/false-messages-claiming-markers-can-blot-affect-ballot-ovals-of-other-candidates/",
+   "quote": "The ovals and the corresponding names of the candidates are arranged differently",
+   "result": "quote_found"
+  },
+  {
+   "order": 692,
+   "ai_label": 1,
+   "evidence_url": "https://www.gmanetwork.com/news/topstories/nation/825637/robredo-no-substitute-for-immersion-in-communities-beyond-election-period/story/",
+   "quote": "wala talagang kapalit yung magbabad sa communties dahil dun ka nakikinig,\" Robredo said.",
+   "result": "quote_found"
+  },
+  {
+   "order": 607,
+   "ai_label": 1,
+   "evidence_url": "https://www.philstar.com/headlines/2022/05/07/2179361/manila-mayor-isko-moreno-ends-90-day-presidential-campaign-tondo-bailiwick",
+   "quote": "the presidential hopeful railed against unnamed oppressors from Forbes Park and Ayala Avenue.",
+   "result": "quote_found"
+  },
+  {
+   "order": 467,
+   "ai_label": 1,
+   "evidence_url": "https://interaksyon.philstar.com/rumor-cop/2022/03/22/213324/robredo-denies-viral-fb-post-claiming-rally-attendees-received-p1000/",
+   "quote": "A now-deleted Facebook post falsely claimed that campaign rally attendees for 2022 national",
+   "result": "quote_found"
+  }
+ ]
+}

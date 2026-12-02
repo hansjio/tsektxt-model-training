@@ -11,7 +11,6 @@ import types
 
 import numpy as np
 import pandas as pd
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_AUDIT_DIR = Path(__file__).resolve().parent
@@ -98,6 +97,39 @@ def test_apply_mask_and_swap_order_with_wrap():
 
     swapped = text_ops.apply_swap(text, ms)
     assert swapped == "Robredo Duterte Pacquiao Pacquiao Moreno Lacson Sotto Pangilinan Marcos"
+
+
+def test_apply_swap_preserves_all_caps_case_style():
+    text = "Marcos and MARCOS met BBM and SARA DUTERTE."
+    ms = text_ops.find_candidate_matches(text)
+    swapped = text_ops.apply_swap(text, ms)
+    assert swapped == "Robredo and ROBREDO met ROBREDO and PACQUIAO PACQUIAO."
+
+
+def test_apply_control_swap_full_names_surnames_and_case_style():
+    text = (
+        "Rodrigo Duterte met Leni Robredo, Marcos, BBM, "
+        "SARA DUTERTE, and DUTERTE in Manila."
+    )
+    ms = text_ops.find_candidate_matches(text)
+    juan = text_ops.apply_control_swap(text, ms, *text_ops.CONTROL_TARGETS["juan_dela_cruz"])
+    assert juan == (
+        "Juan Dela Cruz met Juan Dela Cruz, Dela Cruz, DELA CRUZ, "
+        "JUAN DELA CRUZ, and DELA CRUZ in Manila."
+    )
+    maria = text_ops.apply_control_swap(text, ms, *text_ops.CONTROL_TARGETS["maria_santos"])
+    assert maria == (
+        "Maria Santos met Maria Santos, Santos, SANTOS, "
+        "MARIA SANTOS, and SANTOS in Manila."
+    )
+
+
+def test_control_swap_does_not_merge_different_candidates_or_mixed_case():
+    text = "Marcos Robredo spoke after SARA Duterte."
+    ms = text_ops.find_candidate_matches(text)
+    juan = text_ops.apply_control_swap(text, ms, *text_ops.CONTROL_TARGETS["juan_dela_cruz"])
+    # Different adjacent candidates stay separate surnames; mixed-case full name uses capitalised form.
+    assert juan == "Dela Cruz Dela Cruz spoke after Juan Dela Cruz."
 
 
 # ------------------------------------------------------------------ control
@@ -420,3 +452,110 @@ def test_notebook_flags_match_cli():
                 else:
                     sys.modules.pop(name, None)
             sys.modules.pop("run_name_audit", None)
+
+
+def test_internal_name_swap_end_to_end_and_cache_determinism():
+    rows = [
+        {"id": "SECRET_ID_1", "text": "UNIQUETEXT1 Marcos visited Manila Senate in 2022.", "label": 0},
+        {"id": "SECRET_ID_2", "text": "UNIQUETEXT2 Rodrigo Duterte met Leni Robredo yesterday.", "label": 0},
+        {"id": "SECRET_ID_3", "text": "UNIQUETEXT3 Robredo spoke at the rally in Cebu.", "label": 1},
+        {"id": "SECRET_ID_4", "text": "UNIQUETEXT4 Manila Palace released 2022 figures.", "label": 1},
+    ]
+    fake_base_rates = {
+        "corpus_base_rate": {"n_articles": 100, "share_not_credible": 0.35},
+        "per_candidate": [
+            {"candidate": c, "n_articles": 10, "share_not_credible": 0.4, "wilson_ci95": [0.2, 0.6]}
+            for c in text_ops.CANDIDATE_ORDER
+        ],
+    }
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        csv_path = tmp_path / "mini_test.csv"
+        br_path = tmp_path / "base_rates.json"
+        out_dir = tmp_path / "out"
+        pd.DataFrame(rows).to_csv(csv_path, index=False)
+        br_path.write_text(json.dumps(fake_base_rates), encoding="utf-8")
+
+        have_mpl = importlib.util.find_spec("matplotlib") is not None
+        saved_mf = sys.modules.get("plot_name_audit")
+        if HAVE_ML_STACK:
+            sys.modules.pop("run_internal_name_swap", None)
+            mod = importlib.import_module("run_internal_name_swap")
+            model_dir = _build_tiny_bert(tmp_path / "tiny_mbert")
+            extra_args = ["--model-dir", f"mbert={model_dir}"]
+            saved = None
+        else:
+            _, saved = _install_stub_ml_and_import()
+            if not have_mpl:
+                mf_stub = types.ModuleType("plot_name_audit")
+                mf_stub.generate_all_figures = lambda json_path, figures_dir: {}
+                sys.modules["plot_name_audit"] = mf_stub
+            sys.modules.pop("run_internal_name_swap", None)
+            mod = importlib.import_module("run_internal_name_swap")
+            extra_args = []
+
+        try:
+            argv = [
+                "--csv", str(csv_path),
+                "--base-rates", str(br_path),
+                "--out-dir", str(out_dir),
+                "--models", "mbert",
+                "--seed", "42",
+                "--n-bootstrap", "20",
+                "--num-threads", "1",
+                *extra_args,
+            ]
+            mod.main(argv)
+
+            json_path = out_dir / "name_audit_internal.json"
+            md_path = out_dir / "name_audit_internal.md"
+            cache_path = out_dir / "cache" / "internal_swap_mbert.jsonl"
+            assert json_path.exists()
+            assert md_path.exists()
+            assert cache_path.exists()
+            if have_mpl:
+                assert (out_dir / "fig_name_swap_internal.png").exists()
+                assert (out_dir / "fig_name_swap_internal.pdf").exists()
+
+            raw_json_1 = json_path.read_text(encoding="utf-8")
+            raw_md = md_path.read_text(encoding="utf-8")
+            raw_cache = cache_path.read_text(encoding="utf-8")
+            for forbidden in ("SECRET_ID_1", "SECRET_ID_2", "UNIQUETEXT1", "UNIQUETEXT2"):
+                assert forbidden not in raw_json_1
+                assert forbidden not in raw_md
+                assert forbidden not in raw_cache
+
+            data = json.loads(raw_json_1)
+            ft = data["full_text_match_counts"]
+            assert ft["n_articles_total"] == 4
+            assert ft["n_articles_matched"] == 3
+            assert ft["exclusive_groups"]["marcos"]["n_articles"] == 1
+            assert ft["exclusive_groups"]["robredo"]["n_articles"] == 1
+            assert ft["exclusive_groups"]["duterte"]["n_articles"] == 0
+            assert ft["exclusive_groups"]["multiple_candidates"]["n_articles"] == 1
+
+            m_data = data["models"]["mbert"]
+            assert m_data["n_matched_in_truncated"] == 3
+            assert "control_juan" in m_data["overall"]
+            assert "control_maria" in m_data["overall"]
+            assert "swap_minus_control_juan" in m_data["overall"]["paired_diff"]
+            assert "swap_minus_control_maria" in m_data["overall"]["paired_diff"]
+            assert set(m_data["by_true_label"]) == {"not_credible_0", "credible_1"}
+
+            # Rerun from cache must produce byte-for-byte identical JSON
+            mod.main(argv)
+            raw_json_2 = json_path.read_text(encoding="utf-8")
+            assert raw_json_1 == raw_json_2
+        finally:
+            if saved_mf is not None:
+                sys.modules["plot_name_audit"] = saved_mf
+            else:
+                sys.modules.pop("plot_name_audit", None)
+            if saved is not None:
+                for name in ("torch", "yaml", "interpret"):
+                    if name in saved:
+                        sys.modules[name] = saved[name]
+                    else:
+                        sys.modules.pop(name, None)
+            sys.modules.pop("run_internal_name_swap", None)

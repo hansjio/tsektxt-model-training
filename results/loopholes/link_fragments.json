@@ -1,0 +1,32 @@
+{
+ "note": "Post-hoc sensitivity.",
+ "n": 152,
+ "posts_with_fragments": 12,
+ "labels_of_those": {
+  "1": 12
+ },
+ "min_words_after": 11,
+ "models": {
+  "roberta-tagalog": {
+   "decisions_changed": 1,
+   "accuracy_reported": 0.2829,
+   "accuracy_repaired": 0.2763,
+   "roc_auc_reported": 0.6466,
+   "roc_auc_repaired": 0.6378
+  },
+  "mbert": {
+   "decisions_changed": 0,
+   "accuracy_reported": 0.2434,
+   "accuracy_repaired": 0.2434,
+   "roc_auc_reported": 0.678,
+   "roc_auc_repaired": 0.6717
+  },
+  "xlmr": {
+   "decisions_changed": 0,
+   "accuracy_reported": 0.2632,
+   "accuracy_repaired": 0.2632,
+   "roc_auc_reported": 0.6329,
+   "roc_auc_repaired": 0.6249
+  }
+ }
+}

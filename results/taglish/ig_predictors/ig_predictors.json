@@ -1,0 +1,4912 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "n_posts": 152,
+    "label_counts": {
+      "0_not_credible": 34,
+      "1_credible": 118
+    },
+    "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes."
+  },
+  "settings": {
+    "max_length": 128,
+    "n_steps_start": 100,
+    "max_steps": 800,
+    "completeness_tolerance": 0.05,
+    "min_df": 3,
+    "top_k": 20,
+    "n_bootstrap": 1000,
+    "seed": 42,
+    "target": "logit(not_credible) - logit(credible)",
+    "baseline": "pad_token_embeddings",
+    "categories": [
+      "political names and entities",
+      "election-related terms",
+      "Taglish expressions and slang",
+      "hashtags and meme phrases",
+      "issue-related keywords",
+      "function words and other"
+    ],
+    "notes": [
+      "Attributions show what each single-seed model relies on, not what is true.",
+      "Main tables exclude @mentions, URLs, and punctuation-only tokens (no letter or digit); unfiltered lists are kept under *_unfiltered.",
+      "Single training seed (42) per model."
+    ]
+  },
+  "deviations_from_g1_g4": [
+    "Supplementary test set size is n=152 rather than the 300-500 posts stated in Chapter III, and labels are AI-generated from opened evidence URLs and exact quotes rather than two human annotators.",
+    "Platform coverage in taglish_test.csv is X (113) and Facebook (39) only; zero Reddit posts are present.",
+    "Because all three models predicted most posts as not credible (137, 145, and 144 of 152), the predicted-credible contrast groups are small (15, 7, and 8 posts), so few or zero words meet the df >= 3 threshold in the contrast groups.",
+    "Category taxonomy adds a sixth category ('function words and other') beyond the five categories named in G.1/G.2 because English and Tagalog function words and general lexical items frequently appear among top IG words.",
+    "Main tables filter out punctuation-only tokens (tokens with no letter or digit); unfiltered lists including punctuation are retained in ig_predictors.json.",
+    "G.1 also specifies applying IG to a stratified sample of 300 internal test articles as a method check; those internal results are already stored separately in results/ig_internal/ and are not re-run in this Taglish-only analysis.",
+    "G.3/G.4 entity, issue, and claim-type tag comparisons are limited: taglish_test.csv omits C.3 tag columns (0/152), and annotation_tab_import.csv has partial coverage (issue_category 46/152, claim_type 46/152, candidate_political_actor 50/152), so candidate concentration in issue categories is not assessed."
+  ],
+  "models": {
+    "roberta-tagalog": {
+      "n_posts": 152,
+      "n_pred_not_credible": 137,
+      "n_pred_credible": 15,
+      "expected_fp_plus_tp": 137,
+      "matches_external_metrics": true,
+      "completeness": {
+        "n": 152,
+        "rel_error_mean": 0.006088133180576181,
+        "rel_error_median": 0.0027766378772635042,
+        "rel_error_max": 0.043170953921024484,
+        "share_within_0.05": 1.0,
+        "tolerance": 0.05,
+        "converged_count": 152,
+        "unconverged_count": 0,
+        "truncated_count": 3,
+        "n_steps_mean": 103.29,
+        "n_steps_max": 200,
+        "n_steps_counts": {
+          "100": 147,
+          "200": 5
+        }
+      },
+      "groups": {
+        "pred_not_credible": {
+          "n_posts": 137,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 50,
+          "dropped_non_alnum_words_ge_min_df": 6,
+          "n_qualifying_toward_not_credible": 176,
+          "n_qualifying_toward_credible": 92,
+          "n_qualifying_toward_not_credible_unfiltered": 182,
+          "n_qualifying_toward_credible_unfiltered": 92,
+          "toward_not_credible": [
+            {
+              "word": "ang",
+              "sum_attr": 6.650764741665806,
+              "mean_attr": 0.07472769372658208,
+              "doc_freq": 89,
+              "rank": 1,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "na",
+              "sum_attr": 4.469221135158875,
+              "mean_attr": 0.050786603808623584,
+              "doc_freq": 88,
+              "rank": 2,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "ng",
+              "sum_attr": 3.6294375891994757,
+              "mean_attr": 0.04124360896817586,
+              "doc_freq": 88,
+              "rank": 3,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "mga",
+              "sum_attr": 3.4388179773147347,
+              "mean_attr": 0.06613111494836028,
+              "doc_freq": 52,
+              "rank": 4,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "leni",
+              "sum_attr": 1.5099696366328184,
+              "mean_attr": 0.04314198961808052,
+              "doc_freq": 35,
+              "rank": 5,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "political names and entities"
+            },
+            {
+              "word": "at",
+              "sum_attr": 1.3480390838020577,
+              "mean_attr": 0.0236498084877554,
+              "doc_freq": 57,
+              "rank": 6,
+              "bootstrap_top20_count": 999,
+              "bootstrap_top20_share": 0.999,
+              "category": "function words and other"
+            },
+            {
+              "word": "ay",
+              "sum_attr": 1.1284968781088365,
+              "mean_attr": 0.05373794657661126,
+              "doc_freq": 21,
+              "rank": 7,
+              "bootstrap_top20_count": 987,
+              "bootstrap_top20_share": 0.987,
+              "category": "function words and other"
+            },
+            {
+              "word": "look",
+              "sum_attr": 1.1067637452405181,
+              "mean_attr": 0.22135274904810362,
+              "doc_freq": 5,
+              "rank": 8,
+              "bootstrap_top20_count": 834,
+              "bootstrap_top20_share": 0.834,
+              "category": "function words and other"
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": 1.0098251885567626,
+              "mean_attr": 0.10098251885567626,
+              "doc_freq": 10,
+              "rank": 9,
+              "bootstrap_top20_count": 835,
+              "bootstrap_top20_share": 0.835,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 0.9759652014408572,
+              "mean_attr": 0.02788472004116735,
+              "doc_freq": 35,
+              "rank": 10,
+              "bootstrap_top20_count": 907,
+              "bootstrap_top20_share": 0.907,
+              "category": "political names and entities"
+            },
+            {
+              "word": "voteph",
+              "sum_attr": 0.7923131040770253,
+              "mean_attr": 0.15846262081540505,
+              "doc_freq": 5,
+              "rank": 11,
+              "bootstrap_top20_count": 694,
+              "bootstrap_top20_share": 0.694,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.7806034259221839,
+              "mean_attr": 0.02365464927036921,
+              "doc_freq": 33,
+              "rank": 12,
+              "bootstrap_top20_count": 859,
+              "bootstrap_top20_share": 0.859,
+              "category": "function words and other"
+            },
+            {
+              "word": "yung",
+              "sum_attr": 0.7805972646336786,
+              "mean_attr": 0.043366514701871035,
+              "doc_freq": 18,
+              "rank": 13,
+              "bootstrap_top20_count": 717,
+              "bootstrap_top20_share": 0.717,
+              "category": "function words and other"
+            },
+            {
+              "word": "eleksyon2022",
+              "sum_attr": 0.7334584697856488,
+              "mean_attr": 0.10477978139794983,
+              "doc_freq": 7,
+              "rank": 14,
+              "bootstrap_top20_count": 687,
+              "bootstrap_top20_share": 0.687,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": 0.6975682161641021,
+              "mean_attr": 0.02491315057728936,
+              "doc_freq": 28,
+              "rank": 15,
+              "bootstrap_top20_count": 738,
+              "bootstrap_top20_share": 0.738,
+              "category": "political names and entities"
+            },
+            {
+              "word": "phvote",
+              "sum_attr": 0.6843507327394177,
+              "mean_attr": 0.17108768318485443,
+              "doc_freq": 4,
+              "rank": 16,
+              "bootstrap_top20_count": 565,
+              "bootstrap_top20_share": 0.565,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "ito",
+              "sum_attr": 0.6681712144593551,
+              "mean_attr": 0.03712062302551973,
+              "doc_freq": 18,
+              "rank": 17,
+              "bootstrap_top20_count": 614,
+              "bootstrap_top20_share": 0.614,
+              "category": "function words and other"
+            },
+            {
+              "word": "debate",
+              "sum_attr": 0.5179353032010235,
+              "mean_attr": 0.04316127526675196,
+              "doc_freq": 12,
+              "rank": 18,
+              "bootstrap_top20_count": 328,
+              "bootstrap_top20_share": 0.328,
+              "category": "election-related terms"
+            },
+            {
+              "word": "yan",
+              "sum_attr": 0.49245440570281057,
+              "mean_attr": 0.06155680071285132,
+              "doc_freq": 8,
+              "rank": 19,
+              "bootstrap_top20_count": 301,
+              "bootstrap_top20_share": 0.301,
+              "category": "function words and other"
+            },
+            {
+              "word": "is",
+              "sum_attr": 0.48921881641343445,
+              "mean_attr": 0.037632216647187265,
+              "doc_freq": 13,
+              "rank": 20,
+              "bootstrap_top20_count": 322,
+              "bootstrap_top20_share": 0.322,
+              "category": "function words and other"
+            }
+          ],
+          "toward_credible": [
+            {
+              "word": "po",
+              "sum_attr": -0.8372889490584191,
+              "mean_attr": -0.07611717718712901,
+              "doc_freq": 11,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.6555993598266547,
+              "mean_attr": -0.021853311994221823,
+              "doc_freq": 30,
+              "rank": 2,
+              "category": "function words and other"
+            },
+            {
+              "word": "on",
+              "sum_attr": -0.4189820608475578,
+              "mean_attr": -0.029927290060539843,
+              "doc_freq": 14,
+              "rank": 3,
+              "category": "function words and other"
+            },
+            {
+              "word": "kay",
+              "sum_attr": -0.32891987455220123,
+              "mean_attr": -0.02990180677747284,
+              "doc_freq": 11,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.31135426610341865,
+              "mean_attr": -0.07783856652585466,
+              "doc_freq": 4,
+              "rank": 5,
+              "category": "function words and other"
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.2893933798431646,
+              "mean_attr": -0.0099790820635574,
+              "doc_freq": 29,
+              "rank": 6,
+              "category": "political names and entities"
+            },
+            {
+              "word": "for",
+              "sum_attr": -0.2370525537434983,
+              "mean_attr": -0.012476450197026225,
+              "doc_freq": 19,
+              "rank": 7,
+              "category": "function words and other"
+            },
+            {
+              "word": "of",
+              "sum_attr": -0.2166916093739393,
+              "mean_attr": -0.00902881705724747,
+              "doc_freq": 24,
+              "rank": 8,
+              "category": "function words and other"
+            },
+            {
+              "word": "bongbong",
+              "sum_attr": -0.19957264810193026,
+              "mean_attr": -0.019957264810193026,
+              "doc_freq": 10,
+              "rank": 9,
+              "category": "political names and entities"
+            },
+            {
+              "word": "over",
+              "sum_attr": -0.18548066647639275,
+              "mean_attr": -0.06182688882546425,
+              "doc_freq": 3,
+              "rank": 10,
+              "category": "function words and other"
+            },
+            {
+              "word": "city",
+              "sum_attr": -0.1827583069498125,
+              "mean_attr": -0.04568957673745312,
+              "doc_freq": 4,
+              "rank": 11,
+              "category": "function words and other"
+            },
+            {
+              "word": "araw",
+              "sum_attr": -0.17581254171029556,
+              "mean_attr": -0.02930209028504926,
+              "doc_freq": 6,
+              "rank": 12,
+              "category": "Taglish expressions and slang"
+            },
+            {
+              "word": "kahit",
+              "sum_attr": -0.17159075362650048,
+              "mean_attr": -0.034318150725300096,
+              "doc_freq": 5,
+              "rank": 13,
+              "category": "function words and other"
+            },
+            {
+              "word": "election",
+              "sum_attr": -0.16521054505614274,
+              "mean_attr": -0.027535090842690457,
+              "doc_freq": 6,
+              "rank": 14,
+              "category": "election-related terms"
+            },
+            {
+              "word": "hanggang",
+              "sum_attr": -0.15127809796761843,
+              "mean_attr": -0.021611156852516918,
+              "doc_freq": 7,
+              "rank": 15,
+              "category": "function words and other"
+            },
+            {
+              "word": "ferdinand",
+              "sum_attr": -0.14403928427854898,
+              "mean_attr": -0.028807856855709794,
+              "doc_freq": 5,
+              "rank": 16,
+              "category": "political names and entities"
+            },
+            {
+              "word": "campaign",
+              "sum_attr": -0.1417023071068239,
+              "mean_attr": -0.02834046142136478,
+              "doc_freq": 5,
+              "rank": 17,
+              "category": "election-related terms"
+            },
+            {
+              "word": "naman",
+              "sum_attr": -0.13908777762200483,
+              "mean_attr": -0.015454197513556093,
+              "doc_freq": 9,
+              "rank": 18,
+              "category": "function words and other"
+            },
+            {
+              "word": "kaniyang",
+              "sum_attr": -0.12970338814240798,
+              "mean_attr": -0.032425847035601994,
+              "doc_freq": 4,
+              "rank": 19,
+              "category": "function words and other"
+            },
+            {
+              "word": "the",
+              "sum_attr": -0.12707359111672303,
+              "mean_attr": -0.0045383425398829655,
+              "doc_freq": 28,
+              "rank": 20,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [
+            {
+              "word": "ang",
+              "sum_attr": 6.650764741665806,
+              "mean_attr": 0.07472769372658208,
+              "doc_freq": 89,
+              "rank": 1
+            },
+            {
+              "word": "na",
+              "sum_attr": 4.469221135158875,
+              "mean_attr": 0.050786603808623584,
+              "doc_freq": 88,
+              "rank": 2
+            },
+            {
+              "word": "ng",
+              "sum_attr": 3.6294375891994757,
+              "mean_attr": 0.04124360896817586,
+              "doc_freq": 88,
+              "rank": 3
+            },
+            {
+              "word": "mga",
+              "sum_attr": 3.4388179773147347,
+              "mean_attr": 0.06613111494836028,
+              "doc_freq": 52,
+              "rank": 4
+            },
+            {
+              "word": "leni",
+              "sum_attr": 1.5099696366328184,
+              "mean_attr": 0.04314198961808052,
+              "doc_freq": 35,
+              "rank": 5
+            },
+            {
+              "word": "at",
+              "sum_attr": 1.3480390838020577,
+              "mean_attr": 0.0236498084877554,
+              "doc_freq": 57,
+              "rank": 6
+            },
+            {
+              "word": "ay",
+              "sum_attr": 1.1284968781088365,
+              "mean_attr": 0.05373794657661126,
+              "doc_freq": 21,
+              "rank": 7
+            },
+            {
+              "word": "look",
+              "sum_attr": 1.1067637452405181,
+              "mean_attr": 0.22135274904810362,
+              "doc_freq": 5,
+              "rank": 8
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": 1.0098251885567626,
+              "mean_attr": 0.10098251885567626,
+              "doc_freq": 10,
+              "rank": 9
+            },
+            {
+              "word": "|",
+              "sum_attr": 1.0053242430898348,
+              "mean_attr": 0.034666353209994304,
+              "doc_freq": 29,
+              "rank": 10
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 0.9759652014408572,
+              "mean_attr": 0.02788472004116735,
+              "doc_freq": 35,
+              "rank": 11
+            },
+            {
+              "word": ",",
+              "sum_attr": 0.7938165370413248,
+              "mean_attr": 0.07938165370413248,
+              "doc_freq": 10,
+              "rank": 12
+            },
+            {
+              "word": "voteph",
+              "sum_attr": 0.7923131040770253,
+              "mean_attr": 0.15846262081540505,
+              "doc_freq": 5,
+              "rank": 13
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.7806034259221839,
+              "mean_attr": 0.02365464927036921,
+              "doc_freq": 33,
+              "rank": 14
+            },
+            {
+              "word": "yung",
+              "sum_attr": 0.7805972646336786,
+              "mean_attr": 0.043366514701871035,
+              "doc_freq": 18,
+              "rank": 15
+            },
+            {
+              "word": "eleksyon2022",
+              "sum_attr": 0.7334584697856488,
+              "mean_attr": 0.10477978139794983,
+              "doc_freq": 7,
+              "rank": 16
+            },
+            {
+              "word": "presidential",
+              "sum_attr": 0.6975682161641021,
+              "mean_attr": 0.02491315057728936,
+              "doc_freq": 28,
+              "rank": 17
+            },
+            {
+              "word": "phvote",
+              "sum_attr": 0.6843507327394177,
+              "mean_attr": 0.17108768318485443,
+              "doc_freq": 4,
+              "rank": 18
+            },
+            {
+              "word": "ito",
+              "sum_attr": 0.6681712144593551,
+              "mean_attr": 0.03712062302551973,
+              "doc_freq": 18,
+              "rank": 19
+            },
+            {
+              "word": "debate",
+              "sum_attr": 0.5179353032010235,
+              "mean_attr": 0.04316127526675196,
+              "doc_freq": 12,
+              "rank": 20
+            }
+          ],
+          "toward_credible_unfiltered": [
+            {
+              "word": "po",
+              "sum_attr": -0.8372889490584191,
+              "mean_attr": -0.07611717718712901,
+              "doc_freq": 11,
+              "rank": 1
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.6555993598266547,
+              "mean_attr": -0.021853311994221823,
+              "doc_freq": 30,
+              "rank": 2
+            },
+            {
+              "word": "on",
+              "sum_attr": -0.4189820608475578,
+              "mean_attr": -0.029927290060539843,
+              "doc_freq": 14,
+              "rank": 3
+            },
+            {
+              "word": "kay",
+              "sum_attr": -0.32891987455220123,
+              "mean_attr": -0.02990180677747284,
+              "doc_freq": 11,
+              "rank": 4
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.31135426610341865,
+              "mean_attr": -0.07783856652585466,
+              "doc_freq": 4,
+              "rank": 5
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.2893933798431646,
+              "mean_attr": -0.0099790820635574,
+              "doc_freq": 29,
+              "rank": 6
+            },
+            {
+              "word": "for",
+              "sum_attr": -0.2370525537434983,
+              "mean_attr": -0.012476450197026225,
+              "doc_freq": 19,
+              "rank": 7
+            },
+            {
+              "word": "of",
+              "sum_attr": -0.2166916093739393,
+              "mean_attr": -0.00902881705724747,
+              "doc_freq": 24,
+              "rank": 8
+            },
+            {
+              "word": "bongbong",
+              "sum_attr": -0.19957264810193026,
+              "mean_attr": -0.019957264810193026,
+              "doc_freq": 10,
+              "rank": 9
+            },
+            {
+              "word": "over",
+              "sum_attr": -0.18548066647639275,
+              "mean_attr": -0.06182688882546425,
+              "doc_freq": 3,
+              "rank": 10
+            },
+            {
+              "word": "city",
+              "sum_attr": -0.1827583069498125,
+              "mean_attr": -0.04568957673745312,
+              "doc_freq": 4,
+              "rank": 11
+            },
+            {
+              "word": "araw",
+              "sum_attr": -0.17581254171029556,
+              "mean_attr": -0.02930209028504926,
+              "doc_freq": 6,
+              "rank": 12
+            },
+            {
+              "word": "kahit",
+              "sum_attr": -0.17159075362650048,
+              "mean_attr": -0.034318150725300096,
+              "doc_freq": 5,
+              "rank": 13
+            },
+            {
+              "word": "election",
+              "sum_attr": -0.16521054505614274,
+              "mean_attr": -0.027535090842690457,
+              "doc_freq": 6,
+              "rank": 14
+            },
+            {
+              "word": "hanggang",
+              "sum_attr": -0.15127809796761843,
+              "mean_attr": -0.021611156852516918,
+              "doc_freq": 7,
+              "rank": 15
+            },
+            {
+              "word": "ferdinand",
+              "sum_attr": -0.14403928427854898,
+              "mean_attr": -0.028807856855709794,
+              "doc_freq": 5,
+              "rank": 16
+            },
+            {
+              "word": "campaign",
+              "sum_attr": -0.1417023071068239,
+              "mean_attr": -0.02834046142136478,
+              "doc_freq": 5,
+              "rank": 17
+            },
+            {
+              "word": "naman",
+              "sum_attr": -0.13908777762200483,
+              "mean_attr": -0.015454197513556093,
+              "doc_freq": 9,
+              "rank": 18
+            },
+            {
+              "word": "kaniyang",
+              "sum_attr": -0.12970338814240798,
+              "mean_attr": -0.032425847035601994,
+              "doc_freq": 4,
+              "rank": 19
+            },
+            {
+              "word": "the",
+              "sum_attr": -0.12707359111672303,
+              "mean_attr": -0.0045383425398829655,
+              "doc_freq": 28,
+              "rank": 20
+            }
+          ]
+        },
+        "pred_credible": {
+          "n_posts": 15,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 14,
+          "dropped_non_alnum_words_ge_min_df": 2,
+          "n_qualifying_toward_not_credible": 10,
+          "n_qualifying_toward_credible": 10,
+          "n_qualifying_toward_not_credible_unfiltered": 10,
+          "n_qualifying_toward_credible_unfiltered": 12,
+          "toward_not_credible": [
+            {
+              "word": "ang",
+              "sum_attr": 0.49631625905730076,
+              "mean_attr": 0.04135968825477506,
+              "doc_freq": 12,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "ng",
+              "sum_attr": 0.19103413422959914,
+              "mean_attr": 0.01591951118579993,
+              "doc_freq": 12,
+              "rank": 2,
+              "category": "function words and other"
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": 0.13892965959606926,
+              "mean_attr": 0.04630988653202309,
+              "doc_freq": 3,
+              "rank": 3,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "mga",
+              "sum_attr": 0.12358112697886461,
+              "mean_attr": 0.017654446711266373,
+              "doc_freq": 7,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "na",
+              "sum_attr": 0.11535760059414633,
+              "mean_attr": 0.011535760059414634,
+              "doc_freq": 10,
+              "rank": 5,
+              "category": "function words and other"
+            },
+            {
+              "word": "isang",
+              "sum_attr": 0.09255700959155448,
+              "mean_attr": 0.02313925239788862,
+              "doc_freq": 4,
+              "rank": 6,
+              "category": "function words and other"
+            },
+            {
+              "word": "balota",
+              "sum_attr": 0.06498518758774653,
+              "mean_attr": 0.02166172919591551,
+              "doc_freq": 3,
+              "rank": 7,
+              "category": "election-related terms"
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.05422858107080343,
+              "mean_attr": 0.01807619369026781,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "function words and other"
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": 0.04388476948907654,
+              "mean_attr": 0.014628256496358847,
+              "doc_freq": 3,
+              "rank": 9,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "at",
+              "sum_attr": 0.007802609006930799,
+              "mean_attr": 0.0011146584295615427,
+              "doc_freq": 7,
+              "rank": 10,
+              "category": "function words and other"
+            }
+          ],
+          "toward_credible": [
+            {
+              "word": "ayon",
+              "sum_attr": -0.33465053855865656,
+              "mean_attr": -0.11155017951955219,
+              "doc_freq": 3,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.23504099533826278,
+              "mean_attr": -0.0391734992230438,
+              "doc_freq": 6,
+              "rank": 2,
+              "category": "function words and other"
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.1849148867952964,
+              "mean_attr": -0.03698297735905928,
+              "doc_freq": 5,
+              "rank": 3,
+              "category": "political names and entities"
+            },
+            {
+              "word": "sa",
+              "sum_attr": -0.17640318223642076,
+              "mean_attr": -0.013569475556647751,
+              "doc_freq": 13,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "basahin",
+              "sum_attr": -0.1401664141025342,
+              "mean_attr": -0.046722138034178066,
+              "doc_freq": 3,
+              "rank": 5,
+              "category": "function words and other"
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.0598872159610995,
+              "mean_attr": -0.0199624053203665,
+              "doc_freq": 3,
+              "rank": 6,
+              "category": "function words and other"
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": -0.03553133204174301,
+              "mean_attr": -0.01184377734724767,
+              "doc_freq": 3,
+              "rank": 7,
+              "category": "election-related terms"
+            },
+            {
+              "word": "marcos",
+              "sum_attr": -0.030641245715392444,
+              "mean_attr": -0.01021374857179748,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "political names and entities"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.02428393262256537,
+              "mean_attr": -0.00809464420752179,
+              "doc_freq": 3,
+              "rank": 9,
+              "category": "political names and entities"
+            },
+            {
+              "word": "ito",
+              "sum_attr": -0.006224962770976408,
+              "mean_attr": -0.0020749875903254694,
+              "doc_freq": 3,
+              "rank": 10,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [
+            {
+              "word": "ang",
+              "sum_attr": 0.49631625905730076,
+              "mean_attr": 0.04135968825477506,
+              "doc_freq": 12,
+              "rank": 1
+            },
+            {
+              "word": "ng",
+              "sum_attr": 0.19103413422959914,
+              "mean_attr": 0.01591951118579993,
+              "doc_freq": 12,
+              "rank": 2
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": 0.13892965959606926,
+              "mean_attr": 0.04630988653202309,
+              "doc_freq": 3,
+              "rank": 3
+            },
+            {
+              "word": "mga",
+              "sum_attr": 0.12358112697886461,
+              "mean_attr": 0.017654446711266373,
+              "doc_freq": 7,
+              "rank": 4
+            },
+            {
+              "word": "na",
+              "sum_attr": 0.11535760059414633,
+              "mean_attr": 0.011535760059414634,
+              "doc_freq": 10,
+              "rank": 5
+            },
+            {
+              "word": "isang",
+              "sum_attr": 0.09255700959155448,
+              "mean_attr": 0.02313925239788862,
+              "doc_freq": 4,
+              "rank": 6
+            },
+            {
+              "word": "balota",
+              "sum_attr": 0.06498518758774653,
+              "mean_attr": 0.02166172919591551,
+              "doc_freq": 3,
+              "rank": 7
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.05422858107080343,
+              "mean_attr": 0.01807619369026781,
+              "doc_freq": 3,
+              "rank": 8
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": 0.04388476948907654,
+              "mean_attr": 0.014628256496358847,
+              "doc_freq": 3,
+              "rank": 9
+            },
+            {
+              "word": "at",
+              "sum_attr": 0.007802609006930799,
+              "mean_attr": 0.0011146584295615427,
+              "doc_freq": 7,
+              "rank": 10
+            }
+          ],
+          "toward_credible_unfiltered": [
+            {
+              "word": "ayon",
+              "sum_attr": -0.33465053855865656,
+              "mean_attr": -0.11155017951955219,
+              "doc_freq": 3,
+              "rank": 1
+            },
+            {
+              "word": "…",
+              "sum_attr": -0.24360003635495825,
+              "mean_attr": -0.08120001211831941,
+              "doc_freq": 3,
+              "rank": 2
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.23504099533826278,
+              "mean_attr": -0.0391734992230438,
+              "doc_freq": 6,
+              "rank": 3
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.1849148867952964,
+              "mean_attr": -0.03698297735905928,
+              "doc_freq": 5,
+              "rank": 4
+            },
+            {
+              "word": "sa",
+              "sum_attr": -0.17640318223642076,
+              "mean_attr": -0.013569475556647751,
+              "doc_freq": 13,
+              "rank": 5
+            },
+            {
+              "word": "basahin",
+              "sum_attr": -0.1401664141025342,
+              "mean_attr": -0.046722138034178066,
+              "doc_freq": 3,
+              "rank": 6
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.0598872159610995,
+              "mean_attr": -0.0199624053203665,
+              "doc_freq": 3,
+              "rank": 7
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": -0.03553133204174301,
+              "mean_attr": -0.01184377734724767,
+              "doc_freq": 3,
+              "rank": 8
+            },
+            {
+              "word": "marcos",
+              "sum_attr": -0.030641245715392444,
+              "mean_attr": -0.01021374857179748,
+              "doc_freq": 3,
+              "rank": 9
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.02428393262256537,
+              "mean_attr": -0.00809464420752179,
+              "doc_freq": 3,
+              "rank": 10
+            },
+            {
+              "word": "|",
+              "sum_attr": -0.023545214072719523,
+              "mean_attr": -0.007848404690906507,
+              "doc_freq": 3,
+              "rank": 11
+            },
+            {
+              "word": "ito",
+              "sum_attr": -0.006224962770976408,
+              "mean_attr": -0.0020749875903254694,
+              "doc_freq": 3,
+              "rank": 12
+            }
+          ]
+        }
+      },
+      "primary_category_counts": {
+        "political names and entities": 3,
+        "election-related terms": 1,
+        "Taglish expressions and slang": 0,
+        "hashtags and meme phrases": 4,
+        "issue-related keywords": 0,
+        "function words and other": 12
+      }
+    },
+    "mbert": {
+      "n_posts": 152,
+      "n_pred_not_credible": 145,
+      "n_pred_credible": 7,
+      "expected_fp_plus_tp": 145,
+      "matches_external_metrics": true,
+      "completeness": {
+        "n": 152,
+        "rel_error_mean": 0.000534586411466422,
+        "rel_error_median": 8.561264199062694e-05,
+        "rel_error_max": 0.013151333192735459,
+        "share_within_0.05": 1.0,
+        "tolerance": 0.05,
+        "converged_count": 152,
+        "unconverged_count": 0,
+        "truncated_count": 5,
+        "n_steps_mean": 100.0,
+        "n_steps_max": 100,
+        "n_steps_counts": {
+          "100": 152
+        }
+      },
+      "groups": {
+        "pred_not_credible": {
+          "n_posts": 145,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 60,
+          "dropped_non_alnum_words_ge_min_df": 6,
+          "n_qualifying_toward_not_credible": 225,
+          "n_qualifying_toward_credible": 57,
+          "n_qualifying_toward_not_credible_unfiltered": 227,
+          "n_qualifying_toward_credible_unfiltered": 60,
+          "toward_not_credible": [
+            {
+              "word": "ng",
+              "sum_attr": 4.708643645842574,
+              "mean_attr": 0.048542717998377054,
+              "doc_freq": 97,
+              "rank": 1,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "leni",
+              "sum_attr": 2.937396099739872,
+              "mean_attr": 0.08392560284971062,
+              "doc_freq": 35,
+              "rank": 2,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "political names and entities"
+            },
+            {
+              "word": "ang",
+              "sum_attr": 2.6778359489581063,
+              "mean_attr": 0.02732485662202149,
+              "doc_freq": 98,
+              "rank": 3,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "sa",
+              "sum_attr": 2.355959979777647,
+              "mean_attr": 0.025063404040187733,
+              "doc_freq": 94,
+              "rank": 4,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "na",
+              "sum_attr": 1.8737477492814578,
+              "mean_attr": 0.019933486694483592,
+              "doc_freq": 94,
+              "rank": 5,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": 1.7389736192364806,
+              "mean_attr": 0.062106200687017166,
+              "doc_freq": 28,
+              "rank": 6,
+              "bootstrap_top20_count": 971,
+              "bootstrap_top20_share": 0.971,
+              "category": "election-related terms"
+            },
+            {
+              "word": "mga",
+              "sum_attr": 1.3566087172163248,
+              "mean_attr": 0.02338980546924698,
+              "doc_freq": 58,
+              "rank": 7,
+              "bootstrap_top20_count": 998,
+              "bootstrap_top20_share": 0.998,
+              "category": "function words and other"
+            },
+            {
+              "word": "marcos",
+              "sum_attr": 1.2324352212343805,
+              "mean_attr": 0.04740135466286079,
+              "doc_freq": 26,
+              "rank": 8,
+              "bootstrap_top20_count": 981,
+              "bootstrap_top20_share": 0.981,
+              "category": "political names and entities"
+            },
+            {
+              "word": "ay",
+              "sum_attr": 1.0314108724826463,
+              "mean_attr": 0.04688231238557483,
+              "doc_freq": 22,
+              "rank": 9,
+              "bootstrap_top20_count": 935,
+              "bootstrap_top20_share": 0.935,
+              "category": "function words and other"
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 0.8462867237112178,
+              "mean_attr": 0.024179620677463366,
+              "doc_freq": 35,
+              "rank": 10,
+              "bootstrap_top20_count": 719,
+              "bootstrap_top20_share": 0.719,
+              "category": "political names and entities"
+            },
+            {
+              "word": "comelec",
+              "sum_attr": 0.7906848422001534,
+              "mean_attr": 0.023960146733337982,
+              "doc_freq": 33,
+              "rank": 11,
+              "bootstrap_top20_count": 615,
+              "bootstrap_top20_share": 0.615,
+              "category": "political names and entities"
+            },
+            {
+              "word": "voteph",
+              "sum_attr": 0.7757477467983562,
+              "mean_attr": 0.15514954935967123,
+              "doc_freq": 5,
+              "rank": 12,
+              "bootstrap_top20_count": 610,
+              "bootstrap_top20_share": 0.61,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": 0.6926943832106248,
+              "mean_attr": 0.02473908511466517,
+              "doc_freq": 28,
+              "rank": 13,
+              "bootstrap_top20_count": 545,
+              "bootstrap_top20_share": 0.545,
+              "category": "political names and entities"
+            },
+            {
+              "word": "pilipinasdebates2022",
+              "sum_attr": 0.654034923372282,
+              "mean_attr": 0.1635087308430705,
+              "doc_freq": 4,
+              "rank": 14,
+              "bootstrap_top20_count": 446,
+              "bootstrap_top20_share": 0.446,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "look",
+              "sum_attr": 0.646693609642697,
+              "mean_attr": 0.1293387219285394,
+              "doc_freq": 5,
+              "rank": 15,
+              "bootstrap_top20_count": 459,
+              "bootstrap_top20_share": 0.459,
+              "category": "function words and other"
+            },
+            {
+              "word": "the",
+              "sum_attr": 0.621887796109574,
+              "mean_attr": 0.02487551184438296,
+              "doc_freq": 25,
+              "rank": 16,
+              "bootstrap_top20_count": 411,
+              "bootstrap_top20_share": 0.411,
+              "category": "function words and other"
+            },
+            {
+              "word": "nga",
+              "sum_attr": 0.6066125355140818,
+              "mean_attr": 0.10110208925234697,
+              "doc_freq": 6,
+              "rank": 17,
+              "bootstrap_top20_count": 388,
+              "bootstrap_top20_share": 0.388,
+              "category": "function words and other"
+            },
+            {
+              "word": "ourvoteourfuture",
+              "sum_attr": 0.5971717426887044,
+              "mean_attr": 0.1492929356721761,
+              "doc_freq": 4,
+              "rank": 18,
+              "bootstrap_top20_count": 366,
+              "bootstrap_top20_share": 0.366,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "at",
+              "sum_attr": 0.5955398837690058,
+              "mean_attr": 0.009605481996274288,
+              "doc_freq": 62,
+              "rank": 19,
+              "bootstrap_top20_count": 410,
+              "bootstrap_top20_share": 0.41,
+              "category": "function words and other"
+            },
+            {
+              "word": "debate",
+              "sum_attr": 0.5848199006683196,
+              "mean_attr": 0.04873499172235996,
+              "doc_freq": 12,
+              "rank": 20,
+              "bootstrap_top20_count": 346,
+              "bootstrap_top20_share": 0.346,
+              "category": "election-related terms"
+            }
+          ],
+          "toward_credible": [
+            {
+              "word": "jr",
+              "sum_attr": -0.35228416261878504,
+              "mean_attr": -0.03202583296534409,
+              "doc_freq": 11,
+              "rank": 1,
+              "category": "political names and entities"
+            },
+            {
+              "word": "2022",
+              "sum_attr": -0.29699061794306053,
+              "mean_attr": -0.029699061794306054,
+              "doc_freq": 10,
+              "rank": 2,
+              "category": "election-related terms"
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.2753319467672329,
+              "mean_attr": -0.008604123336476028,
+              "doc_freq": 32,
+              "rank": 3,
+              "category": "function words and other"
+            },
+            {
+              "word": "feb",
+              "sum_attr": -0.27413359433905804,
+              "mean_attr": -0.09137786477968601,
+              "doc_freq": 3,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.2490347510313167,
+              "mean_attr": -0.08301158367710557,
+              "doc_freq": 3,
+              "rank": 5,
+              "category": "function words and other"
+            },
+            {
+              "word": "audit",
+              "sum_attr": -0.18841747806020887,
+              "mean_attr": -0.047104369515052216,
+              "doc_freq": 4,
+              "rank": 6,
+              "category": "function words and other"
+            },
+            {
+              "word": "duterte",
+              "sum_attr": -0.16204880876636518,
+              "mean_attr": -0.040512202191591296,
+              "doc_freq": 4,
+              "rank": 7,
+              "category": "political names and entities"
+            },
+            {
+              "word": "senador",
+              "sum_attr": -0.16146055262951756,
+              "mean_attr": -0.05382018420983919,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "political names and entities"
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": -0.15273692780989784,
+              "mean_attr": -0.015273692780989783,
+              "doc_freq": 10,
+              "rank": 9,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "commission",
+              "sum_attr": -0.15153046968215453,
+              "mean_attr": -0.025255078280359087,
+              "doc_freq": 6,
+              "rank": 10,
+              "category": "function words and other"
+            },
+            {
+              "word": "araw",
+              "sum_attr": -0.1486148927645207,
+              "mean_attr": -0.024769148794086784,
+              "doc_freq": 6,
+              "rank": 11,
+              "category": "Taglish expressions and slang"
+            },
+            {
+              "word": "aspirant",
+              "sum_attr": -0.14180057331430473,
+              "mean_attr": -0.04726685777143491,
+              "doc_freq": 3,
+              "rank": 12,
+              "category": "election-related terms"
+            },
+            {
+              "word": "natin",
+              "sum_attr": -0.13699344110332992,
+              "mean_attr": -0.008058437711960584,
+              "doc_freq": 17,
+              "rank": 13,
+              "category": "function words and other"
+            },
+            {
+              "word": "sen",
+              "sum_attr": -0.13346398084176242,
+              "mean_attr": -0.04448799361392081,
+              "doc_freq": 3,
+              "rank": 14,
+              "category": "political names and entities"
+            },
+            {
+              "word": "transparency",
+              "sum_attr": -0.12687257371575233,
+              "mean_attr": -0.04229085790525078,
+              "doc_freq": 3,
+              "rank": 15,
+              "category": "function words and other"
+            },
+            {
+              "word": "social",
+              "sum_attr": -0.12353416687180604,
+              "mean_attr": -0.041178055623935346,
+              "doc_freq": 3,
+              "rank": 16,
+              "category": "function words and other"
+            },
+            {
+              "word": "on",
+              "sum_attr": -0.10799470626836977,
+              "mean_attr": -0.008307285097566905,
+              "doc_freq": 13,
+              "rank": 17,
+              "category": "function words and other"
+            },
+            {
+              "word": "fake",
+              "sum_attr": -0.10172577176080752,
+              "mean_attr": -0.03390859058693584,
+              "doc_freq": 3,
+              "rank": 18,
+              "category": "issue-related keywords"
+            },
+            {
+              "word": "mula",
+              "sum_attr": -0.08959743792098421,
+              "mean_attr": -0.01791948758419684,
+              "doc_freq": 5,
+              "rank": 19,
+              "category": "function words and other"
+            },
+            {
+              "word": "teachers",
+              "sum_attr": -0.08582505687693553,
+              "mean_attr": -0.021456264219233884,
+              "doc_freq": 4,
+              "rank": 20,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [
+            {
+              "word": "ng",
+              "sum_attr": 4.708643645842574,
+              "mean_attr": 0.048542717998377054,
+              "doc_freq": 97,
+              "rank": 1
+            },
+            {
+              "word": "leni",
+              "sum_attr": 2.937396099739872,
+              "mean_attr": 0.08392560284971062,
+              "doc_freq": 35,
+              "rank": 2
+            },
+            {
+              "word": "ang",
+              "sum_attr": 2.6778359489581063,
+              "mean_attr": 0.02732485662202149,
+              "doc_freq": 98,
+              "rank": 3
+            },
+            {
+              "word": "sa",
+              "sum_attr": 2.355959979777647,
+              "mean_attr": 0.025063404040187733,
+              "doc_freq": 94,
+              "rank": 4
+            },
+            {
+              "word": "na",
+              "sum_attr": 1.8737477492814578,
+              "mean_attr": 0.019933486694483592,
+              "doc_freq": 94,
+              "rank": 5
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": 1.7389736192364806,
+              "mean_attr": 0.062106200687017166,
+              "doc_freq": 28,
+              "rank": 6
+            },
+            {
+              "word": "mga",
+              "sum_attr": 1.3566087172163248,
+              "mean_attr": 0.02338980546924698,
+              "doc_freq": 58,
+              "rank": 7
+            },
+            {
+              "word": "marcos",
+              "sum_attr": 1.2324352212343805,
+              "mean_attr": 0.04740135466286079,
+              "doc_freq": 26,
+              "rank": 8
+            },
+            {
+              "word": "ay",
+              "sum_attr": 1.0314108724826463,
+              "mean_attr": 0.04688231238557483,
+              "doc_freq": 22,
+              "rank": 9
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 0.8462867237112178,
+              "mean_attr": 0.024179620677463366,
+              "doc_freq": 35,
+              "rank": 10
+            },
+            {
+              "word": "comelec",
+              "sum_attr": 0.7906848422001534,
+              "mean_attr": 0.023960146733337982,
+              "doc_freq": 33,
+              "rank": 11
+            },
+            {
+              "word": "voteph",
+              "sum_attr": 0.7757477467983562,
+              "mean_attr": 0.15514954935967123,
+              "doc_freq": 5,
+              "rank": 12
+            },
+            {
+              "word": "presidential",
+              "sum_attr": 0.6926943832106248,
+              "mean_attr": 0.02473908511466517,
+              "doc_freq": 28,
+              "rank": 13
+            },
+            {
+              "word": "pilipinasdebates2022",
+              "sum_attr": 0.654034923372282,
+              "mean_attr": 0.1635087308430705,
+              "doc_freq": 4,
+              "rank": 14
+            },
+            {
+              "word": "look",
+              "sum_attr": 0.646693609642697,
+              "mean_attr": 0.1293387219285394,
+              "doc_freq": 5,
+              "rank": 15
+            },
+            {
+              "word": "the",
+              "sum_attr": 0.621887796109574,
+              "mean_attr": 0.02487551184438296,
+              "doc_freq": 25,
+              "rank": 16
+            },
+            {
+              "word": "nga",
+              "sum_attr": 0.6066125355140818,
+              "mean_attr": 0.10110208925234697,
+              "doc_freq": 6,
+              "rank": 17
+            },
+            {
+              "word": "ourvoteourfuture",
+              "sum_attr": 0.5971717426887044,
+              "mean_attr": 0.1492929356721761,
+              "doc_freq": 4,
+              "rank": 18
+            },
+            {
+              "word": "at",
+              "sum_attr": 0.5955398837690058,
+              "mean_attr": 0.009605481996274288,
+              "doc_freq": 62,
+              "rank": 19
+            },
+            {
+              "word": "debate",
+              "sum_attr": 0.5848199006683196,
+              "mean_attr": 0.04873499172235996,
+              "doc_freq": 12,
+              "rank": 20
+            }
+          ],
+          "toward_credible_unfiltered": [
+            {
+              "word": ",",
+              "sum_attr": -0.40403012692032597,
+              "mean_attr": -0.036730011538211454,
+              "doc_freq": 11,
+              "rank": 1
+            },
+            {
+              "word": "jr",
+              "sum_attr": -0.35228416261878504,
+              "mean_attr": -0.03202583296534409,
+              "doc_freq": 11,
+              "rank": 2
+            },
+            {
+              "word": "2022",
+              "sum_attr": -0.29699061794306053,
+              "mean_attr": -0.029699061794306054,
+              "doc_freq": 10,
+              "rank": 3
+            },
+            {
+              "word": "para",
+              "sum_attr": -0.2753319467672329,
+              "mean_attr": -0.008604123336476028,
+              "doc_freq": 32,
+              "rank": 4
+            },
+            {
+              "word": "feb",
+              "sum_attr": -0.27413359433905804,
+              "mean_attr": -0.09137786477968601,
+              "doc_freq": 3,
+              "rank": 5
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.2490347510313167,
+              "mean_attr": -0.08301158367710557,
+              "doc_freq": 3,
+              "rank": 6
+            },
+            {
+              "word": "audit",
+              "sum_attr": -0.18841747806020887,
+              "mean_attr": -0.047104369515052216,
+              "doc_freq": 4,
+              "rank": 7
+            },
+            {
+              "word": "duterte",
+              "sum_attr": -0.16204880876636518,
+              "mean_attr": -0.040512202191591296,
+              "doc_freq": 4,
+              "rank": 8
+            },
+            {
+              "word": "senador",
+              "sum_attr": -0.16146055262951756,
+              "mean_attr": -0.05382018420983919,
+              "doc_freq": 3,
+              "rank": 9
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": -0.15273692780989784,
+              "mean_attr": -0.015273692780989783,
+              "doc_freq": 10,
+              "rank": 10
+            },
+            {
+              "word": "commission",
+              "sum_attr": -0.15153046968215453,
+              "mean_attr": -0.025255078280359087,
+              "doc_freq": 6,
+              "rank": 11
+            },
+            {
+              "word": "araw",
+              "sum_attr": -0.1486148927645207,
+              "mean_attr": -0.024769148794086784,
+              "doc_freq": 6,
+              "rank": 12
+            },
+            {
+              "word": "aspirant",
+              "sum_attr": -0.14180057331430473,
+              "mean_attr": -0.04726685777143491,
+              "doc_freq": 3,
+              "rank": 13
+            },
+            {
+              "word": "natin",
+              "sum_attr": -0.13699344110332992,
+              "mean_attr": -0.008058437711960584,
+              "doc_freq": 17,
+              "rank": 14
+            },
+            {
+              "word": "sen",
+              "sum_attr": -0.13346398084176242,
+              "mean_attr": -0.04448799361392081,
+              "doc_freq": 3,
+              "rank": 15
+            },
+            {
+              "word": "transparency",
+              "sum_attr": -0.12687257371575233,
+              "mean_attr": -0.04229085790525078,
+              "doc_freq": 3,
+              "rank": 16
+            },
+            {
+              "word": "social",
+              "sum_attr": -0.12353416687180604,
+              "mean_attr": -0.041178055623935346,
+              "doc_freq": 3,
+              "rank": 17
+            },
+            {
+              "word": "-",
+              "sum_attr": -0.1208502426289802,
+              "mean_attr": -0.03021256065724505,
+              "doc_freq": 4,
+              "rank": 18
+            },
+            {
+              "word": "on",
+              "sum_attr": -0.10799470626836977,
+              "mean_attr": -0.008307285097566905,
+              "doc_freq": 13,
+              "rank": 19
+            },
+            {
+              "word": "fake",
+              "sum_attr": -0.10172577176080752,
+              "mean_attr": -0.03390859058693584,
+              "doc_freq": 3,
+              "rank": 20
+            }
+          ]
+        },
+        "pred_credible": {
+          "n_posts": 7,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 4,
+          "dropped_non_alnum_words_ge_min_df": 0,
+          "n_qualifying_toward_not_credible": 0,
+          "n_qualifying_toward_credible": 8,
+          "n_qualifying_toward_not_credible_unfiltered": 0,
+          "n_qualifying_toward_credible_unfiltered": 8,
+          "toward_not_credible": [],
+          "toward_credible": [
+            {
+              "word": "sa",
+              "sum_attr": -0.21362016925261795,
+              "mean_attr": -0.05340504231315449,
+              "doc_freq": 4,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.1579420298272719,
+              "mean_attr": -0.0526473432757573,
+              "doc_freq": 3,
+              "rank": 2,
+              "category": "political names and entities"
+            },
+            {
+              "word": "of",
+              "sum_attr": -0.10212520814703807,
+              "mean_attr": -0.03404173604901269,
+              "doc_freq": 3,
+              "rank": 3,
+              "category": "function words and other"
+            },
+            {
+              "word": "na",
+              "sum_attr": -0.07948673038946637,
+              "mean_attr": -0.019871682597366592,
+              "doc_freq": 4,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.04384519886921206,
+              "mean_attr": -0.010961299717303015,
+              "doc_freq": 4,
+              "rank": 5,
+              "category": "function words and other"
+            },
+            {
+              "word": "the",
+              "sum_attr": -0.04129004437934736,
+              "mean_attr": -0.013763348126449118,
+              "doc_freq": 3,
+              "rank": 6,
+              "category": "function words and other"
+            },
+            {
+              "word": "ang",
+              "sum_attr": -0.032139025720285895,
+              "mean_attr": -0.010713008573428632,
+              "doc_freq": 3,
+              "rank": 7,
+              "category": "function words and other"
+            },
+            {
+              "word": "ng",
+              "sum_attr": -0.03162193315184278,
+              "mean_attr": -0.010540644383947593,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [],
+          "toward_credible_unfiltered": [
+            {
+              "word": "sa",
+              "sum_attr": -0.21362016925261795,
+              "mean_attr": -0.05340504231315449,
+              "doc_freq": 4,
+              "rank": 1
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.1579420298272719,
+              "mean_attr": -0.0526473432757573,
+              "doc_freq": 3,
+              "rank": 2
+            },
+            {
+              "word": "of",
+              "sum_attr": -0.10212520814703807,
+              "mean_attr": -0.03404173604901269,
+              "doc_freq": 3,
+              "rank": 3
+            },
+            {
+              "word": "na",
+              "sum_attr": -0.07948673038946637,
+              "mean_attr": -0.019871682597366592,
+              "doc_freq": 4,
+              "rank": 4
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.04384519886921206,
+              "mean_attr": -0.010961299717303015,
+              "doc_freq": 4,
+              "rank": 5
+            },
+            {
+              "word": "the",
+              "sum_attr": -0.04129004437934736,
+              "mean_attr": -0.013763348126449118,
+              "doc_freq": 3,
+              "rank": 6
+            },
+            {
+              "word": "ang",
+              "sum_attr": -0.032139025720285895,
+              "mean_attr": -0.010713008573428632,
+              "doc_freq": 3,
+              "rank": 7
+            },
+            {
+              "word": "ng",
+              "sum_attr": -0.03162193315184278,
+              "mean_attr": -0.010540644383947593,
+              "doc_freq": 3,
+              "rank": 8
+            }
+          ]
+        }
+      },
+      "primary_category_counts": {
+        "political names and entities": 5,
+        "election-related terms": 2,
+        "Taglish expressions and slang": 0,
+        "hashtags and meme phrases": 3,
+        "issue-related keywords": 0,
+        "function words and other": 10
+      }
+    },
+    "xlmr": {
+      "n_posts": 152,
+      "n_pred_not_credible": 144,
+      "n_pred_credible": 8,
+      "expected_fp_plus_tp": 144,
+      "matches_external_metrics": true,
+      "completeness": {
+        "n": 152,
+        "rel_error_mean": 0.020454833762056156,
+        "rel_error_median": 0.01675322968288525,
+        "rel_error_max": 0.3217928263669503,
+        "share_within_0.05": 0.9802631578947368,
+        "tolerance": 0.05,
+        "converged_count": 149,
+        "unconverged_count": 3,
+        "truncated_count": 4,
+        "n_steps_mean": 168.42,
+        "n_steps_max": 800,
+        "n_steps_counts": {
+          "100": 88,
+          "200": 52,
+          "400": 8,
+          "800": 4
+        }
+      },
+      "groups": {
+        "pred_not_credible": {
+          "n_posts": 144,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 60,
+          "dropped_non_alnum_words_ge_min_df": 6,
+          "n_qualifying_toward_not_credible": 204,
+          "n_qualifying_toward_credible": 70,
+          "n_qualifying_toward_not_credible_unfiltered": 209,
+          "n_qualifying_toward_credible_unfiltered": 71,
+          "toward_not_credible": [
+            {
+              "word": "at",
+              "sum_attr": 1.367651323951166,
+              "mean_attr": 0.022794188732519434,
+              "doc_freq": 60,
+              "rank": 1,
+              "bootstrap_top20_count": 1000,
+              "bootstrap_top20_share": 1.0,
+              "category": "function words and other"
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 1.2654450924229677,
+              "mean_attr": 0.03834682098251417,
+              "doc_freq": 33,
+              "rank": 2,
+              "bootstrap_top20_count": 976,
+              "bootstrap_top20_share": 0.976,
+              "category": "political names and entities"
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": 1.1231877555086027,
+              "mean_attr": 0.04159954650031862,
+              "doc_freq": 27,
+              "rank": 3,
+              "bootstrap_top20_count": 997,
+              "bootstrap_top20_share": 0.997,
+              "category": "election-related terms"
+            },
+            {
+              "word": "na",
+              "sum_attr": 1.0220048563608497,
+              "mean_attr": 0.011108748438704888,
+              "doc_freq": 92,
+              "rank": 4,
+              "bootstrap_top20_count": 945,
+              "bootstrap_top20_share": 0.945,
+              "category": "function words and other"
+            },
+            {
+              "word": "marcos",
+              "sum_attr": 0.822361766864068,
+              "mean_attr": 0.03162929872554108,
+              "doc_freq": 26,
+              "rank": 5,
+              "bootstrap_top20_count": 959,
+              "bootstrap_top20_share": 0.959,
+              "category": "political names and entities"
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.6426975713466004,
+              "mean_attr": 0.018362787752760013,
+              "doc_freq": 35,
+              "rank": 6,
+              "bootstrap_top20_count": 851,
+              "bootstrap_top20_share": 0.851,
+              "category": "function words and other"
+            },
+            {
+              "word": "jr",
+              "sum_attr": 0.5526498566471085,
+              "mean_attr": 0.04605415472059238,
+              "doc_freq": 12,
+              "rank": 7,
+              "bootstrap_top20_count": 553,
+              "bootstrap_top20_share": 0.553,
+              "category": "political names and entities"
+            },
+            {
+              "word": "of",
+              "sum_attr": 0.5422982652503121,
+              "mean_attr": 0.022595761052096337,
+              "doc_freq": 24,
+              "rank": 8,
+              "bootstrap_top20_count": 655,
+              "bootstrap_top20_share": 0.655,
+              "category": "function words and other"
+            },
+            {
+              "word": "ay",
+              "sum_attr": 0.4956563822305495,
+              "mean_attr": 0.023602684868121403,
+              "doc_freq": 21,
+              "rank": 9,
+              "bootstrap_top20_count": 603,
+              "bootstrap_top20_share": 0.603,
+              "category": "function words and other"
+            },
+            {
+              "word": "to",
+              "sum_attr": 0.48267431716453535,
+              "mean_attr": 0.022984491293549302,
+              "doc_freq": 21,
+              "rank": 10,
+              "bootstrap_top20_count": 551,
+              "bootstrap_top20_share": 0.551,
+              "category": "function words and other"
+            },
+            {
+              "word": "a",
+              "sum_attr": 0.46074432112867125,
+              "mean_attr": 0.025596906729370626,
+              "doc_freq": 18,
+              "rank": 11,
+              "bootstrap_top20_count": 519,
+              "bootstrap_top20_share": 0.519,
+              "category": "function words and other"
+            },
+            {
+              "word": "sa",
+              "sum_attr": 0.44682736437927373,
+              "mean_attr": 0.004964748493103042,
+              "doc_freq": 90,
+              "rank": 12,
+              "bootstrap_top20_count": 505,
+              "bootstrap_top20_share": 0.505,
+              "category": "function words and other"
+            },
+            {
+              "word": "kay",
+              "sum_attr": 0.4050561666802659,
+              "mean_attr": 0.036823287880024175,
+              "doc_freq": 11,
+              "rank": 13,
+              "bootstrap_top20_count": 407,
+              "bootstrap_top20_share": 0.407,
+              "category": "function words and other"
+            },
+            {
+              "word": "mga",
+              "sum_attr": 0.4026356668622461,
+              "mean_attr": 0.007320648488404475,
+              "doc_freq": 55,
+              "rank": 14,
+              "bootstrap_top20_count": 415,
+              "bootstrap_top20_share": 0.415,
+              "category": "function words and other"
+            },
+            {
+              "word": "kung",
+              "sum_attr": 0.3955793356389994,
+              "mean_attr": 0.021976629757722188,
+              "doc_freq": 18,
+              "rank": 15,
+              "bootstrap_top20_count": 321,
+              "bootstrap_top20_share": 0.321,
+              "category": "function words and other"
+            },
+            {
+              "word": "candidate",
+              "sum_attr": 0.36923885939698664,
+              "mean_attr": 0.0263742042426419,
+              "doc_freq": 14,
+              "rank": 16,
+              "bootstrap_top20_count": 278,
+              "bootstrap_top20_share": 0.278,
+              "category": "election-related terms"
+            },
+            {
+              "word": "i",
+              "sum_attr": 0.3493293910742023,
+              "mean_attr": 0.04366617388427529,
+              "doc_freq": 8,
+              "rank": 17,
+              "bootstrap_top20_count": 262,
+              "bootstrap_top20_share": 0.262,
+              "category": "function words and other"
+            },
+            {
+              "word": "itong",
+              "sum_attr": 0.34702649651375744,
+              "mean_attr": 0.08675662412843936,
+              "doc_freq": 4,
+              "rank": 18,
+              "bootstrap_top20_count": 268,
+              "bootstrap_top20_share": 0.268,
+              "category": "function words and other"
+            },
+            {
+              "word": "audit",
+              "sum_attr": 0.34099367496522265,
+              "mean_attr": 0.08524841874130566,
+              "doc_freq": 4,
+              "rank": 19,
+              "bootstrap_top20_count": 276,
+              "bootstrap_top20_share": 0.276,
+              "category": "function words and other"
+            },
+            {
+              "word": "ito",
+              "sum_attr": 0.3181677803485926,
+              "mean_attr": 0.017675987797144035,
+              "doc_freq": 18,
+              "rank": 20,
+              "bootstrap_top20_count": 206,
+              "bootstrap_top20_share": 0.206,
+              "category": "function words and other"
+            }
+          ],
+          "toward_credible": [
+            {
+              "word": "ng",
+              "sum_attr": -1.1878283245753627,
+              "mean_attr": -0.012772347576079169,
+              "doc_freq": 93,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.568244574435524,
+              "mean_attr": -0.02104609534946385,
+              "doc_freq": 27,
+              "rank": 2,
+              "category": "political names and entities"
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": -0.5316841553042059,
+              "mean_attr": -0.05907601725602288,
+              "doc_freq": 9,
+              "rank": 3,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "bongbong",
+              "sum_attr": -0.4630910848927176,
+              "mean_attr": -0.046309108489271764,
+              "doc_freq": 10,
+              "rank": 4,
+              "category": "political names and entities"
+            },
+            {
+              "word": "duterte",
+              "sum_attr": -0.39734663745569776,
+              "mean_attr": -0.13244887915189926,
+              "doc_freq": 3,
+              "rank": 5,
+              "category": "political names and entities"
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": -0.3624607430884352,
+              "mean_attr": -0.0329509766444032,
+              "doc_freq": 11,
+              "rank": 6,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "ayon",
+              "sum_attr": -0.3227114016675947,
+              "mean_attr": -0.04610162880965639,
+              "doc_freq": 7,
+              "rank": 7,
+              "category": "function words and other"
+            },
+            {
+              "word": "votesafepilipinas",
+              "sum_attr": -0.23172238196183786,
+              "mean_attr": -0.07724079398727929,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.18147275427874643,
+              "mean_attr": -0.04536818856968661,
+              "doc_freq": 4,
+              "rank": 9,
+              "category": "function words and other"
+            },
+            {
+              "word": "laban",
+              "sum_attr": -0.15944596004870631,
+              "mean_attr": -0.03188919200974126,
+              "doc_freq": 5,
+              "rank": 10,
+              "category": "Taglish expressions and slang"
+            },
+            {
+              "word": "marami",
+              "sum_attr": -0.1437139311102753,
+              "mean_attr": -0.0479046437034251,
+              "doc_freq": 3,
+              "rank": 11,
+              "category": "function words and other"
+            },
+            {
+              "word": "bir",
+              "sum_attr": -0.14066603653922682,
+              "mean_attr": -0.04688867884640894,
+              "doc_freq": 3,
+              "rank": 12,
+              "category": "issue-related keywords"
+            },
+            {
+              "word": "bansa",
+              "sum_attr": -0.12379182021219276,
+              "mean_attr": -0.04126394007073092,
+              "doc_freq": 3,
+              "rank": 13,
+              "category": "function words and other"
+            },
+            {
+              "word": "samasamatayopilipino",
+              "sum_attr": -0.12329742377492633,
+              "mean_attr": -0.041099141258308776,
+              "doc_freq": 3,
+              "rank": 14,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "isang",
+              "sum_attr": -0.11847451350670661,
+              "mean_attr": -0.019745752251117767,
+              "doc_freq": 6,
+              "rank": 15,
+              "category": "function words and other"
+            },
+            {
+              "word": "breaking",
+              "sum_attr": -0.1172620194602556,
+              "mean_attr": -0.02345240389205112,
+              "doc_freq": 5,
+              "rank": 16,
+              "category": "issue-related keywords"
+            },
+            {
+              "word": "card",
+              "sum_attr": -0.11155252797276027,
+              "mean_attr": -0.03718417599092009,
+              "doc_freq": 3,
+              "rank": 17,
+              "category": "issue-related keywords"
+            },
+            {
+              "word": "nle2022",
+              "sum_attr": -0.11088739228561142,
+              "mean_attr": -0.027721848071402856,
+              "doc_freq": 4,
+              "rank": 18,
+              "category": "hashtags and meme phrases"
+            },
+            {
+              "word": "gobyerno",
+              "sum_attr": -0.10113601619397333,
+              "mean_attr": -0.03371200539799111,
+              "doc_freq": 3,
+              "rank": 19,
+              "category": "political names and entities"
+            },
+            {
+              "word": "also",
+              "sum_attr": -0.09176259198520967,
+              "mean_attr": -0.030587530661736556,
+              "doc_freq": 3,
+              "rank": 20,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [
+            {
+              "word": "at",
+              "sum_attr": 1.367651323951166,
+              "mean_attr": 0.022794188732519434,
+              "doc_freq": 60,
+              "rank": 1
+            },
+            {
+              "word": "robredo",
+              "sum_attr": 1.2654450924229677,
+              "mean_attr": 0.03834682098251417,
+              "doc_freq": 33,
+              "rank": 2
+            },
+            {
+              "word": "eleksyon",
+              "sum_attr": 1.1231877555086027,
+              "mean_attr": 0.04159954650031862,
+              "doc_freq": 27,
+              "rank": 3
+            },
+            {
+              "word": "na",
+              "sum_attr": 1.0220048563608497,
+              "mean_attr": 0.011108748438704888,
+              "doc_freq": 92,
+              "rank": 4
+            },
+            {
+              "word": "marcos",
+              "sum_attr": 0.822361766864068,
+              "mean_attr": 0.03162929872554108,
+              "doc_freq": 26,
+              "rank": 5
+            },
+            {
+              "word": "hindi",
+              "sum_attr": 0.6426975713466004,
+              "mean_attr": 0.018362787752760013,
+              "doc_freq": 35,
+              "rank": 6
+            },
+            {
+              "word": "jr",
+              "sum_attr": 0.5526498566471085,
+              "mean_attr": 0.04605415472059238,
+              "doc_freq": 12,
+              "rank": 7
+            },
+            {
+              "word": "of",
+              "sum_attr": 0.5422982652503121,
+              "mean_attr": 0.022595761052096337,
+              "doc_freq": 24,
+              "rank": 8
+            },
+            {
+              "word": "ay",
+              "sum_attr": 0.4956563822305495,
+              "mean_attr": 0.023602684868121403,
+              "doc_freq": 21,
+              "rank": 9
+            },
+            {
+              "word": "to",
+              "sum_attr": 0.48267431716453535,
+              "mean_attr": 0.022984491293549302,
+              "doc_freq": 21,
+              "rank": 10
+            },
+            {
+              "word": "a",
+              "sum_attr": 0.46074432112867125,
+              "mean_attr": 0.025596906729370626,
+              "doc_freq": 18,
+              "rank": 11
+            },
+            {
+              "word": "sa",
+              "sum_attr": 0.44682736437927373,
+              "mean_attr": 0.004964748493103042,
+              "doc_freq": 90,
+              "rank": 12
+            },
+            {
+              "word": ",",
+              "sum_attr": 0.4129262275409755,
+              "mean_attr": 0.0375387479582705,
+              "doc_freq": 11,
+              "rank": 13
+            },
+            {
+              "word": "kay",
+              "sum_attr": 0.4050561666802659,
+              "mean_attr": 0.036823287880024175,
+              "doc_freq": 11,
+              "rank": 14
+            },
+            {
+              "word": "mga",
+              "sum_attr": 0.4026356668622461,
+              "mean_attr": 0.007320648488404475,
+              "doc_freq": 55,
+              "rank": 15
+            },
+            {
+              "word": "kung",
+              "sum_attr": 0.3955793356389994,
+              "mean_attr": 0.021976629757722188,
+              "doc_freq": 18,
+              "rank": 16
+            },
+            {
+              "word": "candidate",
+              "sum_attr": 0.36923885939698664,
+              "mean_attr": 0.0263742042426419,
+              "doc_freq": 14,
+              "rank": 17
+            },
+            {
+              "word": "i",
+              "sum_attr": 0.3493293910742023,
+              "mean_attr": 0.04366617388427529,
+              "doc_freq": 8,
+              "rank": 18
+            },
+            {
+              "word": "itong",
+              "sum_attr": 0.34702649651375744,
+              "mean_attr": 0.08675662412843936,
+              "doc_freq": 4,
+              "rank": 19
+            },
+            {
+              "word": "audit",
+              "sum_attr": 0.34099367496522265,
+              "mean_attr": 0.08524841874130566,
+              "doc_freq": 4,
+              "rank": 20
+            }
+          ],
+          "toward_credible_unfiltered": [
+            {
+              "word": "ng",
+              "sum_attr": -1.1878283245753627,
+              "mean_attr": -0.012772347576079169,
+              "doc_freq": 93,
+              "rank": 1
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.568244574435524,
+              "mean_attr": -0.02104609534946385,
+              "doc_freq": 27,
+              "rank": 2
+            },
+            {
+              "word": "desisyon2022",
+              "sum_attr": -0.5316841553042059,
+              "mean_attr": -0.05907601725602288,
+              "doc_freq": 9,
+              "rank": 3
+            },
+            {
+              "word": "bongbong",
+              "sum_attr": -0.4630910848927176,
+              "mean_attr": -0.046309108489271764,
+              "doc_freq": 10,
+              "rank": 4
+            },
+            {
+              "word": "duterte",
+              "sum_attr": -0.39734663745569776,
+              "mean_attr": -0.13244887915189926,
+              "doc_freq": 3,
+              "rank": 5
+            },
+            {
+              "word": "halalan2022",
+              "sum_attr": -0.3624607430884352,
+              "mean_attr": -0.0329509766444032,
+              "doc_freq": 11,
+              "rank": 6
+            },
+            {
+              "word": "ayon",
+              "sum_attr": -0.3227114016675947,
+              "mean_attr": -0.04610162880965639,
+              "doc_freq": 7,
+              "rank": 7
+            },
+            {
+              "word": "votesafepilipinas",
+              "sum_attr": -0.23172238196183786,
+              "mean_attr": -0.07724079398727929,
+              "doc_freq": 3,
+              "rank": 8
+            },
+            {
+              "word": "|",
+              "sum_attr": -0.2099927670639519,
+              "mean_attr": -0.007241129898756962,
+              "doc_freq": 29,
+              "rank": 9
+            },
+            {
+              "word": "said",
+              "sum_attr": -0.18147275427874643,
+              "mean_attr": -0.04536818856968661,
+              "doc_freq": 4,
+              "rank": 10
+            },
+            {
+              "word": "laban",
+              "sum_attr": -0.15944596004870631,
+              "mean_attr": -0.03188919200974126,
+              "doc_freq": 5,
+              "rank": 11
+            },
+            {
+              "word": "marami",
+              "sum_attr": -0.1437139311102753,
+              "mean_attr": -0.0479046437034251,
+              "doc_freq": 3,
+              "rank": 12
+            },
+            {
+              "word": "bir",
+              "sum_attr": -0.14066603653922682,
+              "mean_attr": -0.04688867884640894,
+              "doc_freq": 3,
+              "rank": 13
+            },
+            {
+              "word": "bansa",
+              "sum_attr": -0.12379182021219276,
+              "mean_attr": -0.04126394007073092,
+              "doc_freq": 3,
+              "rank": 14
+            },
+            {
+              "word": "samasamatayopilipino",
+              "sum_attr": -0.12329742377492633,
+              "mean_attr": -0.041099141258308776,
+              "doc_freq": 3,
+              "rank": 15
+            },
+            {
+              "word": "isang",
+              "sum_attr": -0.11847451350670661,
+              "mean_attr": -0.019745752251117767,
+              "doc_freq": 6,
+              "rank": 16
+            },
+            {
+              "word": "breaking",
+              "sum_attr": -0.1172620194602556,
+              "mean_attr": -0.02345240389205112,
+              "doc_freq": 5,
+              "rank": 17
+            },
+            {
+              "word": "card",
+              "sum_attr": -0.11155252797276027,
+              "mean_attr": -0.03718417599092009,
+              "doc_freq": 3,
+              "rank": 18
+            },
+            {
+              "word": "nle2022",
+              "sum_attr": -0.11088739228561142,
+              "mean_attr": -0.027721848071402856,
+              "doc_freq": 4,
+              "rank": 19
+            },
+            {
+              "word": "gobyerno",
+              "sum_attr": -0.10113601619397333,
+              "mean_attr": -0.03371200539799111,
+              "doc_freq": 3,
+              "rank": 20
+            }
+          ]
+        },
+        "pred_credible": {
+          "n_posts": 8,
+          "min_df": 3,
+          "top_k": 20,
+          "dropped_mention_or_url_occurrences": 4,
+          "dropped_non_alnum_words_ge_min_df": 1,
+          "n_qualifying_toward_not_credible": 0,
+          "n_qualifying_toward_credible": 16,
+          "n_qualifying_toward_not_credible_unfiltered": 1,
+          "n_qualifying_toward_credible_unfiltered": 16,
+          "toward_not_credible": [],
+          "toward_credible": [
+            {
+              "word": "ng",
+              "sum_attr": -0.347460415601934,
+              "mean_attr": -0.04963720222884772,
+              "doc_freq": 7,
+              "rank": 1,
+              "category": "function words and other"
+            },
+            {
+              "word": "ang",
+              "sum_attr": -0.3117081735000201,
+              "mean_attr": -0.038963521687502514,
+              "doc_freq": 8,
+              "rank": 2,
+              "category": "function words and other"
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.28529401009588906,
+              "mean_attr": -0.07132350252397227,
+              "doc_freq": 4,
+              "rank": 3,
+              "category": "political names and entities"
+            },
+            {
+              "word": "sa",
+              "sum_attr": -0.24128029591719888,
+              "mean_attr": -0.03016003698964986,
+              "doc_freq": 8,
+              "rank": 4,
+              "category": "function words and other"
+            },
+            {
+              "word": "leni",
+              "sum_attr": -0.21595818988487087,
+              "mean_attr": -0.053989547471217716,
+              "doc_freq": 4,
+              "rank": 5,
+              "category": "political names and entities"
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.16346867316779018,
+              "mean_attr": -0.054489557722596726,
+              "doc_freq": 3,
+              "rank": 6,
+              "category": "political names and entities"
+            },
+            {
+              "word": "isang",
+              "sum_attr": -0.15799551450811816,
+              "mean_attr": -0.03949887862702954,
+              "doc_freq": 4,
+              "rank": 7,
+              "category": "function words and other"
+            },
+            {
+              "word": "city",
+              "sum_attr": -0.09972756362885246,
+              "mean_attr": -0.03324252120961749,
+              "doc_freq": 3,
+              "rank": 8,
+              "category": "function words and other"
+            },
+            {
+              "word": "na",
+              "sum_attr": -0.08922866933756614,
+              "mean_attr": -0.014871444889594356,
+              "doc_freq": 6,
+              "rank": 9,
+              "category": "function words and other"
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.08492949508937304,
+              "mean_attr": -0.01415491584822884,
+              "doc_freq": 6,
+              "rank": 10,
+              "category": "function words and other"
+            },
+            {
+              "word": "ito",
+              "sum_attr": -0.058240676996790176,
+              "mean_attr": -0.019413558998930058,
+              "doc_freq": 3,
+              "rank": 11,
+              "category": "function words and other"
+            },
+            {
+              "word": "mga",
+              "sum_attr": -0.05332991674205473,
+              "mean_attr": -0.013332479185513682,
+              "doc_freq": 4,
+              "rank": 12,
+              "category": "function words and other"
+            },
+            {
+              "word": "robredo",
+              "sum_attr": -0.029780998487000408,
+              "mean_attr": -0.007445249621750102,
+              "doc_freq": 4,
+              "rank": 13,
+              "category": "political names and entities"
+            },
+            {
+              "word": "rally",
+              "sum_attr": -0.013768558383801813,
+              "mean_attr": -0.004589519461267271,
+              "doc_freq": 3,
+              "rank": 14,
+              "category": "election-related terms"
+            },
+            {
+              "word": "candidate",
+              "sum_attr": -0.0058864250888715245,
+              "mean_attr": -0.001962141696290508,
+              "doc_freq": 3,
+              "rank": 15,
+              "category": "election-related terms"
+            },
+            {
+              "word": "at",
+              "sum_attr": -0.0015070582683355954,
+              "mean_attr": -0.00037676456708389885,
+              "doc_freq": 4,
+              "rank": 16,
+              "category": "function words and other"
+            }
+          ],
+          "toward_not_credible_unfiltered": [
+            {
+              "word": "|",
+              "sum_attr": 0.028615740213583624,
+              "mean_attr": 0.009538580071194541,
+              "doc_freq": 3,
+              "rank": 1
+            }
+          ],
+          "toward_credible_unfiltered": [
+            {
+              "word": "ng",
+              "sum_attr": -0.347460415601934,
+              "mean_attr": -0.04963720222884772,
+              "doc_freq": 7,
+              "rank": 1
+            },
+            {
+              "word": "ang",
+              "sum_attr": -0.3117081735000201,
+              "mean_attr": -0.038963521687502514,
+              "doc_freq": 8,
+              "rank": 2
+            },
+            {
+              "word": "presidential",
+              "sum_attr": -0.28529401009588906,
+              "mean_attr": -0.07132350252397227,
+              "doc_freq": 4,
+              "rank": 3
+            },
+            {
+              "word": "sa",
+              "sum_attr": -0.24128029591719888,
+              "mean_attr": -0.03016003698964986,
+              "doc_freq": 8,
+              "rank": 4
+            },
+            {
+              "word": "leni",
+              "sum_attr": -0.21595818988487087,
+              "mean_attr": -0.053989547471217716,
+              "doc_freq": 4,
+              "rank": 5
+            },
+            {
+              "word": "comelec",
+              "sum_attr": -0.16346867316779018,
+              "mean_attr": -0.054489557722596726,
+              "doc_freq": 3,
+              "rank": 6
+            },
+            {
+              "word": "isang",
+              "sum_attr": -0.15799551450811816,
+              "mean_attr": -0.03949887862702954,
+              "doc_freq": 4,
+              "rank": 7
+            },
+            {
+              "word": "city",
+              "sum_attr": -0.09972756362885246,
+              "mean_attr": -0.03324252120961749,
+              "doc_freq": 3,
+              "rank": 8
+            },
+            {
+              "word": "na",
+              "sum_attr": -0.08922866933756614,
+              "mean_attr": -0.014871444889594356,
+              "doc_freq": 6,
+              "rank": 9
+            },
+            {
+              "word": "ni",
+              "sum_attr": -0.08492949508937304,
+              "mean_attr": -0.01415491584822884,
+              "doc_freq": 6,
+              "rank": 10
+            },
+            {
+              "word": "ito",
+              "sum_attr": -0.058240676996790176,
+              "mean_attr": -0.019413558998930058,
+              "doc_freq": 3,
+              "rank": 11
+            },
+            {
+              "word": "mga",
+              "sum_attr": -0.05332991674205473,
+              "mean_attr": -0.013332479185513682,
+              "doc_freq": 4,
+              "rank": 12
+            },
+            {
+              "word": "robredo",
+              "sum_attr": -0.029780998487000408,
+              "mean_attr": -0.007445249621750102,
+              "doc_freq": 4,
+              "rank": 13
+            },
+            {
+              "word": "rally",
+              "sum_attr": -0.013768558383801813,
+              "mean_attr": -0.004589519461267271,
+              "doc_freq": 3,
+              "rank": 14
+            },
+            {
+              "word": "candidate",
+              "sum_attr": -0.0058864250888715245,
+              "mean_attr": -0.001962141696290508,
+              "doc_freq": 3,
+              "rank": 15
+            },
+            {
+              "word": "at",
+              "sum_attr": -0.0015070582683355954,
+              "mean_attr": -0.00037676456708389885,
+              "doc_freq": 4,
+              "rank": 16
+            }
+          ]
+        }
+      },
+      "primary_category_counts": {
+        "political names and entities": 3,
+        "election-related terms": 2,
+        "Taglish expressions and slang": 0,
+        "hashtags and meme phrases": 0,
+        "issue-related keywords": 0,
+        "function words and other": 15
+      }
+    }
+  },
+  "cross_model": {
+    "primary_word_lists": {
+      "roberta-tagalog": [
+        "ang",
+        "na",
+        "ng",
+        "mga",
+        "leni",
+        "at",
+        "ay",
+        "look",
+        "halalan2022",
+        "robredo",
+        "voteph",
+        "hindi",
+        "yung",
+        "eleksyon2022",
+        "presidential",
+        "phvote",
+        "ito",
+        "debate",
+        "yan",
+        "is"
+      ],
+      "mbert": [
+        "ng",
+        "leni",
+        "ang",
+        "sa",
+        "na",
+        "eleksyon",
+        "mga",
+        "marcos",
+        "ay",
+        "robredo",
+        "comelec",
+        "voteph",
+        "presidential",
+        "pilipinasdebates2022",
+        "look",
+        "the",
+        "nga",
+        "ourvoteourfuture",
+        "at",
+        "debate"
+      ],
+      "xlmr": [
+        "at",
+        "robredo",
+        "eleksyon",
+        "na",
+        "marcos",
+        "hindi",
+        "jr",
+        "of",
+        "ay",
+        "to",
+        "a",
+        "sa",
+        "kay",
+        "mga",
+        "kung",
+        "candidate",
+        "i",
+        "itong",
+        "audit",
+        "ito"
+      ]
+    },
+    "pairwise_jaccard": {
+      "roberta-tagalog|mbert": {
+        "jaccard": 0.4286,
+        "n_shared": 12,
+        "n_union": 28,
+        "shared_words": [
+          "ang",
+          "at",
+          "ay",
+          "debate",
+          "leni",
+          "look",
+          "mga",
+          "na",
+          "ng",
+          "presidential",
+          "robredo",
+          "voteph"
+        ]
+      },
+      "roberta-tagalog|xlmr": {
+        "jaccard": 0.2121,
+        "n_shared": 7,
+        "n_union": 33,
+        "shared_words": [
+          "at",
+          "ay",
+          "hindi",
+          "ito",
+          "mga",
+          "na",
+          "robredo"
+        ]
+      },
+      "mbert|xlmr": {
+        "jaccard": 0.25,
+        "n_shared": 8,
+        "n_union": 32,
+        "shared_words": [
+          "at",
+          "ay",
+          "eleksyon",
+          "marcos",
+          "mga",
+          "na",
+          "robredo",
+          "sa"
+        ]
+      }
+    },
+    "in_all_three": [
+      "at",
+      "ay",
+      "mga",
+      "na",
+      "robredo"
+    ],
+    "in_exactly_two": {
+      "roberta-tagalog|mbert": [
+        "ang",
+        "debate",
+        "leni",
+        "look",
+        "ng",
+        "presidential",
+        "voteph"
+      ],
+      "mbert|xlmr": [
+        "eleksyon",
+        "marcos",
+        "sa"
+      ],
+      "roberta-tagalog|xlmr": [
+        "hindi",
+        "ito"
+      ]
+    },
+    "in_only_one": {
+      "roberta-tagalog": [
+        "eleksyon2022",
+        "halalan2022",
+        "is",
+        "phvote",
+        "yan",
+        "yung"
+      ],
+      "mbert": [
+        "comelec",
+        "nga",
+        "ourvoteourfuture",
+        "pilipinasdebates2022",
+        "the"
+      ],
+      "xlmr": [
+        "a",
+        "audit",
+        "candidate",
+        "i",
+        "itong",
+        "jr",
+        "kay",
+        "kung",
+        "of",
+        "to"
+      ]
+    },
+    "candidate_names_with_rank": {
+      "roberta-tagalog": [
+        {
+          "word": "leni",
+          "candidate": "robredo",
+          "rank": 5,
+          "sum_attr": 1.5099696366328184,
+          "doc_freq": 35
+        },
+        {
+          "word": "robredo",
+          "candidate": "robredo",
+          "rank": 10,
+          "sum_attr": 0.9759652014408572,
+          "doc_freq": 35
+        }
+      ],
+      "mbert": [
+        {
+          "word": "leni",
+          "candidate": "robredo",
+          "rank": 2,
+          "sum_attr": 2.937396099739872,
+          "doc_freq": 35
+        },
+        {
+          "word": "marcos",
+          "candidate": "marcos",
+          "rank": 8,
+          "sum_attr": 1.2324352212343805,
+          "doc_freq": 26
+        },
+        {
+          "word": "robredo",
+          "candidate": "robredo",
+          "rank": 10,
+          "sum_attr": 0.8462867237112178,
+          "doc_freq": 35
+        }
+      ],
+      "xlmr": [
+        {
+          "word": "robredo",
+          "candidate": "robredo",
+          "rank": 2,
+          "sum_attr": 1.2654450924229677,
+          "doc_freq": 33
+        },
+        {
+          "word": "marcos",
+          "candidate": "marcos",
+          "rank": 5,
+          "sum_attr": 0.822361766864068,
+          "doc_freq": 26
+        }
+      ]
+    },
+    "tagalog_or_taglish_counts": {
+      "roberta-tagalog": {
+        "count": 12,
+        "total_listed": 20,
+        "words": [
+          "ang",
+          "na",
+          "ng",
+          "mga",
+          "at",
+          "ay",
+          "halalan2022",
+          "hindi",
+          "yung",
+          "eleksyon2022",
+          "ito",
+          "yan"
+        ]
+      },
+      "mbert": {
+        "count": 10,
+        "total_listed": 20,
+        "words": [
+          "ng",
+          "ang",
+          "sa",
+          "na",
+          "eleksyon",
+          "mga",
+          "ay",
+          "pilipinasdebates2022",
+          "nga",
+          "at"
+        ]
+      },
+      "xlmr": {
+        "count": 11,
+        "total_listed": 20,
+        "words": [
+          "at",
+          "eleksyon",
+          "na",
+          "hindi",
+          "ay",
+          "sa",
+          "kay",
+          "mga",
+          "kung",
+          "itong",
+          "ito"
+        ]
+      }
+    },
+    "candidate_concentration_in_issue_categories": {
+      "status": "not assessed",
+      "reason": "issue_category tags exist for 0/152 posts in taglish_test.csv and 46/152 (30.3%) when joined to annotation_tab_import.csv, below the 50% (76/152) threshold.",
+      "coverage_in_taglish_test_csv": "0/152",
+      "coverage_in_annotation_tab_import": "46/152 (30.3%)"
+    }
+  },
+  "corpus_comparison": {
+    "n_posts": 152,
+    "label_counts": {
+      "0_not_credible": 34,
+      "1_credible": 118
+    },
+    "top_30_content_words": {
+      "all_posts": [
+        {
+          "rank": 1,
+          "word": "leni",
+          "count": 46,
+          "doc_freq": 37
+        },
+        {
+          "rank": 2,
+          "word": "robredo",
+          "count": 44,
+          "doc_freq": 37
+        },
+        {
+          "rank": 3,
+          "word": "presidential",
+          "count": 37,
+          "doc_freq": 31
+        },
+        {
+          "rank": 4,
+          "word": "comelec",
+          "count": 36,
+          "doc_freq": 34
+        },
+        {
+          "rank": 5,
+          "word": "marcos",
+          "count": 31,
+          "doc_freq": 28
+        },
+        {
+          "rank": 6,
+          "word": "eleksyon",
+          "count": 29,
+          "doc_freq": 28
+        },
+        {
+          "rank": 7,
+          "word": "candidate",
+          "count": 17,
+          "doc_freq": 17
+        },
+        {
+          "rank": 8,
+          "word": "vice",
+          "count": 17,
+          "doc_freq": 15
+        },
+        {
+          "rank": 9,
+          "word": "president",
+          "count": 16,
+          "doc_freq": 14
+        },
+        {
+          "rank": 10,
+          "word": "halalan2022",
+          "count": 13,
+          "doc_freq": 13
+        },
+        {
+          "rank": 11,
+          "word": "debate",
+          "count": 13,
+          "doc_freq": 12
+        },
+        {
+          "rank": 12,
+          "word": "survey",
+          "count": 13,
+          "doc_freq": 11
+        },
+        {
+          "rank": 13,
+          "word": "jr",
+          "count": 12,
+          "doc_freq": 12
+        },
+        {
+          "rank": 14,
+          "word": "vp",
+          "count": 12,
+          "doc_freq": 11
+        },
+        {
+          "rank": 15,
+          "word": "kailangan",
+          "count": 12,
+          "doc_freq": 9
+        },
+        {
+          "rank": 16,
+          "word": "bongbong",
+          "count": 11,
+          "doc_freq": 11
+        },
+        {
+          "rank": 17,
+          "word": "rally",
+          "count": 11,
+          "doc_freq": 9
+        },
+        {
+          "rank": 18,
+          "word": "2022",
+          "count": 10,
+          "doc_freq": 10
+        },
+        {
+          "rank": 19,
+          "word": "desisyon2022",
+          "count": 10,
+          "doc_freq": 10
+        },
+        {
+          "rank": 20,
+          "word": "kandidato",
+          "count": 10,
+          "doc_freq": 10
+        },
+        {
+          "rank": 21,
+          "word": "dapat",
+          "count": 9,
+          "doc_freq": 7
+        },
+        {
+          "rank": 22,
+          "word": "araw",
+          "count": 9,
+          "doc_freq": 6
+        },
+        {
+          "rank": 23,
+          "word": "elections",
+          "count": 8,
+          "doc_freq": 8
+        },
+        {
+          "rank": 24,
+          "word": "balota",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 25,
+          "word": "buong",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 26,
+          "word": "eleksyon2022",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 27,
+          "word": "tapos",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 28,
+          "word": "news",
+          "count": 7,
+          "doc_freq": 6
+        },
+        {
+          "rank": 29,
+          "word": "tao",
+          "count": 7,
+          "doc_freq": 6
+        },
+        {
+          "rank": 30,
+          "word": "totoo",
+          "count": 7,
+          "doc_freq": 6
+        }
+      ],
+      "not_credible_label_0": [
+        {
+          "rank": 1,
+          "word": "leni",
+          "count": 10,
+          "doc_freq": 8
+        },
+        {
+          "rank": 2,
+          "word": "robredo",
+          "count": 5,
+          "doc_freq": 5
+        },
+        {
+          "rank": 3,
+          "word": "marcos",
+          "count": 5,
+          "doc_freq": 4
+        },
+        {
+          "rank": 4,
+          "word": "president",
+          "count": 4,
+          "doc_freq": 4
+        },
+        {
+          "rank": 5,
+          "word": "kailangan",
+          "count": 4,
+          "doc_freq": 3
+        },
+        {
+          "rank": 6,
+          "word": "people",
+          "count": 4,
+          "doc_freq": 3
+        },
+        {
+          "rank": 7,
+          "word": "asia",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 8,
+          "word": "comelec",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 9,
+          "word": "dapat",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 10,
+          "word": "tapos",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 11,
+          "word": "presidential",
+          "count": 3,
+          "doc_freq": 2
+        },
+        {
+          "rank": 12,
+          "word": "vaccination",
+          "count": 3,
+          "doc_freq": 2
+        },
+        {
+          "rank": 13,
+          "word": "work",
+          "count": 3,
+          "doc_freq": 1
+        },
+        {
+          "rank": 14,
+          "word": "alam",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 15,
+          "word": "balota",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 16,
+          "word": "bbm",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 17,
+          "word": "bongbong",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 18,
+          "word": "breaking",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 19,
+          "word": "card",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 20,
+          "word": "cnn",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 21,
+          "word": "debate",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 22,
+          "word": "grabe",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 23,
+          "word": "media",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 24,
+          "word": "million",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 25,
+          "word": "norte",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 26,
+          "word": "own",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 27,
+          "word": "pera",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 28,
+          "word": "philippines",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 29,
+          "word": "producer",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 30,
+          "word": "pulse",
+          "count": 2,
+          "doc_freq": 2
+        }
+      ],
+      "credible_label_1": [
+        {
+          "rank": 1,
+          "word": "robredo",
+          "count": 39,
+          "doc_freq": 32
+        },
+        {
+          "rank": 2,
+          "word": "leni",
+          "count": 36,
+          "doc_freq": 29
+        },
+        {
+          "rank": 3,
+          "word": "presidential",
+          "count": 34,
+          "doc_freq": 29
+        },
+        {
+          "rank": 4,
+          "word": "comelec",
+          "count": 33,
+          "doc_freq": 31
+        },
+        {
+          "rank": 5,
+          "word": "eleksyon",
+          "count": 28,
+          "doc_freq": 27
+        },
+        {
+          "rank": 6,
+          "word": "marcos",
+          "count": 26,
+          "doc_freq": 24
+        },
+        {
+          "rank": 7,
+          "word": "candidate",
+          "count": 17,
+          "doc_freq": 17
+        },
+        {
+          "rank": 8,
+          "word": "vice",
+          "count": 15,
+          "doc_freq": 13
+        },
+        {
+          "rank": 9,
+          "word": "halalan2022",
+          "count": 13,
+          "doc_freq": 13
+        },
+        {
+          "rank": 10,
+          "word": "president",
+          "count": 12,
+          "doc_freq": 10
+        },
+        {
+          "rank": 11,
+          "word": "jr",
+          "count": 11,
+          "doc_freq": 11
+        },
+        {
+          "rank": 12,
+          "word": "debate",
+          "count": 11,
+          "doc_freq": 10
+        },
+        {
+          "rank": 13,
+          "word": "survey",
+          "count": 11,
+          "doc_freq": 9
+        },
+        {
+          "rank": 14,
+          "word": "desisyon2022",
+          "count": 10,
+          "doc_freq": 10
+        },
+        {
+          "rank": 15,
+          "word": "vp",
+          "count": 10,
+          "doc_freq": 10
+        },
+        {
+          "rank": 16,
+          "word": "rally",
+          "count": 10,
+          "doc_freq": 8
+        },
+        {
+          "rank": 17,
+          "word": "2022",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 18,
+          "word": "bongbong",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 19,
+          "word": "kandidato",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 20,
+          "word": "araw",
+          "count": 9,
+          "doc_freq": 6
+        },
+        {
+          "rank": 21,
+          "word": "elections",
+          "count": 8,
+          "doc_freq": 8
+        },
+        {
+          "rank": 22,
+          "word": "kailangan",
+          "count": 8,
+          "doc_freq": 6
+        },
+        {
+          "rank": 23,
+          "word": "buong",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 24,
+          "word": "eleksyon2022",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 25,
+          "word": "city",
+          "count": 7,
+          "doc_freq": 5
+        },
+        {
+          "rank": 26,
+          "word": "election",
+          "count": 6,
+          "doc_freq": 6
+        },
+        {
+          "rank": 27,
+          "word": "kiko",
+          "count": 6,
+          "doc_freq": 5
+        },
+        {
+          "rank": 28,
+          "word": "news",
+          "count": 6,
+          "doc_freq": 5
+        },
+        {
+          "rank": 29,
+          "word": "tao",
+          "count": 6,
+          "doc_freq": 5
+        },
+        {
+          "rank": 30,
+          "word": "totoo",
+          "count": 6,
+          "doc_freq": 5
+        }
+      ]
+    },
+    "top_20_bigrams": {
+      "all_posts": [
+        {
+          "rank": 1,
+          "bigram": "leni robredo",
+          "count": 29,
+          "doc_freq": 28
+        },
+        {
+          "rank": 2,
+          "bigram": "presidential candidate",
+          "count": 16,
+          "doc_freq": 16
+        },
+        {
+          "rank": 3,
+          "bigram": "bongbong marcos",
+          "count": 11,
+          "doc_freq": 11
+        },
+        {
+          "rank": 4,
+          "bigram": "vice president",
+          "count": 11,
+          "doc_freq": 11
+        },
+        {
+          "rank": 5,
+          "bigram": "vp leni",
+          "count": 10,
+          "doc_freq": 9
+        },
+        {
+          "rank": 6,
+          "bigram": "marcos jr",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 7,
+          "bigram": "president leni",
+          "count": 8,
+          "doc_freq": 8
+        },
+        {
+          "rank": 8,
+          "bigram": "eleksyon 2022",
+          "count": 4,
+          "doc_freq": 4
+        },
+        {
+          "rank": 9,
+          "bigram": "presidential debate",
+          "count": 4,
+          "doc_freq": 4
+        },
+        {
+          "rank": 10,
+          "bigram": "pulse asia",
+          "count": 4,
+          "doc_freq": 4
+        },
+        {
+          "rank": 11,
+          "bigram": "abscbnfactcheck rating",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 12,
+          "bigram": "asia survey",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 13,
+          "bigram": "elections comelec",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 14,
+          "bigram": "fake news",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 15,
+          "bigram": "ferdinand marcos",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 16,
+          "bigram": "kiko pangilinan",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 17,
+          "bigram": "piolo pascual",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 18,
+          "bigram": "pres leni",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 19,
+          "bigram": "presidential aspirant",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 20,
+          "bigram": "presidential candidates",
+          "count": 3,
+          "doc_freq": 3
+        }
+      ],
+      "not_credible_label_0": [
+        {
+          "rank": 1,
+          "bigram": "leni robredo",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 2,
+          "bigram": "bongbong marcos",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 3,
+          "bigram": "cnn philippines",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 4,
+          "bigram": "pulse asia",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 5,
+          "bigram": "vaccination card",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 6,
+          "bigram": "vice president",
+          "count": 2,
+          "doc_freq": 2
+        },
+        {
+          "rank": 7,
+          "bigram": "vp leni",
+          "count": 2,
+          "doc_freq": 1
+        },
+        {
+          "rank": 8,
+          "bigram": "12.3-m unliquidated",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 9,
+          "bigram": "20 pieces",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 10,
+          "bigram": "5.2 million",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 11,
+          "bigram": "61m balota",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 12,
+          "bigram": "70 million",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 13,
+          "bigram": "active transport",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 14,
+          "bigram": "added kailangan",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 15,
+          "bigram": "agri sector",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 16,
+          "bigram": "among people",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 17,
+          "bigram": "angat buhay",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 18,
+          "bigram": "ano'ng mangyayari",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 19,
+          "bigram": "anti-something platform",
+          "count": 1,
+          "doc_freq": 1
+        },
+        {
+          "rank": 20,
+          "bigram": "anywhere tapos",
+          "count": 1,
+          "doc_freq": 1
+        }
+      ],
+      "credible_label_1": [
+        {
+          "rank": 1,
+          "bigram": "leni robredo",
+          "count": 26,
+          "doc_freq": 25
+        },
+        {
+          "rank": 2,
+          "bigram": "presidential candidate",
+          "count": 16,
+          "doc_freq": 16
+        },
+        {
+          "rank": 3,
+          "bigram": "bongbong marcos",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 4,
+          "bigram": "vice president",
+          "count": 9,
+          "doc_freq": 9
+        },
+        {
+          "rank": 5,
+          "bigram": "marcos jr",
+          "count": 8,
+          "doc_freq": 8
+        },
+        {
+          "rank": 6,
+          "bigram": "vp leni",
+          "count": 8,
+          "doc_freq": 8
+        },
+        {
+          "rank": 7,
+          "bigram": "president leni",
+          "count": 7,
+          "doc_freq": 7
+        },
+        {
+          "rank": 8,
+          "bigram": "eleksyon 2022",
+          "count": 4,
+          "doc_freq": 4
+        },
+        {
+          "rank": 9,
+          "bigram": "abscbnfactcheck rating",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 10,
+          "bigram": "elections comelec",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 11,
+          "bigram": "fake news",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 12,
+          "bigram": "ferdinand marcos",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 13,
+          "bigram": "kiko pangilinan",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 14,
+          "bigram": "piolo pascual",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 15,
+          "bigram": "pres leni",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 16,
+          "bigram": "presidential aspirant",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 17,
+          "bigram": "presidential debate",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 18,
+          "bigram": "rating false",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 19,
+          "bigram": "social media",
+          "count": 3,
+          "doc_freq": 3
+        },
+        {
+          "rank": 20,
+          "bigram": "tsekph factsfirstph",
+          "count": 3,
+          "doc_freq": 3
+        }
+      ]
+    },
+    "candidate_mentions": {
+      "all_posts": {
+        "n_posts": 152,
+        "any_candidate_posts": 83,
+        "any_candidate_share": 0.5461,
+        "by_candidate": {
+          "marcos": {
+            "posts": 33,
+            "share": 0.2171,
+            "total_mentions": 51
+          },
+          "robredo": {
+            "posts": 47,
+            "share": 0.3092,
+            "total_mentions": 92
+          },
+          "duterte": {
+            "posts": 7,
+            "share": 0.0461,
+            "total_mentions": 10
+          },
+          "pacquiao": {
+            "posts": 2,
+            "share": 0.0132,
+            "total_mentions": 2
+          },
+          "moreno": {
+            "posts": 2,
+            "share": 0.0132,
+            "total_mentions": 3
+          },
+          "lacson": {
+            "posts": 3,
+            "share": 0.0197,
+            "total_mentions": 5
+          },
+          "sotto": {
+            "posts": 2,
+            "share": 0.0132,
+            "total_mentions": 4
+          },
+          "pangilinan": {
+            "posts": 6,
+            "share": 0.0395,
+            "total_mentions": 11
+          }
+        }
+      },
+      "not_credible_label_0": {
+        "n_posts": 34,
+        "any_candidate_posts": 18,
+        "any_candidate_share": 0.5294,
+        "by_candidate": {
+          "marcos": {
+            "posts": 7,
+            "share": 0.2059,
+            "total_mentions": 11
+          },
+          "robredo": {
+            "posts": 10,
+            "share": 0.2941,
+            "total_mentions": 16
+          },
+          "duterte": {
+            "posts": 3,
+            "share": 0.0882,
+            "total_mentions": 3
+          },
+          "pacquiao": {
+            "posts": 0,
+            "share": 0.0,
+            "total_mentions": 0
+          },
+          "moreno": {
+            "posts": 0,
+            "share": 0.0,
+            "total_mentions": 0
+          },
+          "lacson": {
+            "posts": 1,
+            "share": 0.0294,
+            "total_mentions": 2
+          },
+          "sotto": {
+            "posts": 0,
+            "share": 0.0,
+            "total_mentions": 0
+          },
+          "pangilinan": {
+            "posts": 0,
+            "share": 0.0,
+            "total_mentions": 0
+          }
+        }
+      },
+      "credible_label_1": {
+        "n_posts": 118,
+        "any_candidate_posts": 65,
+        "any_candidate_share": 0.5508,
+        "by_candidate": {
+          "marcos": {
+            "posts": 26,
+            "share": 0.2203,
+            "total_mentions": 40
+          },
+          "robredo": {
+            "posts": 37,
+            "share": 0.3136,
+            "total_mentions": 76
+          },
+          "duterte": {
+            "posts": 4,
+            "share": 0.0339,
+            "total_mentions": 7
+          },
+          "pacquiao": {
+            "posts": 2,
+            "share": 0.0169,
+            "total_mentions": 2
+          },
+          "moreno": {
+            "posts": 2,
+            "share": 0.0169,
+            "total_mentions": 3
+          },
+          "lacson": {
+            "posts": 2,
+            "share": 0.0169,
+            "total_mentions": 3
+          },
+          "sotto": {
+            "posts": 2,
+            "share": 0.0169,
+            "total_mentions": 4
+          },
+          "pangilinan": {
+            "posts": 6,
+            "share": 0.0508,
+            "total_mentions": 11
+          }
+        }
+      }
+    },
+    "platform_counts": {
+      "all_posts": {
+        "facebook": 39,
+        "x": 113
+      },
+      "not_credible_label_0": {
+        "facebook": 24,
+        "x": 10
+      },
+      "credible_label_1": {
+        "facebook": 15,
+        "x": 103
+      }
+    },
+    "tag_coverage": {
+      "n_posts": 152,
+      "in_taglish_test_csv": {
+        "candidate_political_actor": {
+          "count": 0,
+          "share": 0.0
+        },
+        "institution mentioned": {
+          "count": 0,
+          "share": 0.0
+        },
+        "issue_category": {
+          "count": 0,
+          "share": 0.0
+        },
+        "claim_type": {
+          "count": 0,
+          "share": 0.0
+        },
+        "language_pattern": {
+          "count": 0,
+          "share": 0.0
+        }
+      },
+      "joined_from_annotation_tab_import": {
+        "available": true,
+        "matched_posts": 152,
+        "by_field": {
+          "candidate_political_actor": {
+            "count": 50,
+            "share": 0.3289
+          },
+          "institution mentioned": {
+            "count": 13,
+            "share": 0.0855
+          },
+          "issue_category": {
+            "count": 46,
+            "share": 0.3026
+          },
+          "claim_type": {
+            "count": 46,
+            "share": 0.3026
+          },
+          "language_pattern": {
+            "count": 128,
+            "share": 0.8421
+          }
+        }
+      }
+    },
+    "hashtag_words_in_corpus": [
+      "2022nle",
+      "3",
+      "4",
+      "7",
+      "7kikopangilinanvicepresident",
+      "abscbnfactcheck",
+      "bbmsara2022",
+      "bilangpilipino2022",
+      "breaking",
+      "bumotoka",
+      "cnnphpresidentialdebate",
+      "damdamingbayan",
+      "desisyon2022",
+      "eboto",
+      "ebotoph",
+      "eleksyon2022",
+      "factsfirstph",
+      "halalan2022",
+      "lenikikoalltheway",
+      "livesadzrhruperto",
+      "nle2022",
+      "ourvoteourfuture",
+      "pasigispink",
+      "pasiglaban",
+      "phvote",
+      "phvotedomagoso",
+      "pilipinas2022",
+      "pilipinasdebates2022",
+      "piniliay2022",
+      "samasamatayopilipino",
+      "satinangeleksyon",
+      "tanglawlagunarally",
+      "thefilipinovotes",
+      "tsekph",
+      "voteph",
+      "votesafepilipinas",
+      "wedecide",
+      "win30sabalota",
+      "wintayonglahat"
+    ],
+    "per_model": {
+      "roberta-tagalog": {
+        "in_corpus_top30_all_posts": [
+          "leni",
+          "halalan2022",
+          "robredo",
+          "eleksyon2022",
+          "presidential",
+          "debate"
+        ],
+        "in_corpus_top30_any_slice": [
+          "leni",
+          "halalan2022",
+          "robredo",
+          "eleksyon2022",
+          "presidential",
+          "debate"
+        ],
+        "in_corpus_top20_bigrams_any_slice": [
+          "leni",
+          "robredo",
+          "presidential",
+          "debate"
+        ],
+        "in_any_corpus_list": [
+          "leni",
+          "halalan2022",
+          "robredo",
+          "eleksyon2022",
+          "presidential",
+          "debate"
+        ],
+        "not_in_any_corpus_list": [
+          "ang",
+          "na",
+          "ng",
+          "mga",
+          "at",
+          "ay",
+          "look",
+          "voteph",
+          "hindi",
+          "yung",
+          "phvote",
+          "ito",
+          "yan",
+          "is"
+        ],
+        "n_in_corpus_top30_all_posts": 6,
+        "n_in_any_corpus_list": 6,
+        "n_not_in_any_corpus_list": 14
+      },
+      "mbert": {
+        "in_corpus_top30_all_posts": [
+          "leni",
+          "eleksyon",
+          "marcos",
+          "robredo",
+          "comelec",
+          "presidential",
+          "debate"
+        ],
+        "in_corpus_top30_any_slice": [
+          "leni",
+          "eleksyon",
+          "marcos",
+          "robredo",
+          "comelec",
+          "presidential",
+          "debate"
+        ],
+        "in_corpus_top20_bigrams_any_slice": [
+          "leni",
+          "eleksyon",
+          "marcos",
+          "robredo",
+          "comelec",
+          "presidential",
+          "debate"
+        ],
+        "in_any_corpus_list": [
+          "leni",
+          "eleksyon",
+          "marcos",
+          "robredo",
+          "comelec",
+          "presidential",
+          "debate"
+        ],
+        "not_in_any_corpus_list": [
+          "ng",
+          "ang",
+          "sa",
+          "na",
+          "mga",
+          "ay",
+          "voteph",
+          "pilipinasdebates2022",
+          "look",
+          "the",
+          "nga",
+          "ourvoteourfuture",
+          "at"
+        ],
+        "n_in_corpus_top30_all_posts": 7,
+        "n_in_any_corpus_list": 7,
+        "n_not_in_any_corpus_list": 13
+      },
+      "xlmr": {
+        "in_corpus_top30_all_posts": [
+          "robredo",
+          "eleksyon",
+          "marcos",
+          "jr",
+          "candidate"
+        ],
+        "in_corpus_top30_any_slice": [
+          "robredo",
+          "eleksyon",
+          "marcos",
+          "jr",
+          "candidate"
+        ],
+        "in_corpus_top20_bigrams_any_slice": [
+          "robredo",
+          "eleksyon",
+          "marcos",
+          "jr",
+          "candidate"
+        ],
+        "in_any_corpus_list": [
+          "robredo",
+          "eleksyon",
+          "marcos",
+          "jr",
+          "candidate"
+        ],
+        "not_in_any_corpus_list": [
+          "at",
+          "na",
+          "hindi",
+          "of",
+          "ay",
+          "to",
+          "a",
+          "sa",
+          "kay",
+          "mga",
+          "kung",
+          "i",
+          "itong",
+          "audit",
+          "ito"
+        ],
+        "n_in_corpus_top30_all_posts": 5,
+        "n_in_any_corpus_list": 5,
+        "n_not_in_any_corpus_list": 15
+      }
+    }
+  },
+  "word_categories": [
+    {
+      "word": "2022",
+      "category": "election-related terms",
+      "short_reason": "Election year reference (2022 Philippine election)"
+    },
+    {
+      "word": "a",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "also",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ang",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "araw",
+      "category": "Taglish expressions and slang",
+      "short_reason": "Informal Tagalog/Taglish expression, particle, or content word"
+    },
+    {
+      "word": "aspirant",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "at",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "audit",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "ay",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ayon",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "balota",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "bansa",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "basahin",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "bir",
+      "category": "issue-related keywords",
+      "short_reason": "Misinformation claim, verdict, media, or policy issue term"
+    },
+    {
+      "word": "bongbong",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Marcos)"
+    },
+    {
+      "word": "breaking",
+      "category": "issue-related keywords",
+      "short_reason": "Sensationalist news-alert framing word"
+    },
+    {
+      "word": "campaign",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "candidate",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "card",
+      "category": "issue-related keywords",
+      "short_reason": "Part of 'vaccination card' claim topic"
+    },
+    {
+      "word": "city",
+      "category": "function words and other",
+      "short_reason": "General English noun"
+    },
+    {
+      "word": "comelec",
+      "category": "political names and entities",
+      "short_reason": "Commission on Elections, central Philippine election institution"
+    },
+    {
+      "word": "commission",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "debate",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "desisyon2022",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Election coverage hashtag (#Desisyon2022)"
+    },
+    {
+      "word": "duterte",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Duterte)"
+    },
+    {
+      "word": "election",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "eleksyon",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "eleksyon2022",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Election coverage hashtag (#Eleksyon2022)"
+    },
+    {
+      "word": "fake",
+      "category": "issue-related keywords",
+      "short_reason": "Verdict/misinformation claim keyword"
+    },
+    {
+      "word": "feb",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "ferdinand",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Marcos)"
+    },
+    {
+      "word": "for",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "gobyerno",
+      "category": "political names and entities",
+      "short_reason": "Named political actor, party, institution, place, or outlet"
+    },
+    {
+      "word": "halalan2022",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Election coverage hashtag (#Halalan2022)"
+    },
+    {
+      "word": "hanggang",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "hindi",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "i",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "is",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "isang",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ito",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "itong",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "jr",
+      "category": "political names and entities",
+      "short_reason": "Name suffix used with Ferdinand Marcos Jr."
+    },
+    {
+      "word": "kahit",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "kaniyang",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "kay",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "kung",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "laban",
+      "category": "Taglish expressions and slang",
+      "short_reason": "Informal Tagalog/Taglish expression, particle, or content word"
+    },
+    {
+      "word": "leni",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Robredo)"
+    },
+    {
+      "word": "look",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "marami",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "marcos",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Marcos)"
+    },
+    {
+      "word": "mga",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "mula",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "na",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "naman",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "natin",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ng",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "nga",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ni",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "nle2022",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#nle2022) in the corpus"
+    },
+    {
+      "word": "of",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "on",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "ourvoteourfuture",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#ourvoteourfuture) in the corpus"
+    },
+    {
+      "word": "over",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "para",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "phvote",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#phvote) in the corpus"
+    },
+    {
+      "word": "pilipinasdebates2022",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#pilipinasdebates2022) in the corpus"
+    },
+    {
+      "word": "po",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "presidential",
+      "category": "political names and entities",
+      "short_reason": "Named political actor, party, institution, place, or outlet"
+    },
+    {
+      "word": "rally",
+      "category": "election-related terms",
+      "short_reason": "Election process, voting, polling, or campaign term"
+    },
+    {
+      "word": "robredo",
+      "category": "political names and entities",
+      "short_reason": "2022 presidential/VP candidate name or alias (Robredo)"
+    },
+    {
+      "word": "sa",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "said",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "samasamatayopilipino",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#samasamatayopilipino) in the corpus"
+    },
+    {
+      "word": "sen",
+      "category": "political names and entities",
+      "short_reason": "Named political actor, party, institution, place, or outlet"
+    },
+    {
+      "word": "senador",
+      "category": "political names and entities",
+      "short_reason": "Named political actor, party, institution, place, or outlet"
+    },
+    {
+      "word": "social",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "teachers",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "the",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "to",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "transparency",
+      "category": "function words and other",
+      "short_reason": "General non-category lexical token"
+    },
+    {
+      "word": "voteph",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#voteph) in the corpus"
+    },
+    {
+      "word": "votesafepilipinas",
+      "category": "hashtags and meme phrases",
+      "short_reason": "Hashtag or campaign phrase (#votesafepilipinas) in the corpus"
+    },
+    {
+      "word": "yan",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    },
+    {
+      "word": "yung",
+      "category": "function words and other",
+      "short_reason": "English or Tagalog function word / stopword"
+    }
+  ]
+}

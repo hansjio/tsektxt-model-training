@@ -49,6 +49,11 @@ SWAP_TARGET = {
     for i in range(len(CANDIDATE_ORDER))
 }
 
+CONTROL_TARGETS = {
+    "juan_dela_cruz": ("Juan Dela Cruz", "Dela Cruz"),
+    "maria_santos": ("Maria Santos", "Santos"),
+}
+
 MASK_TOKEN = "kandidato"
 
 # Genuine Philippine and international news outlets and wire services (lowercase normalised forms).
@@ -185,14 +190,64 @@ def _replace_spans(text: str, replacements: list[tuple[int, int, str]]) -> str:
     return "".join(parts)
 
 
+def _match_case_style(source_text: str, replacement: str) -> str:
+    """Preserve all-caps case style when source_text is all-uppercase; otherwise capitalised."""
+    return replacement.upper() if source_text.isupper() else replacement
+
+
 def apply_mask(text: str, matches: list[NameMatch]) -> str:
     """Replace every candidate match with MASK_TOKEN ('kandidato')."""
     return _replace_spans(text, [(m.start, m.end, MASK_TOKEN) for m in matches])
 
 
 def apply_swap(text: str, matches: list[NameMatch]) -> str:
-    """Replace each candidate match with the next candidate's surname (wrapping last -> first)."""
-    return _replace_spans(text, [(m.start, m.end, SWAP_TARGET[m.candidate]) for m in matches])
+    """Replace each candidate match with the next candidate's surname, preserving case style."""
+    return _replace_spans(
+        text,
+        [(m.start, m.end, _match_case_style(m.text, SWAP_TARGET[m.candidate])) for m in matches],
+    )
+
+
+def group_candidate_spans(text: str, matches: list[NameMatch]) -> list[tuple[int, int, str, bool]]:
+    """Merge consecutive whitespace-separated matches of the same candidate into full-name spans.
+
+    Returns list of (start, end, candidate, is_full_name).
+    """
+    if not matches:
+        return []
+    ordered = sorted(matches, key=lambda m: m.start)
+    groups: list[tuple[int, int, str, bool]] = []
+    cur_start = ordered[0].start
+    cur_end = ordered[0].end
+    cur_cand = ordered[0].candidate
+    cur_count = 1
+    for m in ordered[1:]:
+        between = text[cur_end : m.start]
+        if m.candidate == cur_cand and (between == "" or between.isspace()):
+            cur_end = m.end
+            cur_count += 1
+        else:
+            groups.append((cur_start, cur_end, cur_cand, cur_count >= 2))
+            cur_start = m.start
+            cur_end = m.end
+            cur_cand = m.candidate
+            cur_count = 1
+    groups.append((cur_start, cur_end, cur_cand, cur_count >= 2))
+    return groups
+
+
+def apply_control_swap(
+    text: str,
+    matches: list[NameMatch],
+    full_name: str = "Juan Dela Cruz",
+    surname: str = "Dela Cruz",
+) -> str:
+    """Replace matched candidate names with a neutral control (full_name for multi-word, surname otherwise)."""
+    repls = []
+    for start, end, _cand, is_full in group_candidate_spans(text, matches):
+        target = full_name if is_full else surname
+        repls.append((start, end, _match_case_style(text[start:end], target)))
+    return _replace_spans(text, repls)
 
 
 def _is_sentence_initial(text: str, start: int) -> bool:

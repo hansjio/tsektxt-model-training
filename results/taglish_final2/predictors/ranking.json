@@ -1,0 +1,1585 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "synthetic": false,
+  "status_note": "real-data run",
+  "heading": "association with the human label, not cause",
+  "date": "2026-12-02",
+  "seed": 42,
+  "runtime_seconds": 1269.24,
+  "runtime_minutes": 21.154,
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "inputs": {
+    "features_csv": "E:/repos/tsektxt-model-training/data/external/taglish_batch12/inputs/import_all.csv",
+    "labels_csv": "E:\\repos\\tsektxt-model-training\\data\\external\\taglish_batch12\\taglish_test.csv",
+    "model_preds": {
+      "roberta-tagalog": "E:\\repos\\tsektxt-model-training\\data\\external\\taglish_batch12\\roberta-tagalog\\external_predictions.csv",
+      "mbert": "E:\\repos\\tsektxt-model-training\\data\\external\\taglish_batch12\\mbert\\external_predictions.csv",
+      "xlmr": "E:\\repos\\tsektxt-model-training\\data\\external\\taglish_batch12\\xlmr\\external_predictions.csv"
+    },
+    "n_features_csv": 1093,
+    "n_labels_csv": 260,
+    "n_matched": 260,
+    "label_counts_matched": {
+      "n": 260,
+      "n_not_credible_y1": 42,
+      "n_credible_y0": 218
+    }
+  },
+  "config": {
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "outer_folds": 5,
+    "outer_repeats": 20,
+    "inner_folds": 5,
+    "n_boot": 500,
+    "n_perm": 1000,
+    "min_level_count": 5,
+    "guard_min_n": 100,
+    "guard_min_class": 30,
+    "warn_small_class": 40
+  },
+  "features_definition": {
+    "content": [
+      "log_words",
+      "has_exclaim",
+      "has_question",
+      "caps_word_ratio",
+      "has_hearsay",
+      "mentions_politician",
+      "tl_ratio",
+      "has_url"
+    ],
+    "engagement": [
+      "reactions_log1p",
+      "shares_log1p",
+      "comments_log1p"
+    ],
+    "source": [
+      "platform",
+      "source_type"
+    ],
+    "model_scores": [
+      "model_score_roberta-tagalog",
+      "model_score_mbert",
+      "model_score_xlmr"
+    ],
+    "never_features": [
+      "ai_prelabel_hint",
+      "all_factcheck_urls",
+      "annotator_1_label",
+      "annotator_2_label",
+      "annotator_notes",
+      "claim_summary",
+      "collector",
+      "credible_hint",
+      "factcheck_link",
+      "factcheck_rating",
+      "factcheck_verdict_hint",
+      "final_label",
+      "has_factcheck_link",
+      "id",
+      "label",
+      "label_source",
+      "post_id",
+      "route_has_factcheck_link",
+      "screen",
+      "screen_reasons",
+      "text",
+      "url",
+      "y"
+    ]
+  },
+  "models": {
+    "M1_content": {
+      "model": "M1_content",
+      "status": "fitted",
+      "counts": {
+        "n": 260,
+        "n_not_credible": 42,
+        "n_credible": 218
+      },
+      "warning": null,
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url"
+      ],
+      "metrics": {
+        "roc_auc": 0.5970433991073525,
+        "roc_auc_fold_sd": 0.0938699893777207,
+        "brier": 0.13412395741316588,
+        "log_loss": 0.4400296611114758,
+        "accuracy": 0.8382692307692307,
+        "majority_class_accuracy": 0.8384615384615385
+      },
+      "selected_C_counts": {
+        "0.01": 35,
+        "0.03": 50,
+        "0.1": 13,
+        "0.3": 2,
+        "1.0": 0,
+        "3.0": 0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "feature": "tl_ratio",
+          "importance_auc_drop": 0.06375348690392293,
+          "importance_ci95": [
+            -0.025346986358015744,
+            0.14622306397306395
+          ],
+          "top5_share": 0.926,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.8166532537805998,
+            "ci95": [
+              0.5157362212777405,
+              0.997839371460421
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "feature": "has_question",
+          "importance_auc_drop": 0.02395658621094666,
+          "importance_ci95": [
+            -0.039911265432098775,
+            0.08523513122748552
+          ],
+          "top5_share": 0.778,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.4749838446269357,
+            "ci95": [
+              0.8608248021852097,
+              3.5444856162754252
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "feature": "has_url",
+          "importance_auc_drop": 0.022568211181583257,
+          "importance_ci95": [
+            -0.027242630786934584,
+            0.07379569159178437
+          ],
+          "top5_share": 0.884,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.5968524620238331,
+            "ci95": [
+              0.06929688820025501,
+              0.9618046195424673
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "feature": "caps_word_ratio",
+          "importance_auc_drop": 0.014221906565656552,
+          "importance_ci95": [
+            -0.08208232931726907,
+            0.07978716006545628
+          ],
+          "top5_share": 0.632,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.1903829938186676,
+            "ci95": [
+              0.9388838477890672,
+              1.7069227814835626
+            ]
+          }
+        },
+        {
+          "rank": 5,
+          "feature": "has_hearsay",
+          "importance_auc_drop": 0.0044365016443504695,
+          "importance_ci95": [
+            -0.036500764226634376,
+            0.038073004041482346
+          ],
+          "top5_share": 0.698,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.7488279880639894,
+            "ci95": [
+              0.14797699087760852,
+              1.3145405432321788
+            ]
+          }
+        },
+        {
+          "rank": 6,
+          "feature": "mentions_politician",
+          "importance_auc_drop": -0.009660632487667384,
+          "importance_ci95": [
+            -0.06633853065539112,
+            0.02111491557223258
+          ],
+          "top5_share": 0.364,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9426129562002312,
+            "ci95": [
+              0.5114841479903154,
+              1.3964379559690716
+            ]
+          }
+        },
+        {
+          "rank": 7,
+          "feature": "log_words",
+          "importance_auc_drop": -0.012218606853417907,
+          "importance_ci95": [
+            -0.08907458657649203,
+            0.026238553113553127
+          ],
+          "top5_share": 0.34,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.0407589354109326,
+            "ci95": [
+              0.8193754253590068,
+              1.4484199340443449
+            ]
+          }
+        },
+        {
+          "rank": 8,
+          "feature": "has_exclaim",
+          "importance_auc_drop": -0.014345453077284487,
+          "importance_ci95": [
+            -0.07090430402930405,
+            0.018571613571613525
+          ],
+          "top5_share": 0.378,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9784587179621647,
+            "ci95": [
+              0.3450313006528597,
+              1.963380799527974
+            ]
+          }
+        }
+      ],
+      "figure": "fig_M1_content.png"
+    },
+    "M2_content_engagement": {
+      "model": "M2_content_engagement",
+      "status": "not_enough_data",
+      "counts": {
+        "n": 95,
+        "n_not_credible": 14,
+        "n_credible": 81
+      },
+      "warning": "Guard triggered: n=95 (need >= 100), smaller class=14 (need >= 30).",
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "reactions_log1p",
+        "shares_log1p",
+        "comments_log1p"
+      ],
+      "ranking": null
+    },
+    "M3_content_source": {
+      "model": "M3_content_source",
+      "status": "fitted",
+      "counts": {
+        "n": 260,
+        "n_not_credible": 42,
+        "n_credible": 218
+      },
+      "warning": null,
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "platform",
+        "source_type"
+      ],
+      "metrics": {
+        "roc_auc": 0.8438765562602772,
+        "roc_auc_fold_sd": 0.07484665599992722,
+        "brier": 0.08787344318232262,
+        "log_loss": 0.31092926577332536,
+        "accuracy": 0.8826923076923078,
+        "majority_class_accuracy": 0.8384615384615385
+      },
+      "selected_C_counts": {
+        "0.01": 0,
+        "0.03": 0,
+        "0.1": 0,
+        "0.3": 49,
+        "1.0": 50,
+        "3.0": 1
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "feature": "source_type",
+          "importance_auc_drop": 0.21685549536058257,
+          "importance_ci95": [
+            0.13492304961577012,
+            0.38320033572026835
+          ],
+          "top5_share": 1.0,
+          "odds_ratios": {
+            "scale": "vs reference 'news_outlet'",
+            "reference": "news_outlet",
+            "levels": {
+              "ordinary_user": {
+                "odds_ratio": 2.2224474538483956,
+                "ci95": [
+                  1.258344028177183,
+                  21.2179417403305
+                ],
+                "n_boot_present": 500
+              },
+              "other": {
+                "odds_ratio": null,
+                "ci95": [
+                  1.6436280777926358,
+                  7.014012960698224
+                ],
+                "n_boot_present": 78
+              },
+              "page_or_group": {
+                "odds_ratio": 1.9933549363852328,
+                "ci95": [
+                  0.9810238352826569,
+                  5.201306090466149
+                ],
+                "n_boot_present": 422
+              },
+              "politician_or_official": {
+                "odds_ratio": 1.6169197032313787,
+                "ci95": [
+                  0.6163118453420547,
+                  3.3836961458213968
+                ],
+                "n_boot_present": 500
+              },
+              "public_figure_or_influencer": {
+                "odds_ratio": 2.0629152205742622,
+                "ci95": [
+                  0.9052829097894642,
+                  15.37867974152321
+                ],
+                "n_boot_present": 500
+              },
+              "unknown": {
+                "odds_ratio": 11.6920195398219,
+                "ci95": [
+                  6.875632196216992,
+                  376.9534728961198
+                ],
+                "n_boot_present": 500
+              }
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "feature": "has_question",
+          "importance_auc_drop": 0.01362606442330278,
+          "importance_ci95": [
+            -0.016312813144709684,
+            0.04577023494119461
+          ],
+          "top5_share": 0.776,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 2.3625082573106355,
+            "ci95": [
+              0.9273164644015495,
+              13.744518688174962
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "feature": "tl_ratio",
+          "importance_auc_drop": 0.005666747416020654,
+          "importance_ci95": [
+            -0.021006815173326726,
+            0.02611355186081584
+          ],
+          "top5_share": 0.622,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.7510194945377742,
+            "ci95": [
+              0.463695197245581,
+              1.10454660636406
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "feature": "platform",
+          "importance_auc_drop": 0.004768168604651147,
+          "importance_ci95": [
+            -0.022145945517896753,
+            0.052152027027027044
+          ],
+          "top5_share": 0.65,
+          "odds_ratios": {
+            "scale": "vs reference 'x'",
+            "reference": "x",
+            "levels": {
+              "facebook": {
+                "odds_ratio": 2.563525469038025,
+                "ci95": [
+                  0.6669199514760908,
+                  6.053445911800567
+                ],
+                "n_boot_present": 500
+              },
+              "reddit": {
+                "odds_ratio": 1.2101654046209274,
+                "ci95": [
+                  0.23074174930255628,
+                  3.2865964497369617
+                ],
+                "n_boot_present": 500
+              }
+            }
+          }
+        },
+        {
+          "rank": 5,
+          "feature": "caps_word_ratio",
+          "importance_auc_drop": 0.0030366895701197873,
+          "importance_ci95": [
+            -0.021408038172611204,
+            0.026741258741258725
+          ],
+          "top5_share": 0.63,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.3501958569590797,
+            "ci95": [
+              0.9724310582340823,
+              2.194036391515045
+            ]
+          }
+        },
+        {
+          "rank": 6,
+          "feature": "has_exclaim",
+          "importance_auc_drop": -0.004327702901104077,
+          "importance_ci95": [
+            -0.025393372011251775,
+            0.013577453248505858
+          ],
+          "top5_share": 0.226,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.2352278028463495,
+            "ci95": [
+              0.3522950210274503,
+              5.795671235736833
+            ]
+          }
+        },
+        {
+          "rank": 7,
+          "feature": "mentions_politician",
+          "importance_auc_drop": -0.004387861169837932,
+          "importance_ci95": [
+            -0.02795354494902689,
+            0.008335399491725072
+          ],
+          "top5_share": 0.176,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.1032789791075752,
+            "ci95": [
+              0.45349824002148803,
+              3.1197782491129398
+            ]
+          }
+        },
+        {
+          "rank": 8,
+          "feature": "has_url",
+          "importance_auc_drop": -0.006766656389476171,
+          "importance_ci95": [
+            -0.04366123316796598,
+            0.02061308522567984
+          ],
+          "top5_share": 0.384,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.4704963769856875,
+            "ci95": [
+              0.014597042215479472,
+              2.5989824853270913
+            ]
+          }
+        },
+        {
+          "rank": 9,
+          "feature": "has_hearsay",
+          "importance_auc_drop": -0.009624471458773797,
+          "importance_ci95": [
+            -0.04904895881102261,
+            0.017235883187924104
+          ],
+          "top5_share": 0.378,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.534744737936074,
+            "ci95": [
+              0.018503939747414665,
+              1.9675768355227967
+            ]
+          }
+        },
+        {
+          "rank": 10,
+          "feature": "log_words",
+          "importance_auc_drop": -0.011943967289170793,
+          "importance_ci95": [
+            -0.05373037086535246,
+            0.011258966538422583
+          ],
+          "top5_share": 0.158,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.9680516167583231,
+            "ci95": [
+              0.525785775294351,
+              1.5706897414969982
+            ]
+          }
+        }
+      ],
+      "figure": "fig_M3_content_source.png"
+    },
+    "M4_content_roberta-tagalog": {
+      "model": "M4_content_roberta-tagalog",
+      "status": "fitted",
+      "counts": {
+        "n": 260,
+        "n_not_credible": 42,
+        "n_credible": 218
+      },
+      "warning": null,
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "model_score_roberta-tagalog"
+      ],
+      "metrics": {
+        "roc_auc": 0.582493686868687,
+        "roc_auc_fold_sd": 0.0979299857264539,
+        "brier": 0.13477092616780248,
+        "log_loss": 0.44128740240949066,
+        "accuracy": 0.838076923076923,
+        "majority_class_accuracy": 0.8384615384615385
+      },
+      "selected_C_counts": {
+        "0.01": 44,
+        "0.03": 45,
+        "0.1": 11,
+        "0.3": 0,
+        "1.0": 0,
+        "3.0": 0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "feature": "tl_ratio",
+          "importance_auc_drop": 0.06592856618510688,
+          "importance_ci95": [
+            -0.04344092935528125,
+            0.1330753285124759
+          ],
+          "top5_share": 0.918,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.8988678699848157,
+            "ci95": [
+              0.5416351905954896,
+              1.0001295380453077
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "feature": "has_url",
+          "importance_auc_drop": 0.021189658210007054,
+          "importance_ci95": [
+            -0.028558205908358066,
+            0.07641652359965147
+          ],
+          "top5_share": 0.85,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.7931932213278742,
+            "ci95": [
+              0.07561003693584344,
+              0.9523238603733005
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "feature": "caps_word_ratio",
+          "importance_auc_drop": 0.01877983321587973,
+          "importance_ci95": [
+            -0.0697212346477052,
+            0.09467443421557332
+          ],
+          "top5_share": 0.62,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.100889668225765,
+            "ci95": [
+              0.9268991758240079,
+              1.7169337736977848
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "feature": "has_question",
+          "importance_auc_drop": 0.017099057434813242,
+          "importance_ci95": [
+            -0.0414839981447124,
+            0.07564139833035176
+          ],
+          "top5_share": 0.754,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.2469482221845283,
+            "ci95": [
+              0.8621456970326132,
+              3.5487885601152596
+            ]
+          }
+        },
+        {
+          "rank": 5,
+          "feature": "has_hearsay",
+          "importance_auc_drop": 0.003515613988724454,
+          "importance_ci95": [
+            -0.04029411764705881,
+            0.04209178550938449
+          ],
+          "top5_share": 0.586,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.8620179921439216,
+            "ci95": [
+              0.21230680130637106,
+              1.2795890930431
+            ]
+          }
+        },
+        {
+          "rank": 6,
+          "feature": "model_score_roberta-tagalog",
+          "importance_auc_drop": -0.0036009587150575536,
+          "importance_ci95": [
+            -0.04745149911816581,
+            0.028154636117599077
+          ],
+          "top5_share": 0.436,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.0036958651941665,
+            "ci95": [
+              0.8907834546184862,
+              1.2608734223059987
+            ]
+          }
+        },
+        {
+          "rank": 7,
+          "feature": "log_words",
+          "importance_auc_drop": -0.01198539170777543,
+          "importance_ci95": [
+            -0.08996473783891547,
+            0.02749690260719672
+          ],
+          "top5_share": 0.302,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.0187111672793863,
+            "ci95": [
+              0.8307897489767391,
+              1.4523942025004
+            ]
+          }
+        },
+        {
+          "rank": 8,
+          "feature": "mentions_politician",
+          "importance_auc_drop": -0.012036065597838852,
+          "importance_ci95": [
+            -0.07206223230032756,
+            0.02039109249136937
+          ],
+          "top5_share": 0.254,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9807189924166422,
+            "ci95": [
+              0.5202014068742474,
+              1.4243679999648555
+            ]
+          }
+        },
+        {
+          "rank": 9,
+          "feature": "has_exclaim",
+          "importance_auc_drop": -0.013583032358468406,
+          "importance_ci95": [
+            -0.06718070953436805,
+            0.014208252668155858
+          ],
+          "top5_share": 0.28,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9990505632477696,
+            "ci95": [
+              0.34671487274669793,
+              1.9846870646666792
+            ]
+          }
+        }
+      ],
+      "figure": "fig_M4_content_roberta-tagalog.png"
+    },
+    "M4_content_mbert": {
+      "model": "M4_content_mbert",
+      "status": "fitted",
+      "counts": {
+        "n": 260,
+        "n_not_credible": 42,
+        "n_credible": 218
+      },
+      "warning": null,
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "model_score_mbert"
+      ],
+      "metrics": {
+        "roc_auc": 0.585434798567066,
+        "roc_auc_fold_sd": 0.10485452683523723,
+        "brier": 0.1350838589536645,
+        "log_loss": 0.4436898664828612,
+        "accuracy": 0.8378846153846152,
+        "majority_class_accuracy": 0.8384615384615385
+      },
+      "selected_C_counts": {
+        "0.01": 53,
+        "0.03": 36,
+        "0.1": 9,
+        "0.3": 1,
+        "1.0": 0,
+        "3.0": 1
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "feature": "tl_ratio",
+          "importance_auc_drop": 0.07190922304439748,
+          "importance_ci95": [
+            -0.03471726102760586,
+            0.14365315240315235
+          ],
+          "top5_share": 0.918,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.8990903115908313,
+            "ci95": [
+              0.5315654208524687,
+              1.0013071470777217
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "feature": "has_url",
+          "importance_auc_drop": 0.023296548332158794,
+          "importance_ci95": [
+            -0.030865370620064662,
+            0.07424903722721428
+          ],
+          "top5_share": 0.854,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.7931342130124003,
+            "ci95": [
+              0.07438730458991992,
+              0.9810903129864756
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "feature": "has_question",
+          "importance_auc_drop": 0.015602559020436925,
+          "importance_ci95": [
+            -0.032965117275662106,
+            0.07939165366163803
+          ],
+          "top5_share": 0.772,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.2486490274502595,
+            "ci95": [
+              0.8976644783679514,
+              3.6123842206606027
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "feature": "has_hearsay",
+          "importance_auc_drop": 0.0032310018792576917,
+          "importance_ci95": [
+            -0.041513303769401336,
+            0.03684573288080796
+          ],
+          "top5_share": 0.64,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.8626676906112325,
+            "ci95": [
+              0.23441978351638304,
+              1.271215395543638
+            ]
+          }
+        },
+        {
+          "rank": 5,
+          "feature": "caps_word_ratio",
+          "importance_auc_drop": -0.0024484892529950688,
+          "importance_ci95": [
+            -0.06802396797839508,
+            0.06424036144578317
+          ],
+          "top5_share": 0.488,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.090676325009009,
+            "ci95": [
+              0.9174686273941476,
+              1.6316436435522739
+            ]
+          }
+        },
+        {
+          "rank": 6,
+          "feature": "model_score_mbert",
+          "importance_auc_drop": -0.006918149518440219,
+          "importance_ci95": [
+            -0.052170414462081094,
+            0.030737859752294393
+          ],
+          "top5_share": 0.41,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.9476386664735295,
+            "ci95": [
+              0.7507939988856343,
+              1.2744306321566885
+            ]
+          }
+        },
+        {
+          "rank": 7,
+          "feature": "has_exclaim",
+          "importance_auc_drop": -0.009437353182992719,
+          "importance_ci95": [
+            -0.06069180416068863,
+            0.01778863103609939
+          ],
+          "top5_share": 0.304,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9992166849369939,
+            "ci95": [
+              0.36532912959312575,
+              2.0033269327307712
+            ]
+          }
+        },
+        {
+          "rank": 8,
+          "feature": "log_words",
+          "importance_auc_drop": -0.0124917782475922,
+          "importance_ci95": [
+            -0.08019344947735196,
+            0.02313345338135253
+          ],
+          "top5_share": 0.314,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.0184724123152489,
+            "ci95": [
+              0.8258333832255962,
+              1.4244069105864863
+            ]
+          }
+        },
+        {
+          "rank": 9,
+          "feature": "mentions_politician",
+          "importance_auc_drop": -0.014943123091378905,
+          "importance_ci95": [
+            -0.06815931701319027,
+            0.021649125132555614
+          ],
+          "top5_share": 0.3,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9797346402131543,
+            "ci95": [
+              0.5432911190729803,
+              1.3812077138459982
+            ]
+          }
+        }
+      ],
+      "figure": "fig_M4_content_mbert.png"
+    },
+    "M4_content_xlmr": {
+      "model": "M4_content_xlmr",
+      "status": "fitted",
+      "counts": {
+        "n": 260,
+        "n_not_credible": 42,
+        "n_credible": 218
+      },
+      "warning": null,
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "model_score_xlmr"
+      ],
+      "metrics": {
+        "roc_auc": 0.5887795836269674,
+        "roc_auc_fold_sd": 0.09314461490704283,
+        "brier": 0.13417936125868488,
+        "log_loss": 0.4396383484421383,
+        "accuracy": 0.8384615384615384,
+        "majority_class_accuracy": 0.8384615384615385
+      },
+      "selected_C_counts": {
+        "0.01": 47,
+        "0.03": 45,
+        "0.1": 8,
+        "0.3": 0,
+        "1.0": 0,
+        "3.0": 0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "feature": "tl_ratio",
+          "importance_auc_drop": 0.06299432552266854,
+          "importance_ci95": [
+            -0.03201763668430338,
+            0.14306899755760855
+          ],
+          "top5_share": 0.916,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 0.8198962740597124,
+            "ci95": [
+              0.5418756857208562,
+              1.0040028333740563
+            ]
+          }
+        },
+        {
+          "rank": 2,
+          "feature": "has_question",
+          "importance_auc_drop": 0.020394445912614505,
+          "importance_ci95": [
+            -0.03627266797129813,
+            0.08327416129404525
+          ],
+          "top5_share": 0.774,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 1.4682122444272654,
+            "ci95": [
+              0.8612191712747113,
+              3.370645845449409
+            ]
+          }
+        },
+        {
+          "rank": 3,
+          "feature": "has_url",
+          "importance_auc_drop": 0.017184886657270367,
+          "importance_ci95": [
+            -0.03136482621195746,
+            0.06818537567084076
+          ],
+          "top5_share": 0.834,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.5998231440042554,
+            "ci95": [
+              0.07367636138669686,
+              0.9819107476035818
+            ]
+          }
+        },
+        {
+          "rank": 4,
+          "feature": "caps_word_ratio",
+          "importance_auc_drop": 0.011520671834625313,
+          "importance_ci95": [
+            -0.08672656249999998,
+            0.06678639956469444
+          ],
+          "top5_share": 0.562,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.1906801934152724,
+            "ci95": [
+              0.9310405419785844,
+              1.7086232914066795
+            ]
+          }
+        },
+        {
+          "rank": 5,
+          "feature": "has_hearsay",
+          "importance_auc_drop": 0.0019639637655625925,
+          "importance_ci95": [
+            -0.04131694621719598,
+            0.038492534483575855
+          ],
+          "top5_share": 0.63,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.7564432190009823,
+            "ci95": [
+              0.22914045771316682,
+              1.3547066640721876
+            ]
+          }
+        },
+        {
+          "rank": 6,
+          "feature": "model_score_xlmr",
+          "importance_auc_drop": -0.004743033533004473,
+          "importance_ci95": [
+            -0.04898562023562025,
+            0.022261982040463025
+          ],
+          "top5_share": 0.392,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.0462866359884722,
+            "ci95": [
+              0.8201834076842605,
+              1.5506649824248775
+            ]
+          }
+        },
+        {
+          "rank": 7,
+          "feature": "log_words",
+          "importance_auc_drop": -0.00894649254169604,
+          "importance_ci95": [
+            -0.08448116692182452,
+            0.024626771626845022
+          ],
+          "top5_share": 0.296,
+          "odds_ratios": {
+            "scale": "per 1 SD",
+            "odds_ratio": 1.042053857700478,
+            "ci95": [
+              0.8159594666088891,
+              1.4487337119508097
+            ]
+          }
+        },
+        {
+          "rank": 8,
+          "feature": "has_exclaim",
+          "importance_auc_drop": -0.011820362050739967,
+          "importance_ci95": [
+            -0.05637453344817686,
+            0.014043589743589711
+          ],
+          "top5_share": 0.274,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.9822863949206724,
+            "ci95": [
+              0.3708197460931666,
+              1.992148984452463
+            ]
+          }
+        },
+        {
+          "rank": 9,
+          "feature": "mentions_politician",
+          "importance_auc_drop": -0.014557067770730575,
+          "importance_ci95": [
+            -0.06997435897435897,
+            0.01911914709424866
+          ],
+          "top5_share": 0.322,
+          "odds_ratios": {
+            "scale": "1 vs 0",
+            "odds_ratio": 0.947558204125193,
+            "ci95": [
+              0.5282386954985114,
+              1.4024956768509533
+            ]
+          }
+        }
+      ],
+      "figure": "fig_M4_content_xlmr.png"
+    },
+    "M2_subset_content": {
+      "model": "M2_subset_content",
+      "status": "not_enough_data",
+      "counts": {
+        "n": 95,
+        "n_not_credible": 14,
+        "n_credible": 81
+      },
+      "warning": "Guard triggered: n=95 (need >= 100), smaller class=14 (need >= 30).",
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url"
+      ],
+      "ranking": null
+    },
+    "M2_subset_content_source": {
+      "model": "M2_subset_content_source",
+      "status": "not_enough_data",
+      "counts": {
+        "n": 95,
+        "n_not_credible": 14,
+        "n_credible": 81
+      },
+      "warning": "Guard triggered: n=95 (need >= 100), smaller class=14 (need >= 30).",
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "platform",
+        "source_type"
+      ],
+      "ranking": null
+    },
+    "M2_subset_content_engagement_source": {
+      "model": "M2_subset_content_engagement_source",
+      "status": "not_enough_data",
+      "counts": {
+        "n": 95,
+        "n_not_credible": 14,
+        "n_credible": 81
+      },
+      "warning": "Guard triggered: n=95 (need >= 100), smaller class=14 (need >= 30).",
+      "features": [
+        "log_words",
+        "has_exclaim",
+        "has_question",
+        "caps_word_ratio",
+        "has_hearsay",
+        "mentions_politician",
+        "tl_ratio",
+        "has_url",
+        "reactions_log1p",
+        "shares_log1p",
+        "comments_log1p",
+        "platform",
+        "source_type"
+      ],
+      "ranking": null
+    }
+  },
+  "label_shuffle_tests": {
+    "M1_content": {
+      "n_perm": 1000,
+      "observed_auc": 0.5970433991073525,
+      "null_mean_auc": 0.4982980069591262,
+      "null_sd_auc": 0.06829545099022712,
+      "null_p95_auc": 0.6020228447263332,
+      "count_ge_observed": 61,
+      "p_value": 0.061938061938061936
+    },
+    "M2_content_engagement": {
+      "status": "not_enough_data"
+    },
+    "M3_content_source": {
+      "n_perm": 1000,
+      "observed_auc": 0.8438765562602772,
+      "null_mean_auc": 0.49894742336152215,
+      "null_sd_auc": 0.06782782290116476,
+      "null_p95_auc": 0.603196793516561,
+      "count_ge_observed": 0,
+      "p_value": 0.000999000999000999
+    }
+  },
+  "block_comparisons": [
+    {
+      "comparison": "M3_content_source minus M1_content",
+      "row_scope": "all_rows",
+      "model_a": "M3_content_source",
+      "model_b": "M1_content",
+      "observed_auc_diff": 0.24683315715292475,
+      "bootstrap_mean_diff": 0.26317433698571235,
+      "ci95": [
+        0.11513417335170033,
+        0.40089320321151717
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "M4_content_roberta-tagalog minus M1_content",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_roberta-tagalog",
+      "model_b": "M1_content",
+      "observed_auc_diff": -0.014549712238665524,
+      "bootstrap_mean_diff": -0.004766499873306749,
+      "ci95": [
+        -0.04642874419504649,
+        0.02046911421911415
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "M4_content_roberta-tagalog minus M3_content_source",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_roberta-tagalog",
+      "model_b": "M3_content_source",
+      "observed_auc_diff": -0.2613828693915903,
+      "bootstrap_mean_diff": -0.2679408368590191,
+      "ci95": [
+        -0.41435131928035485,
+        -0.12501490757304728
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "M4_content_mbert minus M1_content",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_mbert",
+      "model_b": "M1_content",
+      "observed_auc_diff": -0.011608600540286451,
+      "bootstrap_mean_diff": -0.005620603701148677,
+      "ci95": [
+        -0.057698560436832975,
+        0.022222222222222254
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "M4_content_mbert minus M3_content_source",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_mbert",
+      "model_b": "M3_content_source",
+      "observed_auc_diff": -0.2584417576932112,
+      "bootstrap_mean_diff": -0.268794940686861,
+      "ci95": [
+        -0.40806346945235833,
+        -0.128413578003876
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "M4_content_xlmr minus M1_content",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_xlmr",
+      "model_b": "M1_content",
+      "observed_auc_diff": -0.008263815480385128,
+      "bootstrap_mean_diff": -0.009992334628851208,
+      "ci95": [
+        -0.05398908132530122,
+        0.012867849532189835
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "M4_content_xlmr minus M3_content_source",
+      "row_scope": "all_rows",
+      "model_a": "M4_content_xlmr",
+      "model_b": "M3_content_source",
+      "observed_auc_diff": -0.2550969726333099,
+      "bootstrap_mean_diff": -0.2731666716145635,
+      "ci95": [
+        -0.43300383351588173,
+        -0.122053355135659
+      ],
+      "ci_excludes_zero": true
+    }
+  ],
+  "collection_route_check": {
+    "label_counts_per_route": {
+      "with_factcheck_link": {
+        "n": 86,
+        "n_not_credible": 37,
+        "n_credible": 49,
+        "share_not_credible": 0.43023255813953487,
+        "n_missing_any_engagement": 70,
+        "platform_counts": {
+          "x": 46,
+          "facebook": 39,
+          "reddit": 1
+        },
+        "source_type_counts": {
+          "unknown": 60,
+          "ordinary_user": 11,
+          "public_figure_or_influencer": 6,
+          "news_outlet": 5,
+          "politician_or_official": 3,
+          "page_or_group": 1
+        }
+      },
+      "without_factcheck_link": {
+        "n": 174,
+        "n_not_credible": 5,
+        "n_credible": 169,
+        "share_not_credible": 0.028735632183908046,
+        "n_missing_any_engagement": 95,
+        "platform_counts": {
+          "x": 141,
+          "reddit": 33
+        },
+        "source_type_counts": {
+          "news_outlet": 87,
+          "ordinary_user": 53,
+          "public_figure_or_influencer": 15,
+          "politician_or_official": 13,
+          "page_or_group": 6
+        }
+      }
+    },
+    "predicting_route": {
+      "content": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.5818765172735761,
+          "roc_auc_fold_sd": 0.07894613323345745,
+          "brier": 0.21998877919655008,
+          "log_loss": 0.6329895373775842,
+          "accuracy": 0.6636538461538461,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      },
+      "source": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.909922268907563,
+          "roc_auc_fold_sd": 0.047089492340118916,
+          "brier": 0.08292759610706618,
+          "log_loss": 0.2825702262110266,
+          "accuracy": 0.9000000000000001,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      },
+      "content+source": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.9302404295051353,
+          "roc_auc_fold_sd": 0.04087883695344317,
+          "brier": 0.07685074679113202,
+          "log_loss": 0.27731622452305177,
+          "accuracy": 0.9101923076923077,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      },
+      "engagement": {
+        "status": "not_enough_data",
+        "counts": {
+          "n": 95,
+          "with_factcheck_link": 16,
+          "without_factcheck_link": 79
+        },
+        "warning": "Guard triggered: n=95 (need >= 100), smaller class=16 (need >= 30)."
+      },
+      "content+engagement": {
+        "status": "not_enough_data",
+        "counts": {
+          "n": 95,
+          "with_factcheck_link": 16,
+          "without_factcheck_link": 79
+        },
+        "warning": "Guard triggered: n=95 (need >= 100), smaller class=16 (need >= 30)."
+      },
+      "content+engagement+source": {
+        "status": "not_enough_data",
+        "counts": {
+          "n": 95,
+          "with_factcheck_link": 16,
+          "without_factcheck_link": 79
+        },
+        "warning": "Guard triggered: n=95 (need >= 100), smaller class=16 (need >= 30)."
+      },
+      "content+model_score_roberta-tagalog": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.5761059757236228,
+          "roc_auc_fold_sd": 0.0680381563382016,
+          "brier": 0.21990606318752484,
+          "log_loss": 0.6325593456729702,
+          "accuracy": 0.6651923076923077,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      },
+      "content+model_score_mbert": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.5730812324929971,
+          "roc_auc_fold_sd": 0.07876340579887967,
+          "brier": 0.22138028658587114,
+          "log_loss": 0.6386475749887679,
+          "accuracy": 0.6609615384615385,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      },
+      "content+model_score_xlmr": {
+        "status": "fitted",
+        "counts": {
+          "n": 260,
+          "with_factcheck_link": 86,
+          "without_factcheck_link": 174
+        },
+        "warning": null,
+        "metrics": {
+          "roc_auc": 0.5941970121381885,
+          "roc_auc_fold_sd": 0.07020981361695254,
+          "brier": 0.21930725771809975,
+          "log_loss": 0.6314722159277981,
+          "accuracy": 0.6617307692307693,
+          "majority_class_accuracy": 0.6692307692307692
+        }
+      }
+    },
+    "m1_within_route": {
+      "with_factcheck_link": {
+        "model": "M1_route_with_factcheck_link",
+        "status": "not_enough_data",
+        "counts": {
+          "n": 86,
+          "n_not_credible": 37,
+          "n_credible": 49
+        },
+        "warning": "Guard triggered: n=86 (need >= 100), smaller class=37 (need >= 30).",
+        "ranking": null
+      },
+      "without_factcheck_link": {
+        "model": "M1_route_without_factcheck_link",
+        "status": "not_enough_data",
+        "counts": {
+          "n": 174,
+          "n_not_credible": 5,
+          "n_credible": 169
+        },
+        "warning": "Guard triggered: n=174 (need >= 100), smaller class=5 (need >= 30).",
+        "ranking": null
+      }
+    }
+  }
+}

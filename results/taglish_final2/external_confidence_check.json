@@ -1,0 +1,64 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "source_file": "external_predictions.csv",
+  "models": {
+    "roberta-tagalog": {
+      "n": 260,
+      "errors": 201,
+      "median_confidence_when_wrong": 0.9986,
+      "median_confidence_when_right": 0.9982,
+      "errors_with_confidence_at_least_0.90": 196,
+      "errors_with_confidence_at_least_0.99": 166,
+      "share_of_all_predictions_at_least_0.99": 0.8,
+      "calibrated": {
+        "T": 1.9681,
+        "n": 260,
+        "errors": 201,
+        "median_confidence_when_wrong": 0.9655,
+        "median_confidence_when_right": 0.9612,
+        "errors_with_confidence_at_least_0.90": 168,
+        "errors_with_confidence_at_least_0.99": 0,
+        "share_of_all_predictions_at_least_0.99": 0.0
+      }
+    },
+    "mbert": {
+      "n": 260,
+      "errors": 216,
+      "median_confidence_when_wrong": 0.9925,
+      "median_confidence_when_right": 0.9955,
+      "errors_with_confidence_at_least_0.90": 207,
+      "errors_with_confidence_at_least_0.99": 130,
+      "share_of_all_predictions_at_least_0.99": 0.6192,
+      "calibrated": {
+        "T": 1.361,
+        "n": 260,
+        "errors": 216,
+        "median_confidence_when_wrong": 0.973,
+        "median_confidence_when_right": 0.9815,
+        "errors_with_confidence_at_least_0.90": 196,
+        "errors_with_confidence_at_least_0.99": 0,
+        "share_of_all_predictions_at_least_0.99": 0.0
+      }
+    },
+    "xlmr": {
+      "n": 260,
+      "errors": 207,
+      "median_confidence_when_wrong": 0.9975,
+      "median_confidence_when_right": 0.9974,
+      "errors_with_confidence_at_least_0.90": 201,
+      "errors_with_confidence_at_least_0.99": 170,
+      "share_of_all_predictions_at_least_0.99": 0.7962,
+      "calibrated": {
+        "T": 1.8441,
+        "n": 260,
+        "errors": 207,
+        "median_confidence_when_wrong": 0.9622,
+        "median_confidence_when_right": 0.9618,
+        "errors_with_confidence_at_least_0.90": 185,
+        "errors_with_confidence_at_least_0.99": 0,
+        "share_of_all_predictions_at_least_0.99": 0.0
+      }
+    }
+  }
+}

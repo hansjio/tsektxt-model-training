@@ -1,0 +1,22 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "accuracy": 0.16923076923076924,
+  "precision_not_credible": 0.15476190476190477,
+  "recall_not_credible": 0.9285714285714286,
+  "f1_not_credible": 0.2653061224489796,
+  "macro_f1": 0.15477695502979955,
+  "weighted_f1": 0.07995721093066226,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      5,
+      213
+    ],
+    [
+      3,
+      39
+    ]
+  ],
+  "n": 260,
+  "model": "mbert"
+}

@@ -1,0 +1,128 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "resamples": 2000,
+  "seed": 42,
+  "n": 260,
+  "note": "paired bootstrap over posts; one run, one seed; labels follow the fact-check source",
+  "per_model": {
+    "roberta-tagalog": {
+      "accuracy": 0.22692307692307692,
+      "accuracy_ci95": [
+        0.18067307692307694,
+        0.27692307692307694
+      ],
+      "f1_not_credible": 0.2743682310469314,
+      "f1_not_credible_ci95": [
+        0.21011673151750973,
+        0.3404473168252123
+      ],
+      "weighted_f1": 0.18924030019096205,
+      "weighted_f1_ci95": [
+        0.13495263582886735,
+        0.24411416660382174
+      ]
+    },
+    "mbert": {
+      "accuracy": 0.16923076923076924,
+      "accuracy_ci95": [
+        0.12692307692307692,
+        0.21548076923076873
+      ],
+      "f1_not_credible": 0.2653061224489796,
+      "f1_not_credible_ci95": [
+        0.20350877192982456,
+        0.3322475570032573
+      ],
+      "weighted_f1": 0.07995721093066226,
+      "weighted_f1_ci95": [
+        0.0441649471625949,
+        0.12265693737663687
+      ]
+    },
+    "xlmr": {
+      "accuracy": 0.20384615384615384,
+      "accuracy_ci95": [
+        0.1576923076923077,
+        0.25769230769230766
+      ],
+      "f1_not_credible": 0.2837370242214533,
+      "f1_not_credible_ci95": [
+        0.21908127208480566,
+        0.3541087778935248
+      ],
+      "weighted_f1": 0.13294732948712187,
+      "weighted_f1_ci95": [
+        0.08388943431820546,
+        0.1865913409512478
+      ]
+    },
+    "baseline-tfidf": {
+      "accuracy": 0.2076923076923077,
+      "accuracy_ci95": [
+        0.16528846153846155,
+        0.26153846153846155
+      ],
+      "f1_not_credible": 0.2642857142857143,
+      "f1_not_credible_ci95": [
+        0.20149253731343283,
+        0.3333333333333333
+      ],
+      "weighted_f1": 0.16147435897435897,
+      "weighted_f1_ci95": [
+        0.11031963061291866,
+        0.21911781076066786
+      ]
+    }
+  },
+  "paired_accuracy_difference": {
+    "roberta-tagalog minus mbert": {
+      "mean": 0.05716923076923077,
+      "ci95": [
+        0.023076923076923078,
+        0.09230769230769231
+      ],
+      "ci_excludes_zero": true
+    },
+    "roberta-tagalog minus xlmr": {
+      "mean": 0.02225,
+      "ci95": [
+        -0.015480769230769225,
+        0.061538461538461514
+      ],
+      "ci_excludes_zero": false
+    },
+    "roberta-tagalog minus baseline-tfidf": {
+      "mean": 0.017698076923076924,
+      "ci95": [
+        -0.0346153846153846,
+        0.0692307692307692
+      ],
+      "ci_excludes_zero": false
+    },
+    "mbert minus xlmr": {
+      "mean": -0.03491923076923077,
+      "ci95": [
+        -0.0653846153846154,
+        -0.0038461538461538602
+      ],
+      "ci_excludes_zero": true
+    },
+    "mbert minus baseline-tfidf": {
+      "mean": -0.03947115384615386,
+      "ci95": [
+        -0.08076923076923076,
+        0.0
+      ],
+      "ci_excludes_zero": false
+    },
+    "xlmr minus baseline-tfidf": {
+      "mean": -0.004551923076923077,
+      "ci95": [
+        -0.04999999999999999,
+        0.042307692307692296
+      ],
+      "ci_excludes_zero": false
+    }
+  }
+}

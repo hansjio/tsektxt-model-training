@@ -1,0 +1,22 @@
+{
+  "label_provenance": "Labels are AI-generated from opened evidence URLs and exact quotes.",
+  "run_stamps": [],
+  "accuracy": 0.22692307692307692,
+  "precision_not_credible": 0.16170212765957448,
+  "recall_not_credible": 0.9047619047619048,
+  "f1_not_credible": 0.2743682310469314,
+  "macro_f1": 0.22360386860988546,
+  "weighted_f1": 0.18924030019096205,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      21,
+      197
+    ],
+    [
+      4,
+      38
+    ]
+  ],
+  "n": 260,
+  "model": "roberta-tagalog"
+}

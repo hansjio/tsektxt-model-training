@@ -48,3 +48,11 @@ Models including the `engagement` block use only rows where all three engagement
 - `collector`
 - `post_id`
 - `final_label`, `label`, `id`, `url`, `text`
+
+## Amendment, 2026-12-02 (written before any batch-2 label existed; batch-1 results had been seen)
+- M2 needs reactions, shares and comments. The posts collected for batch 2 from X expose no share or repost count, so M2 cannot
+  gain complete cases from them. Add **M2b**: content + reactions_log1p + comments_log1p, complete cases, same guard and settings.
+  M2 stays as defined. M2b is reported as added after batch 1.
+- **Text origin** (post text copied from the post or quoted from a fact-check report) is never a feature. Because it separates the
+  labels in batch 1 (`results/loopholes/sensitivity.json`), also report M1 without has_url, and M1 within each text origin when the
+  guard allows. These are marked post-hoc.

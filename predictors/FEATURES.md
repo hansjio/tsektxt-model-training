@@ -1,9 +1,9 @@
-# Frozen Predictor List
+# Predictor Feature Rules
 
-**Frozen date:** 2026-12-01
-**Target:** `y = 1` when the human label is **not credible** (`label == 0` in `taglish_test.csv` from `src/clean_annotations.py`), `y = 0` when **credible** (`label == 1`).
+**Initial candidate list:** 2026-12-01
+**Current target:** `y = 1` when the provisional test label is **not credible** (`label == 0`), `y = 0` when **credible** (`label == 1`). Current labels are AI-generated from opened evidence URLs and exact quotes, not human ground truth.
 
-All base feature values are computed from `src/build_features.py` (pre-label, without modifying `src/build_features.py`). Everything in this list is frozen before viewing any human label.
+Content and source features are computed from `src/build_features.py`. The original feature list was written before label review, but the current ranking is post-hoc and uses provisional AI labels. Do not describe it as a pre-registered human-label analysis.
 
 ## Content block (`content`, 8 features)
 
@@ -18,15 +18,15 @@ All base feature values are computed from `src/build_features.py` (pre-label, wi
 | `tl_ratio` | numeric | Ratio of Tagalog function words to `(Tagalog + English)` function words from fixed lists (`TL_FUNCTION_WORDS`, `EN_FUNCTION_WORDS`); `NaN` if total is `0`, imputed with the training-fold median inside CV. |
 | `has_url` | binary (0/1) | `1` if text contains at least one `http(s)://` or `www.` URL (`n_urls > 0`), else `0`. |
 
-## Engagement block (`engagement`, 3 features; complete-case subset M2)
+## Engagement fields (descriptive only; never model inputs)
 
-| Feature | Type | Definition |
+| Field | Type | Definition |
 |---|---|---|
 | `reactions_log1p` | numeric | `ln(1 + reactions)`, where `reactions` is parsed from `reactions_count`; `NaN` if missing/unparseable. |
 | `shares_log1p` | numeric | `ln(1 + shares)`, where `shares` is parsed from `shares_reposts_count`; `NaN` if missing/unparseable. |
 | `comments_log1p` | numeric | `ln(1 + comments)`, where `comments` is parsed from `comments_count`; `NaN` if missing/unparseable. |
 
-Models including the `engagement` block use only rows where all three engagement counts (`reactions_log1p`, `shares_log1p`, `comments_log1p`) are non-missing.
+**Owner decision, 2026-12-04:** reactions, shares/reposts, and comments may be summarized descriptively only. They must never create or change labels and must not enter predictor models, feature selection, route prediction, or classifier inputs. The historical M2/M2b analyses in `results/taglish_final2/predictors/ranking.json` predate this decision and are superseded; exclude their scores and conclusions from the paper, app, and defense. The current ranking script rejects engagement features in model specifications and reports their missingness descriptively only.
 
 ## Source block (`source`, 2 features)
 
@@ -49,10 +49,8 @@ Models including the `engagement` block use only rows where all three engagement
 - `post_id`
 - `final_label`, `label`, `id`, `url`, `text`
 
-## Amendment, 2026-12-02 (written before any batch-2 label existed; batch-1 results had been seen)
-- M2 needs reactions, shares and comments. The posts collected for batch 2 from X expose no share or repost count, so M2 cannot
-  gain complete cases from them. Add **M2b**: content + reactions_log1p + comments_log1p, complete cases, same guard and settings.
-  M2 stays as defined. M2b is reported as added after batch 1.
+## Amendment, 2026-12-04
+- The engagement model proposal and historical M2/M2b runs are withdrawn by the owner. Engagement values remain available only for descriptive summaries.
 - **Text origin** (post text copied from the post or quoted from a fact-check report) is never a feature. Because it separates the
   labels in batch 1 (`results/loopholes/sensitivity.json`), also report M1 without has_url, and M1 within each text origin when the
   guard allows. These are marked post-hoc.

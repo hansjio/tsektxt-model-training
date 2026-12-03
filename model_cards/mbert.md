@@ -27,8 +27,18 @@ A binary classifier that labels Philippine news-style text as **credible** or **
 Misinformation Through a Comparative Detection and Corpus Analysis Using RoBERTa-Tagalog, mBERT, and XLM-RoBERTa*
 (BS Computer Science, May 2026). Base model: [`bert-base-multilingual-cased`](https://huggingface.co/bert-base-multilingual-cased).
 
-> **Status:** these results are on a held-out split of **formal news articles**. Performance on informal Taglish social-media
-> posts about the 2022 Philippine election is evaluated separately in the thesis and is **not** reported in this card.
+> **Status:** these results are on a held-out split of **formal news articles**. The exploratory Taglish domain-shift check below uses
+> provisional AI labels and is not a verified evaluation of truth detection.
+
+> **Taglish update (December 2026, exploratory):** models were **not retrained**. On the current 260-row 2022 Taglish file, labels are
+> provisional AI assignments supported by linked evidence; researchers have not independently verified them. The file mixes 207
+> post-origin texts, 46 fact-check quotations and 7 unclear/embed cases. mBERT accuracy is 0.169 on the mixed file, below the 0.838
+> always-credible baseline. On the strict 207 post-origin subset, accuracy is 0.077 versus a 0.957 majority baseline; only 9 rows there
+> are AI-labeled not credible, so this is unstable. Do not use the model to judge whether Taglish social-media posts are true.
+>
+> Predictor check: content-only ROC AUC is 0.597 (label-shuffle p=0.0619); no stable telltale cue is established. The stronger
+> content+source association (AUC 0.844) is entangled with collection route. Engagement counts are descriptive only, never labels or
+> model inputs. Historical engagement-predictor analyses are withdrawn.
 
 ## Labels
 

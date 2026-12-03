@@ -1,9 +1,11 @@
-"""Fixed, pre-label predictor ranking for Taglish election misinformation posts.
+"""Exploratory predictor ranking for Taglish election posts.
 
-Ranks frozen content, engagement, source, and optional transformer score blocks
-against human labels (y = 1 when NOT credible, i.e. clean_annotations label == 0)
+Ranks content, source, and optional transformer score blocks against provisional
+labels (y = 1 when NOT credible, i.e. label == 0 in the evaluation CSV)
 using nested L2 logistic regression, held-out permutation importance, bootstrap CIs,
 label-shuffle permutation tests, paired block comparisons, and collection-route checks.
+
+Engagement counts are descriptive only and must never enter a predictive model.
 """
 from __future__ import annotations
 
@@ -138,7 +140,7 @@ def _assert_no_forbidden_features(features: list[str]) -> None:
     bad = set(features).intersection(FORBIDDEN_COLUMNS)
     if bad:
         raise AssertionError(f"Forbidden feature(s) attempted to enter model: {sorted(bad)}")
-    allowed = set(CONTENT_FEATURES) | set(ENGAGEMENT_FEATURES) | set(SOURCE_FEATURES)
+    allowed = set(CONTENT_FEATURES) | set(SOURCE_FEATURES)
     unknown = [f for f in features if f not in allowed and not f.startswith("model_score_")]
     if unknown:
         raise AssertionError(f"Non-frozen feature(s) attempted to enter model: {unknown}")
@@ -754,7 +756,7 @@ def plot_model_importance(model_res: dict, out_dir: Path, synthetic: bool) -> st
     prefix = "[SYNTHETIC] " if synthetic else ""
     ax.set_title(
         f"{prefix}{model_res['model']} (n={n}, AUC={auc:.3f})\n"
-        "Association with the human label, not cause",
+        "Association with provisional labels, not cause",
         fontsize=9.5,
     )
     if synthetic:
@@ -916,8 +918,6 @@ def run_collection_route_check(
     """Decision 10: label counts per route, AUC predicting route, M1 within each route."""
     route = df["route_has_factcheck_link"].to_numpy(dtype=int)
     y = df["y"].to_numpy(dtype=int)
-    m2_mask = df[ENGAGEMENT_FEATURES].notna().all(axis=1).to_numpy()
-
     counts_per_route = {}
     for r_val, r_name in [(1, "with_factcheck_link"), (0, "without_factcheck_link")]:
         sub = df[route == r_val]
@@ -933,19 +933,11 @@ def run_collection_route_check(
             "source_type_counts": {str(k): int(v) for k, v in sub["source_type"].value_counts().items()},
         }
 
-    # Predict route from each feature set
+    # Predict route from content/source features only. Engagement remains descriptive.
     route_specs = [
         ("content", df, route, CONTENT_FEATURES),
         ("source", df, route, SOURCE_FEATURES),
         ("content+source", df, route, CONTENT_FEATURES + SOURCE_FEATURES),
-        ("engagement", df.loc[m2_mask].reset_index(drop=True), route[m2_mask], ENGAGEMENT_FEATURES),
-        ("content+engagement", df.loc[m2_mask].reset_index(drop=True), route[m2_mask], CONTENT_FEATURES + ENGAGEMENT_FEATURES),
-        (
-            "content+engagement+source",
-            df.loc[m2_mask].reset_index(drop=True),
-            route[m2_mask],
-            CONTENT_FEATURES + ENGAGEMENT_FEATURES + SOURCE_FEATURES,
-        ),
     ]
     for sc in score_cols:
         valid_sc = df[sc].notna().to_numpy()
@@ -1029,7 +1021,7 @@ def _fmt_or(or_info: dict) -> str:
 
 
 def write_markdown_report(result: dict, out_path: Path) -> None:
-    """Write paper-ready ranking.md headed 'association with the human label, not cause'."""
+    """Write an exploratory report with explicit provisional-label caveats."""
     lines = []
     if result["synthetic"]:
         lines.extend([
@@ -1037,10 +1029,10 @@ def write_markdown_report(result: dict, out_path: Path) -> None:
             "",
         ])
     lines.extend([
-        "# Predictor Ranking: Association with the Human Label, Not Cause",
+        "# Predictor Checks: Association with Provisional Labels, Not Cause",
         "",
         f"- **Date:** {result['date']} | **Seed:** {result['seed']} | **Matched rows:** {result['inputs']['n_matched']}",
-        "- **Target:** `y = 1` when NOT credible (`label == 0` in `clean_annotations.py`).",
+        "- **Target:** `y = 1` when AI-labeled not credible (`label == 0`); these are provisional labels, not human ground truth.",
         "- **Estimator:** unweighted L2 logistic regression (inner 5-fold CV for C in {0.01, 0.03, 0.1, 0.3, 1, 3} on log loss; outer 5-fold CV repeated 20 times).",
         "",
         "## 1. Model Performance Summary",
@@ -1077,7 +1069,7 @@ def write_markdown_report(result: dict, out_path: Path) -> None:
     else:
         lines.append("No paired comparisons available.")
 
-    lines.extend(["", "## 3. Predictor Importance Rankings (Association with Human Label, Not Cause)", ""])
+    lines.extend(["", "## 3. Predictor Importance Rankings (Association with Provisional Labels, Not Cause)", ""])
     for m_name, m in result["models"].items():
         lines.append(f"### {m_name}")
         if m.get("warning"):
@@ -1163,20 +1155,12 @@ def run_pipeline(
     df, score_cols, input_meta = load_and_prepare_data(features_csv, labels_csv, model_preds)
     y_all = df["y"].to_numpy(dtype=int)
 
-    m2_mask = df[ENGAGEMENT_FEATURES].notna().all(axis=1).to_numpy()
-    df_m2 = df.loc[m2_mask].reset_index(drop=True)
-    y_m2 = y_all[m2_mask]
-
     # Shared bootstrap resamples per row-universe for paired comparisons
     guard_all = check_guard(y_all)
     boot_all = generate_bootstrap_indices(y_all, n_boot=n_boot, seed=seed) if guard_all["allowed"] else None
 
-    guard_m2 = check_guard(y_m2)
-    boot_m2 = generate_bootstrap_indices(y_m2, n_boot=n_boot, seed=seed + 100) if guard_m2["allowed"] else None
-
     model_specs = [
         ("M1_content", df, y_all, CONTENT_FEATURES, boot_all, 0),
-        ("M2_content_engagement", df_m2, y_m2, CONTENT_FEATURES + ENGAGEMENT_FEATURES, boot_m2, 10),
         ("M3_content_source", df, y_all, CONTENT_FEATURES + SOURCE_FEATURES, boot_all, 20),
     ]
     for idx, sc in enumerate(score_cols):
@@ -1190,13 +1174,6 @@ def run_pipeline(
             sub_boot = generate_bootstrap_indices(sub_y, n_boot=n_boot, seed=seed + 300 + idx) if g_sc["allowed"] else None
         model_specs.append((f"M4_{sc.replace('model_score_', 'content_')}", sub_df, sub_y, CONTENT_FEATURES + [sc], sub_boot, 30 + idx * 10))
 
-    # Same-row block comparisons on M2 subset
-    model_specs.extend([
-        ("M2_subset_content", df_m2, y_m2, CONTENT_FEATURES, boot_m2, 110),
-        ("M2_subset_content_source", df_m2, y_m2, CONTENT_FEATURES + SOURCE_FEATURES, boot_m2, 120),
-        ("M2_subset_content_engagement_source", df_m2, y_m2, CONTENT_FEATURES + ENGAGEMENT_FEATURES + SOURCE_FEATURES, boot_m2, 130),
-    ])
-
     models_out = {}
     oob_aucs_map = {}
     for m_name, m_df, m_y, m_feats, m_boot, seed_off in model_specs:
@@ -1208,10 +1185,9 @@ def run_pipeline(
         models_out[m_name] = res
         oob_aucs_map[m_name] = oob_aucs
 
-    # Label-shuffle tests for M1, M2, M3
+    # Label-shuffle tests for content-only and content+source blocks.
     shuffle_targets = [
         ("M1_content", df, y_all, CONTENT_FEATURES),
-        ("M2_content_engagement", df_m2, y_m2, CONTENT_FEATURES + ENGAGEMENT_FEATURES),
         ("M3_content_source", df, y_all, CONTENT_FEATURES + SOURCE_FEATURES),
     ]
     shuffle_tests = {}
@@ -1227,11 +1203,6 @@ def run_pipeline(
     block_comparisons = []
     pair_specs = [
         ("M3_content_source minus M1_content", "all_rows", "M3_content_source", "M1_content"),
-        ("M2_content_engagement minus M2_subset_content", "m2_complete_engagement", "M2_content_engagement", "M2_subset_content"),
-        ("M2_subset_content_source minus M2_subset_content", "m2_complete_engagement", "M2_subset_content_source", "M2_subset_content"),
-        ("M2_subset_content_engagement_source minus M2_subset_content", "m2_complete_engagement", "M2_subset_content_engagement_source", "M2_subset_content"),
-        ("M2_subset_content_engagement_source minus M2_content_engagement", "m2_complete_engagement", "M2_subset_content_engagement_source", "M2_content_engagement"),
-        ("M2_subset_content_engagement_source minus M2_subset_content_source", "m2_complete_engagement", "M2_subset_content_engagement_source", "M2_subset_content_source"),
     ]
     for sc in score_cols:
         m4_name = f"M4_{sc.replace('model_score_', 'content_')}"
@@ -1252,7 +1223,7 @@ def run_pipeline(
     result = {
         "synthetic": bool(synthetic),
         "status_note": "SYNTHETIC DATA ONLY - NOT REAL LABELS" if synthetic else "real-data run",
-        "heading": "association with the human label, not cause",
+        "heading": "association with provisional AI labels, not cause",
         "date": datetime.date.today().isoformat(),
         "seed": int(seed),
         "runtime_seconds": round(elapsed_sec, 2),
@@ -1285,9 +1256,9 @@ def run_pipeline(
         },
         "features_definition": {
             "content": CONTENT_FEATURES,
-            "engagement": ENGAGEMENT_FEATURES,
             "source": SOURCE_FEATURES,
             "model_scores": score_cols,
+            "descriptive_engagement_fields": ENGAGEMENT_FEATURES,
             "never_features": sorted(FORBIDDEN_COLUMNS),
         },
         "models": models_out,
@@ -1312,7 +1283,7 @@ def _parse_model_pred(items: list[str]) -> list[tuple[str, str]]:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Rank frozen pre-label predictors against human Taglish labels.")
+    ap = argparse.ArgumentParser(description="Evaluate content/source associations with provisional Taglish labels; engagement is descriptive only.")
     ap.add_argument("--features-csv", required=True, help="Annotation import CSV (run through src/build_features.py).")
     ap.add_argument("--labels", required=True, help="Output CSV of src/clean_annotations.py (has post_id, label).")
     ap.add_argument(
@@ -1322,7 +1293,7 @@ def main(argv=None):
         help="Optional repeatable name=path to prediction CSV (e.g. xlmr=results/xlmr/external_predictions.csv).",
     )
     ap.add_argument("--out-dir", default="results/predictors", help="Output directory (default: results/predictors).")
-    ap.add_argument("--n-perm", type=int, default=1000, help="Label-shuffle permutations for M1/M2/M3 (default: 1000).")
+    ap.add_argument("--n-perm", type=int, default=1000, help="Label-shuffle permutations for M1/M3 (default: 1000).")
     ap.add_argument("--n-boot", type=int, default=500, help="Bootstrap resamples for CIs and block diffs (default: 500).")
     ap.add_argument("--n-repeats", type=int, default=OUTER_REPEATS, help="Outer 5-fold CV repeats (default: 20).")
     ap.add_argument("--seed", type=int, default=42, help="Random seed (default: 42).")

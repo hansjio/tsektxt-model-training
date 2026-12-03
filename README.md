@@ -56,7 +56,7 @@ one training run (one seed).
 
 **Caution.** In the cleaned corpus a plain TF-IDF classifier reaches about 82% accuracy from only the last 12 words of an article, because labels
 come from the publishing site and sign-off lines differ between sites. The internal scores therefore partly reflect source style. The
-informal Taglish election test set is the meaningful test of real-world generalisation and is still pending.
+informal Taglish election file is an exploratory domain-shift check against provisional AI-assigned labels. It is not verified ground truth and cannot establish real-world truth-detection performance.
 
 ## Diagnostics: short text, links and confidence (internal test set, inference only)
 
@@ -89,8 +89,20 @@ the expected calibration error (15 bins), NLL, Brier score and median confidence
 `evaluate_external.py` (`prob_credible_calibrated`), `confidence_check.py` (a `calibrated` block) and the demo show calibrated values next to
 the raw ones. It is fitted on news articles, so short-post percentages can still be too high. Never fitted on the Taglish set.
 
-These are diagnostics on the internal set only. Accuracy on the Taglish election posts is pending annotation; it will be reported by
-fixed length bins (under 20 / 20-39 / 40-99 / 100+ words, `src/length_bins.py`).
+These are diagnostics on the internal set only.
+
+## Taglish election posts (exploratory, December 2026; models not retrained)
+
+The current file has 260 posts (218 credible, 42 not credible) with provisional AI labels assigned using linked evidence. Researchers have not independently verified these labels. The file mixes 207 post-origin texts, 46 fact-check quotations, and 7 unclear/embed cases; 31/42 AI not-credible labels are in the quoted-text group. The strict 207 post-origin subset has only 9 not-credible labels. These data are a domain-shift stress test against provisional labels, not ground truth and not a validated misinformation test. Source: private `data/external/taglish_batch12/`; aggregate results: `results/taglish_final2/`.
+
+| Model | Accuracy, mixed n=260 | Recall (not credible) | Strict post-origin accuracy, n=207 |
+|---|---:|---:|---:|
+| RoBERTa-Tagalog | 0.227 | 0.905 | 0.140 |
+| mBERT | 0.169 | 0.929 | 0.077 |
+| XLM-RoBERTa | 0.204 | 0.976 | 0.092 |
+| TF-IDF baseline | 0.208 | 0.881 | 0.126 |
+
+Always answering credible scores 0.838 on the mixed file and 0.957 on the strict subset. Source-labeled-news accuracy therefore does not transfer to this short-post file. The very small strict-subset minority class and provisional labels make class-specific claims unstable. In a separate post-hoc predictor analysis, content-only AUC is 0.597 (label-shuffle p=0.0619); content+source AUC is 0.844 but is entangled with collection route. No stable telltale word or source has been established. Engagement counts are descriptive only and are excluded from labels and model inputs. Historical M2/M2b results are withdrawn.
 
 ## Extra results (internal set)
 
@@ -209,10 +221,11 @@ The demo app is a separate repo: https://github.com/hansjio/tsektxt-app (runs th
 
 - [x] Cleaning, training and internal evaluation of all three models
 - [x] Baseline (TF-IDF + LogReg), loss curves, leakage diagnostic
-- [x] Taglish election test set: collection (811 candidate posts merged)
-- [ ] Taglish election test set: annotation (Cohen's kappa >= 0.61), evaluation
+- [x] Taglish election file: 260 rows with provisional AI labels and exploratory evaluation
+- [ ] Taglish election file: researcher verification and expansion to 300-500 posts
 - [x] Integrated Gradients and Taglish scoring code (tested on dummy data)
-- [ ] Integrated Gradients top-predictor analysis on the labelled Taglish set
+- [x] Predictor checks, first-batch Integrated Gradients checks and first-batch name swap (exploratory)
+- [ ] Integrated Gradients top-word lists on the Taglish set
 - [x] Diagnostics: length falloff, link check, confidence when wrong (internal set)
 - [x] Colab extra run: calibration, Integrated Gradients on a 300-article internal sample, error analysis, inference time, environment, language ID (`notebooks/colab_extra.ipynb`)
 - [x] Local three-model demo app (separate repo)

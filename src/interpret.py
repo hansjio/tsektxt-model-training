@@ -65,10 +65,14 @@ def load(name, overrides=None):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     path = model_path(name, overrides)
     print(f"[{name}] loading from {path}", file=sys.stderr)
-    tok = AutoTokenizer.from_pretrained(path)
+    # Local checkpoints are already fixed. Pin Hub downloads to the tested commit
+    # so a presentation machine cannot silently load a later model revision.
+    revision = None if Path(path).exists() else CFG.get("hub", {}).get("revisions", {}).get(name)
+    load_kwargs = {"revision": revision} if revision else {}
+    tok = AutoTokenizer.from_pretrained(path, **load_kwargs)
     if not tok.is_fast:
         raise RuntimeError(f"{name}: needs a fast tokenizer (offset mapping) for word-level attributions")
-    model = AutoModelForSequenceClassification.from_pretrained(path).eval().to(DEV)
+    model = AutoModelForSequenceClassification.from_pretrained(path, **load_kwargs).eval().to(DEV)
     return tok, model, path
 
 

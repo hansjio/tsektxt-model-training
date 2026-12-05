@@ -132,6 +132,10 @@ Figures are in `results/figures/` (`fig_k_reliability`, `fig_i_ig_top_words`, `f
 
 ## Reproduce
 
+For the final human-adjudicated supplementary benchmark and defense demo, start with
+[Final defense reproduction](final_defense/README.md). It has the exact commands
+for agreement, inference, cue analysis, figures, and the private-input workflow.
+
 ```bash
 pip install -r requirements.txt
 python src/clean_data.py --input data/raw/combined_dataset_clean.csv   # -> data/processed/cleaned.csv
@@ -147,7 +151,7 @@ python src/plot_training.py                                            # loss cu
 python src/bootstrap_ci.py                                             # confidence intervals -> results/bootstrap_ci.json
 ```
 **Which Colab notebook?**
-- `notebooks/colab_eval.ipynb`: **use this one.** It tests the models, scores the Taglish set (metrics, bootstrap CIs, McNemar + Holm) and runs Integrated Gradients. It never retrains anything. [Open in Colab](https://colab.research.google.com/github/hansjio/tsektxt-model-training/blob/master/notebooks/colab_eval.ipynb)
+- `notebooks/colab_eval.ipynb`: earlier evaluation notebook. For the final adjudicated workbook use the [final defense workflow](final_defense/README.md), which requires the researchers' final label explicitly.
 - `notebooks/colab_present.ipynb`: **for the demo and the defense.** Read-only: shows the results and figures from `results/*.json`, scores any post live with all three models, and runs Integrated Gradients for one post. Never retrains, never uploads. [Open in Colab](https://colab.research.google.com/github/hansjio/tsektxt-model-training/blob/master/notebooks/colab_present.ipynb)
 - `notebooks/colab_extra.ipynb`: the extra paper results (calibration, IG on an internal sample, error analysis, timing, language ID). Already run; only re-run if the numbers must be regenerated.
 - `notebooks/colab_train.ipynb`: **only if the group decides to retrain.** It overwrites the models on Hugging Face (T4 GPU; needs a Hugging Face write token as the Colab secret `HF_TOKEN`).

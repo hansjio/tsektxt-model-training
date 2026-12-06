@@ -132,6 +132,8 @@ Figures are in `results/figures/` (`fig_k_reliability`, `fig_i_ig_top_words`, `f
 
 ## Reproduce
 
+For the presentation, use the [defense-day checklist](final_defense/README.md#defense-day-checklist).
+
 For the final human-adjudicated supplementary benchmark and defense demo, start with
 [Final defense reproduction](final_defense/README.md). It has the exact commands
 for agreement, inference, cue analysis, figures, and the private-input workflow.

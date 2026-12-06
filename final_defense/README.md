@@ -1,5 +1,15 @@
 # Reproduce the TsekTxt final defense
 
+## Defense-day checklist
+
+Keep three things ready on the presentation machine:
+
+1. **Local files:** the slide deck, final paper PDF, and panel-response report from the group’s shared folder. Keep a local copy of this repository’s [aggregate results JSON](../results/final_defense/defense_results.json) for the notebook.
+2. **Local app:** keep the backend and frontend terminals running and the browser on `/research`. Rehearse the example once while online to cache the models, then test offline if the venue connection is uncertain. See the [app setup and checklist](https://github.com/hansjio/tsektxt-app/blob/main/README.md#defense-day-checklist).
+3. **Backup browser tab:** open the [Colab presentation notebook](../notebooks/colab_present.ipynb), run the setup and cue comparison, and load the aggregate JSON when prompted. It runs inference with the released checkpoints. Leave the training notebook closed during the defense.
+
+The private workbook, row-level predictions and raw post texts are only needed for restricted benchmark reproduction. The public demo uses the aggregate results and an illustrative example.
+
 ## Run the defense demo
 
 1. Clone [the app repository](https://github.com/hansjio/tsektxt-app), follow its README, and start the local app. Download the pinned checkpoints before the rehearsal.

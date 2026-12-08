@@ -35,7 +35,7 @@ Per `.gitignore`, large model checkpoints and raw/processed dataset splits are *
 
 ## Setup
 
-**Recommended Python:** **3.12** (3.11/3.13 compatible; Python 3.15 lacks prebuilt `pyyaml` wheels in some environments). GPU training and corpus-level Integrated Gradients were run on **Google Colab T4**; local CPU setup is sufficient for corpus audits, baselines, calibration metrics, figure/table generation, and unit tests.
+**Recommended Python:** **3.12** (3.11/3.13 compatible; Python `3.14`/`3.15` lack prebuilt `pyyaml`/`sentencepiece` wheels in some environments). On **macOS (Apple Silicon & Intel)**, install Python 3.12 with Homebrew (`brew install python@3.12`) before creating `.venv`. GPU training and corpus-level Integrated Gradients were run on **Google Colab T4**; local Windows/macOS CPU setup is sufficient for corpus audits, TF-IDF baselines, external calibration metrics, figure/table/Word export generation, and the full 14-test `pytest` suite.
 
 ```bash
 git clone https://github.com/hansjio/tsektxt-model-training.git

@@ -26,10 +26,14 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 def load(name, source):
     local = Path("models") / name
-    path = str(local) if (source in ("auto", "local") and local.exists()) else f"{CFG['hub']['user']}/{CFG['hub']['repo_names'][name]}"
-    print(f"[{name}] loading from {path}", file=sys.stderr)
-    tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForSequenceClassification.from_pretrained(path).eval().to(DEV)
+    using_local = source in ("auto", "local") and local.exists()
+    path = str(local) if using_local else f"{CFG['hub']['user']}/{CFG['hub']['repo_names'][name]}"
+    revision = None if using_local else CFG.get("hub", {}).get("revisions", {}).get(name)
+    load_kwargs = {"revision": revision} if revision else {}
+    suffix = f" at revision {revision}" if revision else " (local checkpoint or unpinned config)"
+    print(f"[{name}] loading from {path}{suffix}", file=sys.stderr)
+    tok = AutoTokenizer.from_pretrained(path, **load_kwargs)
+    model = AutoModelForSequenceClassification.from_pretrained(path, **load_kwargs).eval().to(DEV)
     return tok, model
 
 

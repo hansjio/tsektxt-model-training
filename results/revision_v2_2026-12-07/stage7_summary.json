@@ -1,0 +1,49 @@
+{
+  "seed_summary": {
+    "roberta-tagalog": {
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "internal_acc_summary": "0.9370 \u00b1 0.0026 (n=3)",
+      "internal_macro_f1_summary": "0.9320 \u00b1 0.0031 (n=3)",
+      "taglish245_acc_summary": "0.7170 \u00b1 0.0131 (n=3)",
+      "taglish245_macro_f1_summary": "0.4921 \u00b1 0.0462 (n=3)"
+    },
+    "mbert": {
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "internal_acc_summary": "0.9329 \u00b1 0.0082 (n=3)",
+      "internal_macro_f1_summary": "0.9280 \u00b1 0.0084 (n=3)",
+      "taglish245_acc_summary": "0.6381 \u00b1 0.0239 (n=3)",
+      "taglish245_macro_f1_summary": "0.5439 \u00b1 0.0207 (n=3)"
+    },
+    "xlmr": {
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "internal_acc_summary": "0.9425 \u00b1 0.0053 (n=3)",
+      "internal_macro_f1_summary": "0.9375 \u00b1 0.0051 (n=3)",
+      "taglish245_acc_summary": "0.6041 \u00b1 0.0674 (n=3)",
+      "taglish245_macro_f1_summary": "0.5172 \u00b1 0.0096 (n=3)"
+    }
+  },
+  "len256_completed": [
+    "roberta-tagalog",
+    "mbert",
+    "xlmr"
+  ],
+  "no_boilerplate_completed": [
+    "roberta-tagalog",
+    "mbert",
+    "xlmr"
+  ],
+  "tables_markdown": "E:\\repos\\tsektxt-thesis\\revision\\generated_v2_tables.md",
+  "gallery_markdown": "E:\\repos\\tsektxt-thesis\\revision\\QUALITATIVE_TAGLISH_GALLERY.md"
+}

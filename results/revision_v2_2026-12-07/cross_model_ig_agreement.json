@@ -1,0 +1,66 @@
+{
+  "n_common_posts": 245,
+  "pairwise_top3_phrase_agreement": {
+    "roberta-tagalog__vs__mbert": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.19714285714285712,
+      "mean_top3_signed_jaccard": 0.16163265306122446,
+      "n_label_agree": 179,
+      "mean_signed_jaccard_when_label_agree": 0.2011173184357542,
+      "n_label_disagree": 66,
+      "mean_signed_jaccard_when_label_disagree": 0.05454545454545456
+    },
+    "roberta-tagalog__vs__xlmr": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.1520408163265306,
+      "mean_top3_signed_jaccard": 0.11448979591836733,
+      "n_label_agree": 142,
+      "mean_signed_jaccard_when_label_agree": 0.12499999999999997,
+      "n_label_disagree": 103,
+      "mean_signed_jaccard_when_label_disagree": 0.09999999999999998
+    },
+    "mbert__vs__xlmr": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.17775510204081632,
+      "mean_top3_signed_jaccard": 0.14265306122448979,
+      "n_label_agree": 166,
+      "mean_signed_jaccard_when_label_agree": 0.15692771084337348,
+      "n_label_disagree": 79,
+      "mean_signed_jaccard_when_label_disagree": 0.11265822784810124
+    }
+  },
+  "three_way_label_agree_correct_count": 89,
+  "three_way_credible_false_positive_count": 24,
+  "disagreement_count": 124,
+  "wording_sensitive_any_model_count": 17,
+  "sample_gallery_ids": {
+    "all_agree_correct": [
+      "R013",
+      "ag-1492800927945818121",
+      "ag-1494511767355273225",
+      "ag-1504301537908396033",
+      "ag-1506165342842028032"
+    ],
+    "credible_false_positives": [
+      "148887417622286.0",
+      "149127224264972.0",
+      "ag-1492819666611294210",
+      "ag-1515541758759030785",
+      "batch2-058"
+    ],
+    "model_disagreement": [
+      "R014",
+      "ag-1492308070026067968",
+      "ag-1494930314526793729",
+      "ag-1500149219750912004",
+      "ag-1501442184431935488"
+    ],
+    "wording_sensitive": [
+      "batch2-067",
+      "batch2-138",
+      "batch2-150",
+      "batch2-154",
+      "batch2-186"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "positive_label": 0,
+  "label_mapping": {
+    "0": "not_credible",
+    "1": "credible"
+  },
+  "accuracy": 0.6204081632653061,
+  "precision_not_credible": 0.7252747252747253,
+  "recall_not_credible": 0.7542857142857143,
+  "f1_not_credible": 0.7394957983193278,
+  "support_not_credible": 175,
+  "precision_credible": 0.31746031746031744,
+  "recall_credible": 0.2857142857142857,
+  "f1_credible": 0.3007518796992481,
+  "support_credible": 70,
+  "macro_f1": 0.5201238390092879,
+  "weighted_f1": 0.614140392999305,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      20,
+      50
+    ],
+    [
+      43,
+      132
+    ]
+  ],
+  "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+    [
+      132,
+      43
+    ],
+    [
+      50,
+      20
+    ]
+  ],
+  "n": 245,
+  "model": "mbert",
+  "cohort": "external_taglish_245",
+  "max_length": 128,
+  "seed": 43
+}

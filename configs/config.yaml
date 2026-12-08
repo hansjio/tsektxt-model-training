@@ -34,6 +34,6 @@ hub:
   repo_names: {roberta-tagalog: tsektxt-roberta-tagalog, mbert: tsektxt-mbert, xlmr: tsektxt-xlmr}
   # Pin the exact public model commits used by the presentation app; do not silently follow Hub main.
   revisions:
-    roberta-tagalog: 3fcc2128c9a63a566356353264e632945ffc97cc
-    mbert: c57a9116e62d7644d26464d5275ef95a9719baef
-    xlmr: d33a2cd5f78c2efd242edf32126b7da7e70a3178
+    roberta-tagalog: b0ae851645fa55bdaea983d9cdca2a3e1c80660e
+    mbert: f9b77fe071f908e89066148e25f35e9a2b38174e
+    xlmr: f31062124cb8754b52899dd180b1af3eca3f3958

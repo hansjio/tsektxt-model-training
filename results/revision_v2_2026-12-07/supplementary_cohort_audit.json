@@ -1,0 +1,69 @@
+{
+  "full_300": {
+    "n": 300,
+    "label_counts": {
+      "0": 206,
+      "1": 94
+    },
+    "platforms": {
+      "reddit": 145,
+      "x": 124,
+      "facebook": 31
+    },
+    "language_patterns": {
+      "taglish": 245,
+      "tagalog": 43,
+      "english": 12
+    },
+    "word_count_median": 39.5,
+    "word_count_min": 10,
+    "word_count_max": 1843,
+    "blank_evidence_urls": 62,
+    "no_http_url_in_evidence_or_target": 64,
+    "nonblank_adjudication_notes": 7
+  },
+  "taglish_245": {
+    "n": 245,
+    "label_counts": {
+      "0": 175,
+      "1": 70
+    },
+    "platforms": {
+      "reddit": 137,
+      "x": 91,
+      "facebook": 17
+    },
+    "language_patterns": {
+      "taglish": 245
+    },
+    "word_count_median": 39.0,
+    "word_count_min": 10,
+    "word_count_max": 1843,
+    "blank_evidence_urls": 48,
+    "no_http_url_in_evidence_or_target": 50,
+    "nonblank_adjudication_notes": 5
+  },
+  "non_taglish_55": {
+    "n": 55,
+    "label_counts": {
+      "0": 31,
+      "1": 24
+    },
+    "platforms": {
+      "x": 33,
+      "facebook": 14,
+      "reddit": 8
+    },
+    "language_patterns": {
+      "tagalog": 43,
+      "english": 12
+    },
+    "word_count_median": 40.0,
+    "word_count_min": 12,
+    "word_count_max": 196,
+    "blank_evidence_urls": 14,
+    "no_http_url_in_evidence_or_target": 14,
+    "nonblank_adjudication_notes": 2
+  },
+  "removed_rows_count": 111
+}

@@ -1,0 +1,984 @@
+{
+  "n_posts": 245,
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "models": {
+    "roberta-tagalog": {
+      "completeness": {
+        "n": 245,
+        "rel_error_mean": 0.0060199188499270905,
+        "rel_error_median": 0.003172757590373942,
+        "rel_error_max": 0.046077537895340887,
+        "share_within_0.05": 1.0,
+        "tolerance": 0.05
+      },
+      "share_mainly_wording_or_formatting": 0.08571428571428572,
+      "masking_faithfulness": {
+        "n_tested": 245,
+        "mean_margin_top_minus_control": 0.43004878066024,
+        "median_margin_top_minus_control": 0.0979924201965332,
+        "share_top_gt_control": 0.8285714285714286,
+        "fixed_bigram_n_tested": 245,
+        "fixed_bigram_mean_margin": 0.4994552048493405,
+        "fixed_bigram_share_top_gt_control": 0.8367346938775511
+      },
+      "by_class_and_outcome": {
+        "y_true_1": {
+          "n": 70,
+          "mean_excluded_share": 0.25171926549304036,
+          "share_mainly_wording": 0.04285714285714286
+        },
+        "error": {
+          "n": 71,
+          "mean_excluded_share": 0.2571037124950656,
+          "share_mainly_wording": 0.056338028169014086
+        },
+        "y_true_0": {
+          "n": 175,
+          "mean_excluded_share": 0.30301356363245996,
+          "share_mainly_wording": 0.10285714285714286
+        },
+        "correct": {
+          "n": 174,
+          "mean_excluded_share": 0.3011112565117452,
+          "share_mainly_wording": 0.09770114942528736
+        }
+      },
+      "top_not_credible_phrases": [
+        {
+          "phrase": "bbm",
+          "support": 21,
+          "mean_norm_attr": 0.06758052426527043,
+          "median_norm_attr": 0.05588268651360016,
+          "sum_norm_attr": 1.419191009570679
+        },
+        {
+          "phrase": "leni",
+          "support": 26,
+          "mean_norm_attr": 0.05315155921517274,
+          "median_norm_attr": 0.03415332145126969,
+          "sum_norm_attr": 1.3819405395944913
+        },
+        {
+          "phrase": "marcos",
+          "support": 27,
+          "mean_norm_attr": 0.04600281624087979,
+          "median_norm_attr": 0.03188843809352342,
+          "sum_norm_attr": 1.2420760385037544
+        },
+        {
+          "phrase": "vcm",
+          "support": 11,
+          "mean_norm_attr": 0.11096812959246641,
+          "median_norm_attr": 0.09460819480600624,
+          "sum_norm_attr": 1.2206494255171305
+        },
+        {
+          "phrase": "di",
+          "support": 13,
+          "mean_norm_attr": 0.09298548402814913,
+          "median_norm_attr": 0.05319974836624166,
+          "sum_norm_attr": 1.2088112923659386
+        },
+        {
+          "phrase": "hindi",
+          "support": 38,
+          "mean_norm_attr": 0.03029122872201846,
+          "median_norm_attr": 0.011765402020876453,
+          "sum_norm_attr": 1.1510666914367014
+        },
+        {
+          "phrase": "eleksyon",
+          "support": 12,
+          "mean_norm_attr": 0.0765755974492265,
+          "median_norm_attr": 0.06629658265796319,
+          "sum_norm_attr": 0.918907169390718
+        },
+        {
+          "phrase": "leni robredo",
+          "support": 6,
+          "mean_norm_attr": 0.15190324306924421,
+          "median_norm_attr": 0.13727695701393436,
+          "sum_norm_attr": 0.9114194584154652
+        },
+        {
+          "phrase": "kasi",
+          "support": 15,
+          "mean_norm_attr": 0.05453581550036162,
+          "median_norm_attr": 0.026094726800363365,
+          "sum_norm_attr": 0.8180372325054244
+        },
+        {
+          "phrase": "fake news",
+          "support": 3,
+          "mean_norm_attr": 0.23337783472688764,
+          "median_norm_attr": 0.19243846275875015,
+          "sum_norm_attr": 0.7001335041806629
+        },
+        {
+          "phrase": "let's fact-check",
+          "support": 8,
+          "mean_norm_attr": 0.08657572650311073,
+          "median_norm_attr": 0.07441542584066946,
+          "sum_norm_attr": 0.6926058120248858
+        },
+        {
+          "phrase": "vp leni",
+          "support": 4,
+          "mean_norm_attr": 0.16689616162460508,
+          "median_norm_attr": 0.1603637539276681,
+          "sum_norm_attr": 0.6675846464984203
+        },
+        {
+          "phrase": "2022",
+          "support": 7,
+          "mean_norm_attr": 0.08721159144449367,
+          "median_norm_attr": 0.09069026736208786,
+          "sum_norm_attr": 0.6104811401114557
+        },
+        {
+          "phrase": "now",
+          "support": 5,
+          "mean_norm_attr": 0.10882047897775864,
+          "median_norm_attr": 0.1369187758391411,
+          "sum_norm_attr": 0.5441023948887932
+        },
+        {
+          "phrase": "bakit",
+          "support": 10,
+          "mean_norm_attr": 0.0443177574586165,
+          "median_norm_attr": 0.039348873256483466,
+          "sum_norm_attr": 0.44317757458616497
+        },
+        {
+          "phrase": "eh",
+          "support": 7,
+          "mean_norm_attr": 0.06103500127408049,
+          "median_norm_attr": 0.04379990530367492,
+          "sum_norm_attr": 0.42724500891856343
+        },
+        {
+          "phrase": "ngayon",
+          "support": 5,
+          "mean_norm_attr": 0.08346054874512723,
+          "median_norm_attr": 0.0663897483190484,
+          "sum_norm_attr": 0.4173027437256362
+        },
+        {
+          "phrase": "nagtatanong",
+          "support": 3,
+          "mean_norm_attr": 0.13088681224816393,
+          "median_norm_attr": 0.052612129019178874,
+          "sum_norm_attr": 0.39266043674449175
+        },
+        {
+          "phrase": "alamin",
+          "support": 8,
+          "mean_norm_attr": 0.04853932261197191,
+          "median_norm_attr": 0.05133192633104085,
+          "sum_norm_attr": 0.3883145808957753
+        },
+        {
+          "phrase": "meron",
+          "support": 3,
+          "mean_norm_attr": 0.12554661041709017,
+          "median_norm_attr": 0.06168355502016824,
+          "sum_norm_attr": 0.3766398312512705
+        }
+      ],
+      "top_credible_phrases": [
+        {
+          "phrase": "marcos jr",
+          "support": 7,
+          "mean_norm_attr": -0.09662366631217081,
+          "median_norm_attr": -0.056613630028031846,
+          "sum_norm_attr": -0.6763656641851957
+        },
+        {
+          "phrase": "naman",
+          "support": 15,
+          "mean_norm_attr": -0.020817086230410713,
+          "median_norm_attr": -0.01938751178308713,
+          "sum_norm_attr": -0.3122562934561607
+        },
+        {
+          "phrase": "said",
+          "support": 5,
+          "mean_norm_attr": -0.06191848287200191,
+          "median_norm_attr": -0.029769996876163517,
+          "sum_norm_attr": -0.30959241436000956
+        },
+        {
+          "phrase": "sen",
+          "support": 3,
+          "mean_norm_attr": -0.09670180089584934,
+          "median_norm_attr": -0.10210975154787176,
+          "sum_norm_attr": -0.29010540268754803
+        },
+        {
+          "phrase": "siya",
+          "support": 12,
+          "mean_norm_attr": -0.023147786364679682,
+          "median_norm_attr": -0.01860941843359451,
+          "sum_norm_attr": -0.2777734363761562
+        },
+        {
+          "phrase": "more",
+          "support": 3,
+          "mean_norm_attr": -0.08683111665081544,
+          "median_norm_attr": -0.03859894724330579,
+          "sum_norm_attr": -0.26049334995244633
+        },
+        {
+          "phrase": "time",
+          "support": 7,
+          "mean_norm_attr": -0.03616440287280624,
+          "median_norm_attr": -0.038949665659960525,
+          "sum_norm_attr": -0.2531508201096437
+        },
+        {
+          "phrase": "nang",
+          "support": 3,
+          "mean_norm_attr": -0.07891830750734243,
+          "median_norm_attr": -0.019882694767083934,
+          "sum_norm_attr": -0.2367549225220273
+        },
+        {
+          "phrase": "military",
+          "support": 3,
+          "mean_norm_attr": -0.05734497817147325,
+          "median_norm_attr": -0.03298015064848607,
+          "sum_norm_attr": -0.17203493451441976
+        },
+        {
+          "phrase": "hanggang",
+          "support": 5,
+          "mean_norm_attr": -0.029342359247145188,
+          "median_norm_attr": -0.021762100931814236,
+          "sum_norm_attr": -0.14671179623572594
+        },
+        {
+          "phrase": "nasa",
+          "support": 3,
+          "mean_norm_attr": -0.046339620738446385,
+          "median_norm_attr": -0.008739906661397233,
+          "sum_norm_attr": -0.13901886221533916
+        },
+        {
+          "phrase": "pang",
+          "support": 3,
+          "mean_norm_attr": -0.04582475282588,
+          "median_norm_attr": -0.027814285047726744,
+          "sum_norm_attr": -0.13747425847764
+        },
+        {
+          "phrase": "kalaban",
+          "support": 3,
+          "mean_norm_attr": -0.04471857087254461,
+          "median_norm_attr": -0.012822524093879791,
+          "sum_norm_attr": -0.13415571261763384
+        },
+        {
+          "phrase": "baka",
+          "support": 5,
+          "mean_norm_attr": -0.02632709782676713,
+          "median_norm_attr": -0.00868770538978916,
+          "sum_norm_attr": -0.13163548913383566
+        },
+        {
+          "phrase": "ebidensya",
+          "support": 3,
+          "mean_norm_attr": -0.04102879839018899,
+          "median_norm_attr": -0.0234772438831943,
+          "sum_norm_attr": -0.12308639517056696
+        },
+        {
+          "phrase": "lahat",
+          "support": 8,
+          "mean_norm_attr": -0.01397114527040242,
+          "median_norm_attr": -0.008904466100042897,
+          "sum_norm_attr": -0.11176916216321936
+        },
+        {
+          "phrase": "wealth",
+          "support": 3,
+          "mean_norm_attr": -0.03678892602172626,
+          "median_norm_attr": -0.019341910081454812,
+          "sum_norm_attr": -0.11036677806517878
+        },
+        {
+          "phrase": "wala",
+          "support": 7,
+          "mean_norm_attr": -0.014512845363008285,
+          "median_norm_attr": -0.002831869387345948,
+          "sum_norm_attr": -0.10158991754105799
+        },
+        {
+          "phrase": "estate tax",
+          "support": 4,
+          "mean_norm_attr": -0.024687380871176123,
+          "median_norm_attr": -0.018855110937436102,
+          "sum_norm_attr": -0.09874952348470449
+        },
+        {
+          "phrase": "iba",
+          "support": 3,
+          "mean_norm_attr": -0.032637160051950095,
+          "median_norm_attr": 0.014954781354566724,
+          "sum_norm_attr": -0.09791148015585029
+        }
+      ]
+    },
+    "mbert": {
+      "completeness": {
+        "n": 245,
+        "rel_error_mean": 0.0023093131323671696,
+        "rel_error_median": 0.0002128266894757576,
+        "rel_error_max": 0.043117785808671295,
+        "share_within_0.05": 1.0,
+        "tolerance": 0.05
+      },
+      "share_mainly_wording_or_formatting": 0.053061224489795916,
+      "masking_faithfulness": {
+        "n_tested": 245,
+        "mean_margin_top_minus_control": 0.5718734296228812,
+        "median_margin_top_minus_control": 0.1930849552154541,
+        "share_top_gt_control": 0.726530612244898,
+        "fixed_bigram_n_tested": 245,
+        "fixed_bigram_mean_margin": 0.8734987125332866,
+        "fixed_bigram_share_top_gt_control": 0.8163265306122449
+      },
+      "by_class_and_outcome": {
+        "y_true_1": {
+          "n": 70,
+          "mean_excluded_share": 0.2064251522657672,
+          "share_mainly_wording": 0.0
+        },
+        "error": {
+          "n": 81,
+          "mean_excluded_share": 0.20777389579336158,
+          "share_mainly_wording": 0.0
+        },
+        "y_true_0": {
+          "n": 175,
+          "mean_excluded_share": 0.26063338463353586,
+          "share_mainly_wording": 0.07428571428571429
+        },
+        "correct": {
+          "n": 164,
+          "mean_excluded_share": 0.26360315494030606,
+          "share_mainly_wording": 0.07926829268292683
+        }
+      },
+      "top_not_credible_phrases": [
+        {
+          "phrase": "marcos",
+          "support": 28,
+          "mean_norm_attr": 0.039639113103432884,
+          "median_norm_attr": 0.02059686395691355,
+          "sum_norm_attr": 1.1098951668961208
+        },
+        {
+          "phrase": "hindi",
+          "support": 37,
+          "mean_norm_attr": 0.02268994832254826,
+          "median_norm_attr": 0.0024458991425409205,
+          "sum_norm_attr": 0.8395280879342857
+        },
+        {
+          "phrase": "bbm",
+          "support": 19,
+          "mean_norm_attr": 0.04368795125369337,
+          "median_norm_attr": 0.01980753824758435,
+          "sum_norm_attr": 0.830071073820174
+        },
+        {
+          "phrase": "rally",
+          "support": 12,
+          "mean_norm_attr": 0.05703948850998348,
+          "median_norm_attr": 0.03218509338998479,
+          "sum_norm_attr": 0.6844738621198018
+        },
+        {
+          "phrase": "ngayon",
+          "support": 6,
+          "mean_norm_attr": 0.11384171083522897,
+          "median_norm_attr": 0.09569035739305745,
+          "sum_norm_attr": 0.6830502650113738
+        },
+        {
+          "phrase": "cambridge analytica",
+          "support": 3,
+          "mean_norm_attr": 0.22640828391762255,
+          "median_norm_attr": 0.25157514415472587,
+          "sum_norm_attr": 0.6792248517528676
+        },
+        {
+          "phrase": "vp leni",
+          "support": 6,
+          "mean_norm_attr": 0.1102144639438002,
+          "median_norm_attr": 0.09466838043430524,
+          "sum_norm_attr": 0.6612867836628012
+        },
+        {
+          "phrase": "1",
+          "support": 9,
+          "mean_norm_attr": 0.07011116689784049,
+          "median_norm_attr": 0.0567621664831485,
+          "sum_norm_attr": 0.6310005020805644
+        },
+        {
+          "phrase": "ako",
+          "support": 14,
+          "mean_norm_attr": 0.04410767508943257,
+          "median_norm_attr": 0.018267331513120516,
+          "sum_norm_attr": 0.617507451252056
+        },
+        {
+          "phrase": "di",
+          "support": 12,
+          "mean_norm_attr": 0.04871197560622408,
+          "median_norm_attr": 0.027269514551020557,
+          "sum_norm_attr": 0.584543707274689
+        },
+        {
+          "phrase": "leni",
+          "support": 23,
+          "mean_norm_attr": 0.021812839896595423,
+          "median_norm_attr": 0.017879531588079544,
+          "sum_norm_attr": 0.5016953176216947
+        },
+        {
+          "phrase": "fact-check",
+          "support": 9,
+          "mean_norm_attr": 0.05350668979439208,
+          "median_norm_attr": 0.05596441035856087,
+          "sum_norm_attr": 0.48156020814952877
+        },
+        {
+          "phrase": "n.d",
+          "support": 3,
+          "mean_norm_attr": 0.15753908162688426,
+          "median_norm_attr": 0.2163139618954035,
+          "sum_norm_attr": 0.4726172448806528
+        },
+        {
+          "phrase": "vcm",
+          "support": 14,
+          "mean_norm_attr": 0.03318846290416408,
+          "median_norm_attr": 0.024035147567441344,
+          "sum_norm_attr": 0.4646384806582971
+        },
+        {
+          "phrase": "kanina",
+          "support": 5,
+          "mean_norm_attr": 0.09289381779484066,
+          "median_norm_attr": -0.0034768450023050187,
+          "sum_norm_attr": 0.46446908897420325
+        },
+        {
+          "phrase": "batis na ginamit",
+          "support": 8,
+          "mean_norm_attr": 0.05633401180911779,
+          "median_norm_attr": 0.05456115444896212,
+          "sum_norm_attr": 0.4506720944729423
+        },
+        {
+          "phrase": "nagtatanong",
+          "support": 3,
+          "mean_norm_attr": 0.1401868253183115,
+          "median_norm_attr": 0.03296627063654238,
+          "sum_norm_attr": 0.4205604759549345
+        },
+        {
+          "phrase": "poster",
+          "support": 6,
+          "mean_norm_attr": 0.06880922451313558,
+          "median_norm_attr": 0.06291308874212745,
+          "sum_norm_attr": 0.41285534707881344
+        },
+        {
+          "phrase": "leni robredo",
+          "support": 6,
+          "mean_norm_attr": 0.06315686251674922,
+          "median_norm_attr": 0.046184531568671736,
+          "sum_norm_attr": 0.3789411751004953
+        },
+        {
+          "phrase": "comelec",
+          "support": 11,
+          "mean_norm_attr": 0.031381038456654735,
+          "median_norm_attr": 0.0025088856228516984,
+          "sum_norm_attr": 0.3451914230232021
+        }
+      ],
+      "top_credible_phrases": [
+        {
+          "phrase": "2016",
+          "support": 6,
+          "mean_norm_attr": -0.08842509975925773,
+          "median_norm_attr": -0.07885070336554668,
+          "sum_norm_attr": -0.5305505985555464
+        },
+        {
+          "phrase": "let's fact-check",
+          "support": 8,
+          "mean_norm_attr": -0.04648174410402318,
+          "median_norm_attr": -0.057455820577066954,
+          "sum_norm_attr": -0.3718539528321854
+        },
+        {
+          "phrase": "estate",
+          "support": 6,
+          "mean_norm_attr": -0.0402364033832119,
+          "median_norm_attr": -0.018705126181492213,
+          "sum_norm_attr": -0.24141842029927138
+        },
+        {
+          "phrase": "years",
+          "support": 4,
+          "mean_norm_attr": -0.051290312437808676,
+          "median_norm_attr": -0.0482883644510198,
+          "sum_norm_attr": -0.2051612497512347
+        },
+        {
+          "phrase": "9",
+          "support": 5,
+          "mean_norm_attr": -0.040918852303640264,
+          "median_norm_attr": -0.025514232700694993,
+          "sum_norm_attr": -0.20459426151820131
+        },
+        {
+          "phrase": "niyo",
+          "support": 3,
+          "mean_norm_attr": -0.053021914718300485,
+          "median_norm_attr": -0.02340750578562312,
+          "sum_norm_attr": -0.15906574415490146
+        },
+        {
+          "phrase": "buying",
+          "support": 4,
+          "mean_norm_attr": -0.038368315957613405,
+          "median_norm_attr": -0.04015003277081509,
+          "sum_norm_attr": -0.15347326383045362
+        },
+        {
+          "phrase": "rally in",
+          "support": 3,
+          "mean_norm_attr": -0.04131501387434069,
+          "median_norm_attr": -0.035922737822635525,
+          "sum_norm_attr": -0.12394504162302206
+        },
+        {
+          "phrase": "pati",
+          "support": 3,
+          "mean_norm_attr": -0.039402955799645555,
+          "median_norm_attr": -0.03810726427984528,
+          "sum_norm_attr": -0.11820886739893666
+        },
+        {
+          "phrase": "isn't",
+          "support": 3,
+          "mean_norm_attr": -0.036624907580874624,
+          "median_norm_attr": -1.4979293609724293e-06,
+          "sum_norm_attr": -0.10987472274262387
+        },
+        {
+          "phrase": "results",
+          "support": 3,
+          "mean_norm_attr": -0.03256609432534036,
+          "median_norm_attr": -0.010405511559044237,
+          "sum_norm_attr": -0.0976982829760211
+        },
+        {
+          "phrase": "marcos jr",
+          "support": 7,
+          "mean_norm_attr": -0.01316512129371403,
+          "median_norm_attr": 0.010810736549170431,
+          "sum_norm_attr": -0.09215584905599822
+        },
+        {
+          "phrase": "sino",
+          "support": 6,
+          "mean_norm_attr": -0.013973763218979219,
+          "median_norm_attr": -0.0003583841120085502,
+          "sum_norm_attr": -0.08384257931387532
+        },
+        {
+          "phrase": "10",
+          "support": 3,
+          "mean_norm_attr": -0.024822202653685232,
+          "median_norm_attr": -0.027844283743080015,
+          "sum_norm_attr": -0.0744666079610557
+        },
+        {
+          "phrase": "time",
+          "support": 6,
+          "mean_norm_attr": -0.012268790711206498,
+          "median_norm_attr": -0.008273933935476045,
+          "sum_norm_attr": -0.07361274426723899
+        },
+        {
+          "phrase": "million",
+          "support": 3,
+          "mean_norm_attr": -0.022962090362068453,
+          "median_norm_attr": -0.02452111441978056,
+          "sum_norm_attr": -0.06888627108620536
+        },
+        {
+          "phrase": "sinabi",
+          "support": 3,
+          "mean_norm_attr": -0.02035493912986416,
+          "median_norm_attr": -0.004401174668814518,
+          "sum_norm_attr": -0.06106481738959248
+        },
+        {
+          "phrase": "news",
+          "support": 5,
+          "mean_norm_attr": -0.011994945910222007,
+          "median_norm_attr": -0.012028159766935666,
+          "sum_norm_attr": -0.05997472955111004
+        },
+        {
+          "phrase": "siya",
+          "support": 7,
+          "mean_norm_attr": -0.008417240942283131,
+          "median_norm_attr": -0.014361245882440912,
+          "sum_norm_attr": -0.058920686595981916
+        },
+        {
+          "phrase": "2nd",
+          "support": 3,
+          "mean_norm_attr": -0.016793491126468923,
+          "median_norm_attr": -0.005940928609303229,
+          "sum_norm_attr": -0.05038047337940677
+        }
+      ]
+    },
+    "xlmr": {
+      "completeness": {
+        "n": 245,
+        "rel_error_mean": 0.019524379561371187,
+        "rel_error_median": 0.015717930513649964,
+        "rel_error_max": 0.0750964148021991,
+        "share_within_0.05": 0.9918367346938776,
+        "tolerance": 0.05
+      },
+      "share_mainly_wording_or_formatting": 0.012244897959183673,
+      "masking_faithfulness": {
+        "n_tested": 245,
+        "mean_margin_top_minus_control": 0.43737885486714695,
+        "median_margin_top_minus_control": 0.10998415946960449,
+        "share_top_gt_control": 0.6775510204081633,
+        "fixed_bigram_n_tested": 245,
+        "fixed_bigram_mean_margin": 0.5802533274098318,
+        "fixed_bigram_share_top_gt_control": 0.726530612244898
+      },
+      "by_class_and_outcome": {
+        "y_true_1": {
+          "n": 70,
+          "mean_excluded_share": 0.20692425523178995,
+          "share_mainly_wording": 0.0
+        },
+        "error": {
+          "n": 85,
+          "mean_excluded_share": 0.22680414644742014,
+          "share_mainly_wording": 0.0
+        },
+        "y_true_0": {
+          "n": 175,
+          "mean_excluded_share": 0.24159679898920056,
+          "share_mainly_wording": 0.017142857142857144
+        },
+        "correct": {
+          "n": 160,
+          "mean_excluded_share": 0.23428615775815423,
+          "share_mainly_wording": 0.01875
+        }
+      },
+      "top_not_credible_phrases": [
+        {
+          "phrase": "hindi",
+          "support": 39,
+          "mean_norm_attr": 0.06997071708707943,
+          "median_norm_attr": 0.060296299522076574,
+          "sum_norm_attr": 2.7288579663960975
+        },
+        {
+          "phrase": "eleksyon",
+          "support": 15,
+          "mean_norm_attr": 0.08257738979460455,
+          "median_norm_attr": 0.06299941094933115,
+          "sum_norm_attr": 1.2386608469190683
+        },
+        {
+          "phrase": "fake news",
+          "support": 5,
+          "mean_norm_attr": 0.2195009439474614,
+          "median_norm_attr": 0.1436190415902114,
+          "sum_norm_attr": 1.097504719737307
+        },
+        {
+          "phrase": "let's fact-check",
+          "support": 8,
+          "mean_norm_attr": 0.12669852667697679,
+          "median_norm_attr": 0.126398898826224,
+          "sum_norm_attr": 1.0135882134158143
+        },
+        {
+          "phrase": "bbm",
+          "support": 20,
+          "mean_norm_attr": 0.04252885155590113,
+          "median_norm_attr": 0.018284593900981576,
+          "sum_norm_attr": 0.8505770311180226
+        },
+        {
+          "phrase": "leni",
+          "support": 23,
+          "mean_norm_attr": 0.026121472548152606,
+          "median_norm_attr": 0.02760174007260379,
+          "sum_norm_attr": 0.6007938686075099
+        },
+        {
+          "phrase": "comelec",
+          "support": 11,
+          "mean_norm_attr": 0.05320534907116605,
+          "median_norm_attr": 0.013195647191469389,
+          "sum_norm_attr": 0.5852588397828266
+        },
+        {
+          "phrase": "demokrasya",
+          "support": 3,
+          "mean_norm_attr": 0.15275930735085017,
+          "median_norm_attr": 0.1654189973691112,
+          "sum_norm_attr": 0.4582779220525505
+        },
+        {
+          "phrase": "fact-check",
+          "support": 10,
+          "mean_norm_attr": 0.04536730080975991,
+          "median_norm_attr": 0.038835962682305235,
+          "sum_norm_attr": 0.45367300809759914
+        },
+        {
+          "phrase": "paliwanag sa kalakip",
+          "support": 7,
+          "mean_norm_attr": 0.06440037614549632,
+          "median_norm_attr": 0.059358446145802386,
+          "sum_norm_attr": 0.45080263301847423
+        },
+        {
+          "phrase": "ako",
+          "support": 15,
+          "mean_norm_attr": 0.02703281358001336,
+          "median_norm_attr": 0.01996715911827292,
+          "sum_norm_attr": 0.4054922037002004
+        },
+        {
+          "phrase": "sinasabi",
+          "support": 4,
+          "mean_norm_attr": 0.09924662739471062,
+          "median_norm_attr": 0.07400074939414952,
+          "sum_norm_attr": 0.39698650957884246
+        },
+        {
+          "phrase": "vote buying",
+          "support": 4,
+          "mean_norm_attr": 0.09650606954100736,
+          "median_norm_attr": 0.10021278594743935,
+          "sum_norm_attr": 0.38602427816402946
+        },
+        {
+          "phrase": "election",
+          "support": 6,
+          "mean_norm_attr": 0.06293944703556849,
+          "median_norm_attr": 0.05780857505039111,
+          "sum_norm_attr": 0.37763668221341096
+        },
+        {
+          "phrase": "niyo",
+          "support": 4,
+          "mean_norm_attr": 0.09235368451873335,
+          "median_norm_attr": 0.0594996956510081,
+          "sum_norm_attr": 0.3694147380749334
+        },
+        {
+          "phrase": "leni robredo",
+          "support": 6,
+          "mean_norm_attr": 0.05881788688135727,
+          "median_norm_attr": 0.050693448754369624,
+          "sum_norm_attr": 0.3529073212881436
+        },
+        {
+          "phrase": "vote",
+          "support": 7,
+          "mean_norm_attr": 0.04537714625991245,
+          "median_norm_attr": 0.04355656230123663,
+          "sum_norm_attr": 0.31764002381938716
+        },
+        {
+          "phrase": "2022",
+          "support": 7,
+          "mean_norm_attr": 0.042957334511029975,
+          "median_norm_attr": 3.073523282335645e-05,
+          "sum_norm_attr": 0.30070134157720985
+        },
+        {
+          "phrase": "fact",
+          "support": 4,
+          "mean_norm_attr": 0.07027126270027098,
+          "median_norm_attr": 0.05181261271636591,
+          "sum_norm_attr": 0.2810850508010839
+        },
+        {
+          "phrase": "ano",
+          "support": 3,
+          "mean_norm_attr": 0.08980998101245574,
+          "median_norm_attr": 0.10659509811995432,
+          "sum_norm_attr": 0.2694299430373672
+        }
+      ],
+      "top_credible_phrases": [
+        {
+          "phrase": "marcos",
+          "support": 29,
+          "mean_norm_attr": -0.029450930151899635,
+          "median_norm_attr": -0.016703691167786316,
+          "sum_norm_attr": -0.8540769744050895
+        },
+        {
+          "phrase": "my",
+          "support": 7,
+          "mean_norm_attr": -0.039339143710493726,
+          "median_norm_attr": -0.012702903783556508,
+          "sum_norm_attr": -0.27537400597345607
+        },
+        {
+          "phrase": "pupunta",
+          "support": 3,
+          "mean_norm_attr": -0.0883019832782599,
+          "median_norm_attr": -0.07944799473315517,
+          "sum_norm_attr": -0.2649059498347797
+        },
+        {
+          "phrase": "supporter",
+          "support": 3,
+          "mean_norm_attr": -0.07662175262644422,
+          "median_norm_attr": -0.045683798851203675,
+          "sum_norm_attr": -0.22986525787933265
+        },
+        {
+          "phrase": "last",
+          "support": 9,
+          "mean_norm_attr": -0.0207994269978415,
+          "median_norm_attr": -0.011932039451119309,
+          "sum_norm_attr": -0.18719484298057348
+        },
+        {
+          "phrase": "up",
+          "support": 3,
+          "mean_norm_attr": -0.05903924248035288,
+          "median_norm_attr": -0.03437163417989154,
+          "sum_norm_attr": -0.17711772744105864
+        },
+        {
+          "phrase": "yang",
+          "support": 4,
+          "mean_norm_attr": -0.04069517114832893,
+          "median_norm_attr": -0.02557650308947189,
+          "sum_norm_attr": -0.1627806845933157
+        },
+        {
+          "phrase": "supporters",
+          "support": 4,
+          "mean_norm_attr": -0.039883150087587804,
+          "median_norm_attr": -0.022838217325809228,
+          "sum_norm_attr": -0.15953260035035122
+        },
+        {
+          "phrase": "alamin",
+          "support": 8,
+          "mean_norm_attr": -0.018113497197427015,
+          "median_norm_attr": -0.01573857116559657,
+          "sum_norm_attr": -0.14490797757941612
+        },
+        {
+          "phrase": "vcms",
+          "support": 3,
+          "mean_norm_attr": -0.03826744726018962,
+          "median_norm_attr": -0.04942356748913497,
+          "sum_norm_attr": -0.11480234178056886
+        },
+        {
+          "phrase": "9",
+          "support": 5,
+          "mean_norm_attr": -0.021913890519861656,
+          "median_norm_attr": -0.009079270219780134,
+          "sum_norm_attr": -0.10956945259930828
+        },
+        {
+          "phrase": "ginamit sa",
+          "support": 7,
+          "mean_norm_attr": -0.015430108453982813,
+          "median_norm_attr": -0.020903553736790287,
+          "sum_norm_attr": -0.1080107591778797
+        },
+        {
+          "phrase": "kiko",
+          "support": 3,
+          "mean_norm_attr": -0.031617434691823515,
+          "median_norm_attr": 0.008103090685925417,
+          "sum_norm_attr": -0.09485230407547054
+        },
+        {
+          "phrase": "dun",
+          "support": 3,
+          "mean_norm_attr": -0.028904740579903943,
+          "median_norm_attr": -0.030661478771725575,
+          "sum_norm_attr": -0.08671422173971183
+        },
+        {
+          "phrase": "gusto",
+          "support": 6,
+          "mean_norm_attr": -0.014110013405868602,
+          "median_norm_attr": -0.0017458719398341207,
+          "sum_norm_attr": -0.08466008043521162
+        },
+        {
+          "phrase": "years",
+          "support": 4,
+          "mean_norm_attr": -0.020966635628770852,
+          "median_norm_attr": -0.022413889041994626,
+          "sum_norm_attr": -0.08386654251508341
+        },
+        {
+          "phrase": "tao",
+          "support": 7,
+          "mean_norm_attr": -0.011358248423610764,
+          "median_norm_attr": -0.012656708016308815,
+          "sum_norm_attr": -0.07950773896527535
+        },
+        {
+          "phrase": "uniteam",
+          "support": 3,
+          "mean_norm_attr": -0.026089508316073595,
+          "median_norm_attr": -0.02688316181197761,
+          "sum_norm_attr": -0.07826852494822079
+        },
+        {
+          "phrase": "siyang",
+          "support": 3,
+          "mean_norm_attr": -0.023446127838985708,
+          "median_norm_attr": -0.02241268129806765,
+          "sum_norm_attr": -0.07033838351695712
+        },
+        {
+          "phrase": "7",
+          "support": 4,
+          "mean_norm_attr": -0.01587965703370208,
+          "median_norm_attr": -0.0023375404783313168,
+          "sum_norm_attr": -0.06351862813480832
+        }
+      ]
+    }
+  }
+}

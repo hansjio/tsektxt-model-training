@@ -1,0 +1,132 @@
+{
+  "class_order": [
+    0,
+    1
+  ],
+  "coef_interpretation": "negative_coef -> class 0 (not_credible); positive_coef -> class 1 (credible)",
+  "vocab_size": 200000,
+  "top_not_credible_features": [
+    {
+      "feature": "is",
+      "coef": -4.853
+    },
+    {
+      "feature": "senator",
+      "coef": -4.3952
+    },
+    {
+      "feature": "video",
+      "coef": -4.3127
+    },
+    {
+      "feature": "adobo",
+      "coef": -4.1788
+    },
+    {
+      "feature": "adobo chronicles",
+      "coef": -4.011
+    },
+    {
+      "feature": "the adobo",
+      "coef": -4.005
+    },
+    {
+      "feature": "chronicles",
+      "coef": -3.9931
+    },
+    {
+      "feature": "today",
+      "coef": -3.9385
+    },
+    {
+      "feature": "philippines",
+      "coef": -3.9262
+    },
+    {
+      "feature": "the adobo chronicles",
+      "coef": -3.9253
+    },
+    {
+      "feature": "duterte",
+      "coef": -3.8908
+    },
+    {
+      "feature": "said that",
+      "coef": -3.85
+    },
+    {
+      "feature": "daw",
+      "coef": -3.7874
+    },
+    {
+      "feature": "that",
+      "coef": -3.5993
+    },
+    {
+      "feature": "all",
+      "coef": -3.4449
+    }
+  ],
+  "top_credible_features": [
+    {
+      "feature": "said",
+      "coef": 9.9578
+    },
+    {
+      "feature": "said the",
+      "coef": 5.4626
+    },
+    {
+      "feature": "on",
+      "coef": 5.3422
+    },
+    {
+      "feature": "sen",
+      "coef": 4.1032
+    },
+    {
+      "feature": "had",
+      "coef": 4.0025
+    },
+    {
+      "feature": "mr duterte",
+      "coef": 3.5607
+    },
+    {
+      "feature": "friday",
+      "coef": 3.4178
+    },
+    {
+      "feature": "on friday",
+      "coef": 3.3768
+    },
+    {
+      "feature": "thursday",
+      "coef": 3.1956
+    },
+    {
+      "feature": "said in",
+      "coef": 3.0396
+    },
+    {
+      "feature": "monday",
+      "coef": 3.012
+    },
+    {
+      "feature": "wednesday",
+      "coef": 2.969
+    },
+    {
+      "feature": "tuesday",
+      "coef": 2.9595
+    },
+    {
+      "feature": "on monday",
+      "coef": 2.7918
+    },
+    {
+      "feature": "on thursday",
+      "coef": 2.7717
+    }
+  ]
+}

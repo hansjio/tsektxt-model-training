@@ -1,0 +1,10 @@
+{
+  "temperatures": {
+    "roberta-tagalog": 1.593779303920962,
+    "mbert": 1.3237317292507356,
+    "xlmr": 1.4722215493167885
+  },
+  "fitted_on": "val.csv",
+  "revision": "v3",
+  "date_utc": "2026-12-07T20:59:03.803734+00:00"
+}

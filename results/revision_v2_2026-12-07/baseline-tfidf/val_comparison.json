@@ -1,0 +1,158 @@
+{
+  "unigram_128w": {
+    "positive_label": 0,
+    "label_mapping": {
+      "0": "not_credible",
+      "1": "credible"
+    },
+    "accuracy": 0.9155707522356654,
+    "precision_not_credible": 0.8711524695776665,
+    "recall_not_credible": 0.8961708394698086,
+    "f1_not_credible": 0.8834845735027224,
+    "support_not_credible": 1358,
+    "precision_credible": 0.9413721413721414,
+    "recall_credible": 0.9263502454991817,
+    "f1_credible": 0.9338007836667354,
+    "support_credible": 2444,
+    "macro_f1": 0.9086426785847288,
+    "weighted_f1": 0.9158288180163592,
+    "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+      [
+        2264,
+        180
+      ],
+      [
+        141,
+        1217
+      ]
+    ],
+    "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+      [
+        1217,
+        141
+      ],
+      [
+        180,
+        2264
+      ]
+    ],
+    "n": 3802
+  },
+  "unigram_bigram_128w": {
+    "positive_label": 0,
+    "label_mapping": {
+      "0": "not_credible",
+      "1": "credible"
+    },
+    "accuracy": 0.9210941609679116,
+    "precision_not_credible": 0.8767806267806267,
+    "recall_not_credible": 0.906480117820324,
+    "f1_not_credible": 0.8913830557566981,
+    "support_not_credible": 1358,
+    "precision_credible": 0.9470391993327774,
+    "recall_credible": 0.929214402618658,
+    "f1_credible": 0.9380421313506815,
+    "support_credible": 2444,
+    "macro_f1": 0.9147125935536897,
+    "weighted_f1": 0.9213764226035407,
+    "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+      [
+        2271,
+        173
+      ],
+      [
+        127,
+        1231
+      ]
+    ],
+    "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+      [
+        1231,
+        127
+      ],
+      [
+        173,
+        2271
+      ]
+    ],
+    "n": 3802
+  },
+  "trigram_128w": {
+    "positive_label": 0,
+    "label_mapping": {
+      "0": "not_credible",
+      "1": "credible"
+    },
+    "accuracy": 0.9237243556023146,
+    "precision_not_credible": 0.8819742489270386,
+    "recall_not_credible": 0.9079528718703976,
+    "f1_not_credible": 0.8947750362844702,
+    "support_not_credible": 1358,
+    "precision_credible": 0.9480033277870217,
+    "recall_credible": 0.9324877250409165,
+    "f1_credible": 0.9401815181518152,
+    "support_credible": 2444,
+    "macro_f1": 0.9174782772181427,
+    "weighted_f1": 0.9239632113722637,
+    "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+      [
+        2279,
+        165
+      ],
+      [
+        125,
+        1233
+      ]
+    ],
+    "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+      [
+        1233,
+        125
+      ],
+      [
+        165,
+        2279
+      ]
+    ],
+    "n": 3802
+  },
+  "unigram_bigram_negkeep_128w": {
+    "positive_label": 0,
+    "label_mapping": {
+      "0": "not_credible",
+      "1": "credible"
+    },
+    "accuracy": 0.912414518674382,
+    "precision_not_credible": 0.8705712219812003,
+    "recall_not_credible": 0.8865979381443299,
+    "f1_not_credible": 0.8785114921561474,
+    "support_not_credible": 1358,
+    "precision_credible": 0.9363373294749897,
+    "recall_credible": 0.926759410801964,
+    "f1_credible": 0.9315237507711289,
+    "support_credible": 2444,
+    "macro_f1": 0.9050176214636382,
+    "weighted_f1": 0.9125888093720903,
+    "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+      [
+        2265,
+        179
+      ],
+      [
+        154,
+        1204
+      ]
+    ],
+    "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+      [
+        1204,
+        154
+      ],
+      [
+        179,
+        2265
+      ]
+    ],
+    "n": 3802
+  }
+}

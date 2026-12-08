@@ -1,0 +1,74 @@
+{
+  "roberta-tagalog": {
+    "n_posts": 245,
+    "total_substantive_abs_attr": 1793.6966717927717,
+    "attribution_share_by_category": {
+      "non_entity_claim_or_cue": 0.7009927926441405,
+      "person": 0.12879057837388452,
+      "capitalized_entity": 0.10791496836816651,
+      "institution": 0.03640862061746206,
+      "outlet_or_platform": 0.02315666858439997,
+      "hashtag_or_handle": 0.02059188592431231,
+      "url": 0.002283865676164962,
+      "law_or_citation": 0.0011618855813200135
+    },
+    "phrase_count_by_category": {
+      "non_entity_claim_or_cue": 3805,
+      "capitalized_entity": 320,
+      "person": 179,
+      "institution": 121,
+      "hashtag_or_handle": 42,
+      "outlet_or_platform": 32,
+      "url": 9,
+      "law_or_citation": 9
+    }
+  },
+  "mbert": {
+    "n_posts": 245,
+    "total_substantive_abs_attr": 1058.4651699736132,
+    "attribution_share_by_category": {
+      "non_entity_claim_or_cue": 0.6792525056650828,
+      "capitalized_entity": 0.12578652929610473,
+      "person": 0.12112858090242709,
+      "institution": 0.04671527019840471,
+      "outlet_or_platform": 0.02830959055623653,
+      "hashtag_or_handle": 0.0191706542679449,
+      "url": 0.003395695518015661,
+      "law_or_citation": 0.00124662607567792
+    },
+    "phrase_count_by_category": {
+      "non_entity_claim_or_cue": 3298,
+      "capitalized_entity": 305,
+      "person": 175,
+      "institution": 121,
+      "hashtag_or_handle": 41,
+      "outlet_or_platform": 31,
+      "law_or_citation": 10,
+      "url": 6
+    }
+  },
+  "xlmr": {
+    "n_posts": 245,
+    "total_substantive_abs_attr": 2594.9571210579015,
+    "attribution_share_by_category": {
+      "non_entity_claim_or_cue": 0.7703019429106338,
+      "capitalized_entity": 0.09313390230244604,
+      "person": 0.0733158415556023,
+      "institution": 0.03532021577382049,
+      "hashtag_or_handle": 0.01744746311477644,
+      "outlet_or_platform": 0.017259093301310365,
+      "url": 0.004592462742195088,
+      "law_or_citation": 0.0008980512357384251
+    },
+    "phrase_count_by_category": {
+      "non_entity_claim_or_cue": 3611,
+      "capitalized_entity": 311,
+      "person": 179,
+      "institution": 125,
+      "hashtag_or_handle": 42,
+      "outlet_or_platform": 32,
+      "law_or_citation": 9,
+      "url": 7
+    }
+  }
+}

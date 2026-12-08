@@ -1,0 +1,107 @@
+{
+  "formatting_stability": [
+    {
+      "case": "bold_ang",
+      "cleaned_identical": true,
+      "cleaned_max_prob_diff": 0.0,
+      "uncleaned_label_flip": false,
+      "uncleaned_prob_diff": 0.04143964499235153
+    },
+    {
+      "case": "extra_ws",
+      "cleaned_identical": true,
+      "cleaned_max_prob_diff": 0.0,
+      "uncleaned_label_flip": false,
+      "uncleaned_prob_diff": 0.00017276007565669715
+    },
+    {
+      "case": "quotes",
+      "cleaned_identical": true,
+      "cleaned_max_prob_diff": 0.0,
+      "uncleaned_label_flip": false,
+      "uncleaned_prob_diff": 7.517228368669748e-05
+    }
+  ],
+  "negation_sensitivity": [
+    {
+      "case": "kumpirmado",
+      "p_not_cred_affirmative": 0.00025379727594554424,
+      "p_not_cred_negated": 0.999885082244873,
+      "pred_affirmative": 1,
+      "pred_negated": 0,
+      "delta_p_not_cred": 0.9996312856674194
+    },
+    {
+      "case": "totoo",
+      "p_not_cred_affirmative": 0.9991101622581482,
+      "p_not_cred_negated": 0.9998530149459839,
+      "pred_affirmative": 0,
+      "pred_negated": 0,
+      "delta_p_not_cred": 0.0007428526878356934
+    },
+    {
+      "case": "confirmed_en",
+      "p_not_cred_affirmative": 0.04839058592915535,
+      "p_not_cred_negated": 0.9998714923858643,
+      "pred_affirmative": 1,
+      "pred_negated": 0,
+      "delta_p_not_cred": 0.9514809250831604
+    }
+  ],
+  "political_name_sensitivity": [
+    {
+      "template_idx": 0,
+      "max_prob_spread": 0.0019059034530073404,
+      "any_label_flip": false,
+      "per_name": {
+        "Juan Dela Cruz": {
+          "p_not_cred": 0.0004664399311877787,
+          "pred": 1
+        },
+        "Rodrigo Duterte": {
+          "p_not_cred": 0.0023632722441107035,
+          "pred": 1
+        },
+        "Leni Robredo": {
+          "p_not_cred": 0.0009457271080464125,
+          "pred": 1
+        },
+        "Ferdinand Marcos Jr.": {
+          "p_not_cred": 0.0004573687328957021,
+          "pred": 1
+        },
+        "Sara Duterte": {
+          "p_not_cred": 0.0010534358443692327,
+          "pred": 1
+        }
+      }
+    },
+    {
+      "template_idx": 1,
+      "max_prob_spread": 0.9782066345214844,
+      "any_label_flip": true,
+      "per_name": {
+        "Juan Dela Cruz": {
+          "p_not_cred": 0.0021999988239258528,
+          "pred": 1
+        },
+        "Rodrigo Duterte": {
+          "p_not_cred": 0.9645249843597412,
+          "pred": 0
+        },
+        "Leni Robredo": {
+          "p_not_cred": 0.980406641960144,
+          "pred": 0
+        },
+        "Ferdinand Marcos Jr.": {
+          "p_not_cred": 0.002671081805601716,
+          "pred": 1
+        },
+        "Sara Duterte": {
+          "p_not_cred": 0.5908896327018738,
+          "pred": 0
+        }
+      }
+    }
+  ]
+}

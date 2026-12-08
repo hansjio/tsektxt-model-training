@@ -1,0 +1,13 @@
+{
+  "date_utc": "2026-12-07T19:45:06.752588+00:00",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "device": "Tesla T4",
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "class_weight_mode": "sqrt",
+  "neg_loss_weight": 0.5,
+  "entity_loss_weight": 1.0,
+  "crop_prob": 0.35,
+  "seed": 42
+}

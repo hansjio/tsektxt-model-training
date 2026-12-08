@@ -1,0 +1,66 @@
+{
+  "n_common_posts": 245,
+  "pairwise_top3_phrase_agreement": {
+    "roberta-tagalog__vs__mbert": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.17959183673469387,
+      "mean_top3_signed_jaccard": 0.146530612244898,
+      "n_label_agree": 225,
+      "mean_signed_jaccard_when_label_agree": 0.15333333333333332,
+      "n_label_disagree": 20,
+      "mean_signed_jaccard_when_label_disagree": 0.07
+    },
+    "roberta-tagalog__vs__xlmr": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.15020408163265306,
+      "mean_top3_signed_jaccard": 0.11632653061224489,
+      "n_label_agree": 211,
+      "mean_signed_jaccard_when_label_agree": 0.12843601895734597,
+      "n_label_disagree": 34,
+      "mean_signed_jaccard_when_label_disagree": 0.041176470588235294
+    },
+    "mbert__vs__xlmr": {
+      "n_posts": 245,
+      "mean_top3_phrase_jaccard": 0.17346938775510204,
+      "mean_top3_signed_jaccard": 0.13020408163265304,
+      "n_label_agree": 211,
+      "mean_signed_jaccard_when_label_agree": 0.13507109004739337,
+      "n_label_disagree": 34,
+      "mean_signed_jaccard_when_label_disagree": 0.1
+    }
+  },
+  "three_way_label_agree_correct_count": 143,
+  "three_way_credible_false_positive_count": 56,
+  "disagreement_count": 44,
+  "wording_sensitive_any_model_count": 30,
+  "sample_gallery_ids": {
+    "all_agree_correct": [
+      "R013",
+      "R014",
+      "ag-1492800927945818121",
+      "ag-1494511767355273225",
+      "ag-1500149219750912004"
+    ],
+    "credible_false_positives": [
+      "148887417622286.0",
+      "149127224264972.0",
+      "ag-1492308070026067968",
+      "ag-1492819666611294210",
+      "ag-1505185754787770369"
+    ],
+    "model_disagreement": [
+      "ag-1494930314526793729",
+      "ag-1495033184085737472",
+      "ag-1501442184431935488",
+      "ag-1503595811334426624",
+      "ag-1504301537908396033"
+    ],
+    "wording_sensitive": [
+      "ag-1510153872475496459",
+      "ag-1522732364522135552",
+      "batch2-067",
+      "batch2-127",
+      "batch2-138"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "positive_label": 0,
+  "label_mapping": {
+    "0": "not_credible",
+    "1": "credible"
+  },
+  "accuracy": 0.31333333333333335,
+  "precision_not_credible": 0.0,
+  "recall_not_credible": 0.0,
+  "f1_not_credible": 0.0,
+  "support_not_credible": 206,
+  "precision_credible": 0.31333333333333335,
+  "recall_credible": 1.0,
+  "f1_credible": 0.47715736040609136,
+  "support_credible": 94,
+  "macro_f1": 0.23857868020304568,
+  "weighted_f1": 0.1495093062605753,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      94,
+      0
+    ],
+    [
+      206,
+      0
+    ]
+  ],
+  "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+    [
+      0,
+      206
+    ],
+    [
+      0,
+      94
+    ]
+  ],
+  "n": 300,
+  "model": "majority-class-reference",
+  "majority_class": 1
+}

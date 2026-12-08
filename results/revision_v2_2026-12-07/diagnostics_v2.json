@@ -1,0 +1,1274 @@
+{
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "models": {
+    "roberta-tagalog": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9047619047619048,
+          "precision_not_credible": 0.8666666666666667,
+          "recall_not_credible": 0.7647058823529411,
+          "f1_not_credible": 0.8125,
+          "support_not_credible": 17,
+          "precision_credible": 0.9166666666666666,
+          "recall_credible": 0.9565217391304348,
+          "f1_credible": 0.9361702127659575,
+          "support_credible": 46,
+          "macro_f1": 0.8743351063829787,
+          "weighted_f1": 0.9027988855116514,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              44,
+              2
+            ],
+            [
+              4,
+              13
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              13,
+              4
+            ],
+            [
+              2,
+              44
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9295774647887324,
+          "precision_not_credible": 0.9090909090909091,
+          "recall_not_credible": 0.948905109489051,
+          "f1_not_credible": 0.9285714285714286,
+          "support_not_credible": 137,
+          "precision_credible": 0.950354609929078,
+          "recall_credible": 0.9115646258503401,
+          "f1_credible": 0.9305555555555556,
+          "support_credible": 147,
+          "macro_f1": 0.9295634920634921,
+          "weighted_f1": 0.929598423876593,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              134,
+              13
+            ],
+            [
+              7,
+              130
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              130,
+              7
+            ],
+            [
+              13,
+              134
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.936231884057971,
+          "precision_not_credible": 0.8984565393988627,
+          "recall_not_credible": 0.9208992506244796,
+          "f1_not_credible": 0.9095394736842105,
+          "support_not_credible": 1201,
+          "precision_credible": 0.957187922487607,
+          "recall_credible": 0.9444197421076034,
+          "f1_credible": 0.9507609668755596,
+          "support_credible": 2249,
+          "macro_f1": 0.930150220279885,
+          "weighted_f1": 0.9364111079414118,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2124,
+              125
+            ],
+            [
+              95,
+              1106
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1106,
+              95
+            ],
+            [
+              125,
+              2124
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.574468085106383,
+          "precision_not_credible": 0.5609756097560976,
+          "recall_not_credible": 0.92,
+          "f1_not_credible": 0.696969696969697,
+          "support_not_credible": 25,
+          "precision_credible": 0.6666666666666666,
+          "recall_credible": 0.18181818181818182,
+          "f1_credible": 0.2857142857142857,
+          "support_credible": 22,
+          "macro_f1": 0.49134199134199136,
+          "weighted_f1": 0.5044671640416322,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              4,
+              18
+            ],
+            [
+              2,
+              23
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              23,
+              2
+            ],
+            [
+              18,
+              4
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.6842105263157895,
+          "precision_not_credible": 0.7580645161290323,
+          "recall_not_credible": 0.8392857142857143,
+          "f1_not_credible": 0.7966101694915254,
+          "support_not_credible": 56,
+          "precision_credible": 0.35714285714285715,
+          "recall_credible": 0.25,
+          "f1_credible": 0.29411764705882354,
+          "support_credible": 20,
+          "macro_f1": 0.5453639082751744,
+          "weighted_f1": 0.6643752951671302,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              5,
+              15
+            ],
+            [
+              9,
+              47
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              47,
+              9
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.775,
+          "precision_not_credible": 0.8169014084507042,
+          "recall_not_credible": 0.9206349206349206,
+          "f1_not_credible": 0.8656716417910447,
+          "support_not_credible": 63,
+          "precision_credible": 0.4444444444444444,
+          "recall_credible": 0.23529411764705882,
+          "f1_credible": 0.3076923076923077,
+          "support_credible": 17,
+          "macro_f1": 0.5866819747416763,
+          "weighted_f1": 0.7471010332950632,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              58
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              58,
+              5
+            ],
+            [
+              13,
+              4
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7380952380952381,
+          "precision_not_credible": 0.75,
+          "recall_not_credible": 0.967741935483871,
+          "f1_not_credible": 0.8450704225352113,
+          "support_not_credible": 31,
+          "precision_credible": 0.5,
+          "recall_credible": 0.09090909090909091,
+          "f1_credible": 0.15384615384615385,
+          "support_credible": 11,
+          "macro_f1": 0.49945828819068255,
+          "weighted_f1": 0.6640354950214105,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              30,
+              1
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.05576091259717941
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0027441130951046944
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 3.459653817117214e-05
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.019255049526691437,
+          "p_not_cred_negated": 0.031269144266843796,
+          "pred_affirmative": 1,
+          "pred_negated": 1,
+          "delta_p_not_cred": 0.012014094740152359
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.9354938268661499,
+          "p_not_cred_negated": 0.753467321395874,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": -0.18202650547027588
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.9540495872497559,
+          "p_not_cred_negated": 0.9743116497993469,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.020262062549591064
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.01447801198810339,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.0038498586509376764,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.015262511558830738,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.017342859879136086,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.002864847658202052,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.006732727400958538,
+              "pred": 1
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.9081510901451111,
+          "any_label_flip": true,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.014492993243038654,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.6226698160171509,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.9154011607170105,
+              "pred": 0
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.007250047754496336,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.16606423258781433,
+              "pred": 1
+            }
+          }
+        }
+      ]
+    },
+    "mbert": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9365079365079365,
+          "precision_not_credible": 0.9333333333333333,
+          "recall_not_credible": 0.8235294117647058,
+          "f1_not_credible": 0.875,
+          "support_not_credible": 17,
+          "precision_credible": 0.9375,
+          "recall_credible": 0.9782608695652174,
+          "f1_credible": 0.9574468085106383,
+          "support_credible": 46,
+          "macro_f1": 0.9162234042553192,
+          "weighted_f1": 0.9351992570077676,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              45,
+              1
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              14,
+              3
+            ],
+            [
+              1,
+              45
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9119718309859155,
+          "precision_not_credible": 0.8835616438356164,
+          "recall_not_credible": 0.9416058394160584,
+          "f1_not_credible": 0.911660777385159,
+          "support_not_credible": 137,
+          "precision_credible": 0.9420289855072463,
+          "recall_credible": 0.8843537414965986,
+          "f1_credible": 0.9122807017543859,
+          "support_credible": 147,
+          "macro_f1": 0.9119707395697725,
+          "weighted_f1": 0.9119816537312025,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              130,
+              17
+            ],
+            [
+              8,
+              129
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              129,
+              8
+            ],
+            [
+              17,
+              130
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9342028985507247,
+          "precision_not_credible": 0.8985270049099836,
+          "recall_not_credible": 0.9142381348875936,
+          "f1_not_credible": 0.9063144861741642,
+          "support_not_credible": 1201,
+          "precision_credible": 0.953770197486535,
+          "recall_credible": 0.9448643841707426,
+          "f1_credible": 0.9492964038418584,
+          "support_credible": 2249,
+          "macro_f1": 0.9278054450080113,
+          "weighted_f1": 0.9343337130827568,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2125,
+              124
+            ],
+            [
+              103,
+              1098
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1098,
+              103
+            ],
+            [
+              124,
+              2125
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.6382978723404256,
+          "precision_not_credible": 0.6818181818181818,
+          "recall_not_credible": 0.6,
+          "f1_not_credible": 0.6382978723404256,
+          "support_not_credible": 25,
+          "precision_credible": 0.6,
+          "recall_credible": 0.6818181818181818,
+          "f1_credible": 0.6382978723404256,
+          "support_credible": 22,
+          "macro_f1": 0.6382978723404256,
+          "weighted_f1": 0.6382978723404256,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              15,
+              7
+            ],
+            [
+              10,
+              15
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              15,
+              10
+            ],
+            [
+              7,
+              15
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5131578947368421,
+          "precision_not_credible": 0.7317073170731707,
+          "recall_not_credible": 0.5357142857142857,
+          "f1_not_credible": 0.6185567010309279,
+          "support_not_credible": 56,
+          "precision_credible": 0.2571428571428571,
+          "recall_credible": 0.45,
+          "f1_credible": 0.32727272727272727,
+          "support_credible": 20,
+          "macro_f1": 0.47291471415182756,
+          "weighted_f1": 0.5419030237261383,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              9,
+              11
+            ],
+            [
+              26,
+              30
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              30,
+              26
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7,
+          "precision_not_credible": 0.7910447761194029,
+          "recall_not_credible": 0.8412698412698413,
+          "f1_not_credible": 0.8153846153846154,
+          "support_not_credible": 63,
+          "precision_credible": 0.23076923076923078,
+          "recall_credible": 0.17647058823529413,
+          "f1_credible": 0.2,
+          "support_credible": 17,
+          "macro_f1": 0.5076923076923077,
+          "weighted_f1": 0.6846153846153846,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              3,
+              14
+            ],
+            [
+              10,
+              53
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              53,
+              10
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.6904761904761905,
+          "precision_not_credible": 0.725,
+          "recall_not_credible": 0.9354838709677419,
+          "f1_not_credible": 0.8169014084507042,
+          "support_not_credible": 31,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 11,
+          "macro_f1": 0.4084507042253521,
+          "weighted_f1": 0.6029510395707579,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              11
+            ],
+            [
+              2,
+              29
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              29,
+              2
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.00699374545365572
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.09982055425643921
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.016885528340935707,
+          "p_not_cred_negated": 0.024657422676682472,
+          "pred_affirmative": 1,
+          "pred_negated": 1,
+          "delta_p_not_cred": 0.007771894335746765
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.009958208538591862,
+          "p_not_cred_negated": 0.011709475889801979,
+          "pred_affirmative": 1,
+          "pred_negated": 1,
+          "delta_p_not_cred": 0.0017512673512101173
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.9838363528251648,
+          "p_not_cred_negated": 0.9723601341247559,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": -0.011476218700408936
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.8365308046340942,
+          "any_label_flip": true,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.15916632115840912,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.9956971406936646,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.9928481578826904,
+              "pred": 0
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.9230136871337891,
+              "pred": 0
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.9953519105911255,
+              "pred": 0
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.9665509462356567,
+          "any_label_flip": true,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.01760684885084629,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.9841578006744385,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.7449733018875122,
+              "pred": 0
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.03331664204597473,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.9719282984733582,
+              "pred": 0
+            }
+          }
+        }
+      ]
+    },
+    "xlmr": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.8888888888888888,
+          "precision_not_credible": 0.8571428571428571,
+          "recall_not_credible": 0.7058823529411765,
+          "f1_not_credible": 0.7741935483870968,
+          "support_not_credible": 17,
+          "precision_credible": 0.8979591836734694,
+          "recall_credible": 0.9565217391304348,
+          "f1_credible": 0.9263157894736842,
+          "support_credible": 46,
+          "macro_f1": 0.8502546689303905,
+          "weighted_f1": 0.8852669307677795,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              44,
+              2
+            ],
+            [
+              5,
+              12
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              12,
+              5
+            ],
+            [
+              2,
+              44
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9436619718309859,
+          "precision_not_credible": 0.935251798561151,
+          "recall_not_credible": 0.948905109489051,
+          "f1_not_credible": 0.9420289855072463,
+          "support_not_credible": 137,
+          "precision_credible": 0.9517241379310345,
+          "recall_credible": 0.9387755102040817,
+          "f1_credible": 0.9452054794520548,
+          "support_credible": 147,
+          "macro_f1": 0.9436172324796506,
+          "weighted_f1": 0.9436731566688198,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              138,
+              9
+            ],
+            [
+              7,
+              130
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              130,
+              7
+            ],
+            [
+              9,
+              138
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9426086956521739,
+          "precision_not_credible": 0.9268085106382978,
+          "recall_not_credible": 0.906744379683597,
+          "f1_not_credible": 0.9166666666666666,
+          "support_not_credible": 1201,
+          "precision_credible": 0.9507692307692308,
+          "recall_credible": 0.9617607825700312,
+          "f1_credible": 0.9562334217506632,
+          "support_credible": 2249,
+          "macro_f1": 0.936450044208665,
+          "weighted_f1": 0.9424596035315675,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2163,
+              86
+            ],
+            [
+              112,
+              1089
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1089,
+              112
+            ],
+            [
+              86,
+              2163
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5957446808510638,
+          "precision_not_credible": 0.7142857142857143,
+          "recall_not_credible": 0.4,
+          "f1_not_credible": 0.5128205128205128,
+          "support_not_credible": 25,
+          "precision_credible": 0.5454545454545454,
+          "recall_credible": 0.8181818181818182,
+          "f1_credible": 0.6545454545454545,
+          "support_credible": 22,
+          "macro_f1": 0.5836829836829837,
+          "weighted_f1": 0.5791598472449536,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              18,
+              4
+            ],
+            [
+              15,
+              10
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              10,
+              15
+            ],
+            [
+              4,
+              18
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.42105263157894735,
+          "precision_not_credible": 0.6875,
+          "recall_not_credible": 0.39285714285714285,
+          "f1_not_credible": 0.5,
+          "support_not_credible": 56,
+          "precision_credible": 0.22727272727272727,
+          "recall_credible": 0.5,
+          "f1_credible": 0.3125,
+          "support_credible": 20,
+          "macro_f1": 0.40625,
+          "weighted_f1": 0.4506578947368421,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              10,
+              10
+            ],
+            [
+              34,
+              22
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              22,
+              34
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5125,
+          "precision_not_credible": 0.8,
+          "recall_not_credible": 0.5079365079365079,
+          "f1_not_credible": 0.6213592233009708,
+          "support_not_credible": 63,
+          "precision_credible": 0.225,
+          "recall_credible": 0.5294117647058824,
+          "f1_credible": 0.3157894736842105,
+          "support_credible": 17,
+          "macro_f1": 0.46857434849259066,
+          "weighted_f1": 0.5564256515074092,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              9,
+              8
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              32,
+              31
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7142857142857143,
+          "precision_not_credible": 0.7567567567567568,
+          "recall_not_credible": 0.9032258064516129,
+          "f1_not_credible": 0.8235294117647058,
+          "support_not_credible": 31,
+          "precision_credible": 0.4,
+          "recall_credible": 0.18181818181818182,
+          "f1_credible": 0.25,
+          "support_credible": 11,
+          "macro_f1": 0.5367647058823529,
+          "weighted_f1": 0.6733193277310924,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              28
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              28,
+              3
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 3.296416252851486e-05
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.00012653623707592487
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.018266091123223305,
+          "p_not_cred_negated": 0.010378622449934483,
+          "pred_affirmative": 1,
+          "pred_negated": 1,
+          "delta_p_not_cred": -0.007887468673288822
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.0032051836606115103,
+          "p_not_cred_negated": 0.02005910314619541,
+          "pred_affirmative": 1,
+          "pred_negated": 1,
+          "delta_p_not_cred": 0.016853919252753258
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.9403116703033447,
+          "p_not_cred_negated": 0.9769675731658936,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.03665590286254883
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.001463121734559536,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.0036964109167456627,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.0022332891821861267,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.0025830434169620275,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.0030207382515072823,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.0024509974755346775,
+              "pred": 1
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.003438287414610386,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.0068387300707399845,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.00409384910017252,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.00502196466550231,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.007532136514782906,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.005683308467268944,
+              "pred": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

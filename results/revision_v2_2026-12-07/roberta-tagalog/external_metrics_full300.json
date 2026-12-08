@@ -1,0 +1,43 @@
+{
+  "positive_label": 0,
+  "label_mapping": {
+    "0": "not_credible",
+    "1": "credible"
+  },
+  "accuracy": 0.6566666666666666,
+  "precision_not_credible": 0.7035573122529645,
+  "recall_not_credible": 0.8640776699029126,
+  "f1_not_credible": 0.775599128540305,
+  "support_not_credible": 206,
+  "precision_credible": 0.40425531914893614,
+  "recall_credible": 0.20212765957446807,
+  "f1_credible": 0.2695035460992908,
+  "support_credible": 94,
+  "macro_f1": 0.5225513373197979,
+  "weighted_f1": 0.6170225127087873,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      19,
+      75
+    ],
+    [
+      28,
+      178
+    ]
+  ],
+  "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+    [
+      178,
+      28
+    ],
+    [
+      75,
+      19
+    ]
+  ],
+  "n": 300,
+  "model": "roberta-tagalog",
+  "cohort": "external_full_300",
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "fitted_temperature": 1.5830612408128164
+}

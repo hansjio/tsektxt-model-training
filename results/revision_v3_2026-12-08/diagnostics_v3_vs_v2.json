@@ -1,0 +1,1399 @@
+{
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "v2_summary": {
+    "roberta-tagalog": {
+      "negation_exact_flips_1_to_0": 0,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 0,
+      "negation_deltas": {
+        "kumpirmado": 0.012,
+        "totoo": -0.182,
+        "confirmed_en": 0.0203
+      },
+      "political_name_max_spread": 0.9081510901451111,
+      "political_name_any_flip": true,
+      "formatting_cleaned_max_diff": 0.0
+    },
+    "mbert": {
+      "negation_exact_flips_1_to_0": 0,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 0,
+      "negation_deltas": {
+        "kumpirmado": 0.0078,
+        "totoo": 0.0018,
+        "confirmed_en": -0.0115
+      },
+      "political_name_max_spread": 0.9665509462356567,
+      "political_name_any_flip": true,
+      "formatting_cleaned_max_diff": 0.0
+    },
+    "xlmr": {
+      "negation_exact_flips_1_to_0": 0,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 0,
+      "negation_deltas": {
+        "kumpirmado": -0.0079,
+        "totoo": 0.0169,
+        "confirmed_en": 0.0367
+      },
+      "political_name_max_spread": 0.003438287414610386,
+      "political_name_any_flip": false,
+      "formatting_cleaned_max_diff": 0.0
+    }
+  },
+  "v3_models": {
+    "roberta-tagalog": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9047619047619048,
+          "precision_not_credible": 0.8235294117647058,
+          "recall_not_credible": 0.8235294117647058,
+          "f1_not_credible": 0.8235294117647058,
+          "support_not_credible": 17,
+          "precision_credible": 0.9347826086956522,
+          "recall_credible": 0.9347826086956522,
+          "f1_credible": 0.9347826086956522,
+          "support_credible": 46,
+          "macro_f1": 0.879156010230179,
+          "weighted_f1": 0.9047619047619048,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              43,
+              3
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              14,
+              3
+            ],
+            [
+              3,
+              43
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9366197183098591,
+          "precision_not_credible": 0.9047619047619048,
+          "recall_not_credible": 0.9708029197080292,
+          "f1_not_credible": 0.9366197183098591,
+          "support_not_credible": 137,
+          "precision_credible": 0.9708029197080292,
+          "recall_credible": 0.9047619047619048,
+          "f1_credible": 0.9366197183098591,
+          "support_credible": 147,
+          "macro_f1": 0.9366197183098591,
+          "weighted_f1": 0.9366197183098591,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              133,
+              14
+            ],
+            [
+              4,
+              133
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              133,
+              4
+            ],
+            [
+              14,
+              133
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9426086956521739,
+          "precision_not_credible": 0.9080553295362083,
+          "recall_not_credible": 0.929225645295587,
+          "f1_not_credible": 0.9185185185185185,
+          "support_not_credible": 1201,
+          "precision_credible": 0.9617289509230077,
+          "recall_credible": 0.9497554468652735,
+          "f1_credible": 0.9557046979865772,
+          "support_credible": 2249,
+          "macro_f1": 0.9371116082525479,
+          "weighted_f1": 0.9427595960905951,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2136,
+              113
+            ],
+            [
+              85,
+              1116
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1116,
+              85
+            ],
+            [
+              113,
+              2136
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5531914893617021,
+          "precision_not_credible": 0.5434782608695652,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 0.704225352112676,
+          "support_not_credible": 25,
+          "precision_credible": 1.0,
+          "recall_credible": 0.045454545454545456,
+          "f1_credible": 0.08695652173913043,
+          "support_credible": 22,
+          "macro_f1": 0.3955909369259032,
+          "weighted_f1": 0.4152910059803781,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              21
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              25,
+              0
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7236842105263158,
+          "precision_not_credible": 0.7397260273972602,
+          "recall_not_credible": 0.9642857142857143,
+          "f1_not_credible": 0.8372093023255814,
+          "support_not_credible": 56,
+          "precision_credible": 0.3333333333333333,
+          "recall_credible": 0.05,
+          "f1_credible": 0.08695652173913043,
+          "support_credible": 20,
+          "macro_f1": 0.46208291203235596,
+          "weighted_f1": 0.6397743600659891,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              19
+            ],
+            [
+              2,
+              54
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              54,
+              2
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.775,
+          "precision_not_credible": 0.7848101265822784,
+          "recall_not_credible": 0.9841269841269841,
+          "f1_not_credible": 0.8732394366197183,
+          "support_not_credible": 63,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 17,
+          "macro_f1": 0.43661971830985913,
+          "weighted_f1": 0.6876760563380281,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              62
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              62,
+              1
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7380952380952381,
+          "precision_not_credible": 0.7380952380952381,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 0.8493150684931506,
+          "support_not_credible": 31,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 11,
+          "macro_f1": 0.4246575342465753,
+          "weighted_f1": 0.6268754076973254,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              31
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              31,
+              0
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.003378193825483322
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0011186038609594107
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.00011677620932459831
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.0009414824307896197,
+          "p_not_cred_negated": 0.9992607235908508,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.9983192682266235
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.991680920124054,
+          "p_not_cred_negated": 0.9989961981773376,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.007315278053283691
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.005918313283473253,
+          "p_not_cred_negated": 0.9991499185562134,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.9932315945625305
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.015217835083603859,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.002330527873709798,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.00717285368591547,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.017297111451625824,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.0020792768336832523,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.005342285614460707,
+              "pred": 1
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.9544626474380493,
+          "any_label_flip": true,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.46515920758247375,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.9798696041107178,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.9955582618713379,
+              "pred": 0
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.041095614433288574,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.9658907055854797,
+              "pred": 0
+            }
+          }
+        }
+      ]
+    },
+    "mbert": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.8412698412698413,
+          "precision_not_credible": 0.6666666666666666,
+          "recall_not_credible": 0.8235294117647058,
+          "f1_not_credible": 0.7368421052631579,
+          "support_not_credible": 17,
+          "precision_credible": 0.9285714285714286,
+          "recall_credible": 0.8478260869565217,
+          "f1_credible": 0.8863636363636364,
+          "support_credible": 46,
+          "macro_f1": 0.8116028708133971,
+          "weighted_f1": 0.8460165565428723,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              39,
+              7
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              14,
+              3
+            ],
+            [
+              7,
+              39
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9084507042253521,
+          "precision_not_credible": 0.8580645161290322,
+          "recall_not_credible": 0.9708029197080292,
+          "f1_not_credible": 0.910958904109589,
+          "support_not_credible": 137,
+          "precision_credible": 0.9689922480620154,
+          "recall_credible": 0.8503401360544217,
+          "f1_credible": 0.9057971014492754,
+          "support_credible": 147,
+          "macro_f1": 0.9083780027794321,
+          "weighted_f1": 0.9082871259720322,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              125,
+              22
+            ],
+            [
+              4,
+              133
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              133,
+              4
+            ],
+            [
+              22,
+              125
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9481159420289855,
+          "precision_not_credible": 0.9251247920133111,
+          "recall_not_credible": 0.925895087427144,
+          "f1_not_credible": 0.9255097794423637,
+          "support_not_credible": 1201,
+          "precision_credible": 0.9604092526690391,
+          "recall_credible": 0.9599822143174744,
+          "f1_credible": 0.9601956860128975,
+          "support_credible": 2249,
+          "macro_f1": 0.9428527327276306,
+          "weighted_f1": 0.9481209689719667,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2159,
+              90
+            ],
+            [
+              89,
+              1112
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1112,
+              89
+            ],
+            [
+              90,
+              2159
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5106382978723404,
+          "precision_not_credible": 0.5227272727272727,
+          "recall_not_credible": 0.92,
+          "f1_not_credible": 0.6666666666666666,
+          "support_not_credible": 25,
+          "precision_credible": 0.3333333333333333,
+          "recall_credible": 0.045454545454545456,
+          "f1_credible": 0.08,
+          "support_credible": 22,
+          "macro_f1": 0.3733333333333333,
+          "weighted_f1": 0.39205673758865245,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              21
+            ],
+            [
+              2,
+              23
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              23,
+              2
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.6973684210526315,
+          "precision_not_credible": 0.7538461538461538,
+          "recall_not_credible": 0.875,
+          "f1_not_credible": 0.8099173553719008,
+          "support_not_credible": 56,
+          "precision_credible": 0.36363636363636365,
+          "recall_credible": 0.2,
+          "f1_credible": 0.25806451612903225,
+          "support_credible": 20,
+          "macro_f1": 0.5339909357504665,
+          "weighted_f1": 0.6646929239921985,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              4,
+              16
+            ],
+            [
+              7,
+              49
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              49,
+              7
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7125,
+          "precision_not_credible": 0.7777777777777778,
+          "recall_not_credible": 0.8888888888888888,
+          "f1_not_credible": 0.8296296296296296,
+          "support_not_credible": 63,
+          "precision_credible": 0.125,
+          "recall_credible": 0.058823529411764705,
+          "f1_credible": 0.08,
+          "support_credible": 17,
+          "macro_f1": 0.4548148148148148,
+          "weighted_f1": 0.6703333333333333,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              16
+            ],
+            [
+              7,
+              56
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              56,
+              7
+            ],
+            [
+              16,
+              1
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7142857142857143,
+          "precision_not_credible": 0.7317073170731707,
+          "recall_not_credible": 0.967741935483871,
+          "f1_not_credible": 0.8333333333333334,
+          "support_not_credible": 31,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 11,
+          "macro_f1": 0.4166666666666667,
+          "weighted_f1": 0.6150793650793651,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              30,
+              1
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.03606133162975311
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": true,
+          "uncleaned_prob_diff": 0.618633508682251
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.0012427676701918244,
+          "p_not_cred_negated": 0.9987755417823792,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.9975327849388123
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.005902635399252176,
+          "p_not_cred_negated": 0.9987537860870361,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.9928511381149292
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.983386218547821,
+          "p_not_cred_negated": 0.9976746439933777,
+          "pred_affirmative": 0,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.01428842544555664
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.8680628538131714,
+          "any_label_flip": true,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.01231915969401598,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.8803820013999939,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.18526332080364227,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.3034363389015198,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.7972679734230042,
+              "pred": 0
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.00475543737411499,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.9915226697921753,
+              "pred": 0
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.9961249232292175,
+              "pred": 0
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.9960475564002991,
+              "pred": 0
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.9950352907180786,
+              "pred": 0
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.9962781071662903,
+              "pred": 0
+            }
+          }
+        }
+      ]
+    },
+    "xlmr": {
+      "length_bins_internal_test": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 1.0,
+          "precision_not_credible": 1.0,
+          "recall_not_credible": 1.0,
+          "f1_not_credible": 1.0,
+          "support_not_credible": 1,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "n": 1
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9047619047619048,
+          "precision_not_credible": 0.9230769230769231,
+          "recall_not_credible": 0.7058823529411765,
+          "f1_not_credible": 0.8,
+          "support_not_credible": 17,
+          "precision_credible": 0.9,
+          "recall_credible": 0.9782608695652174,
+          "f1_credible": 0.9375,
+          "support_credible": 46,
+          "macro_f1": 0.86875,
+          "weighted_f1": 0.9003968253968254,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              45,
+              1
+            ],
+            [
+              5,
+              12
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              12,
+              5
+            ],
+            [
+              1,
+              45
+            ]
+          ],
+          "n": 63
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9295774647887324,
+          "precision_not_credible": 0.903448275862069,
+          "recall_not_credible": 0.9562043795620438,
+          "f1_not_credible": 0.9290780141843972,
+          "support_not_credible": 137,
+          "precision_credible": 0.9568345323741008,
+          "recall_credible": 0.9047619047619048,
+          "f1_credible": 0.9300699300699301,
+          "support_credible": 147,
+          "macro_f1": 0.9295739721271636,
+          "weighted_f1": 0.9295914354350076,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              133,
+              14
+            ],
+            [
+              6,
+              131
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              131,
+              6
+            ],
+            [
+              14,
+              133
+            ]
+          ],
+          "n": 284
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.9449275362318841,
+          "precision_not_credible": 0.9407149084568439,
+          "recall_not_credible": 0.8984179850124896,
+          "f1_not_credible": 0.9190800681431005,
+          "support_not_credible": 1201,
+          "precision_credible": 0.9470256187581415,
+          "recall_credible": 0.9697643397065362,
+          "f1_credible": 0.9582601054481547,
+          "support_credible": 2249,
+          "macro_f1": 0.9386700867956276,
+          "weighted_f1": 0.9446209098529749,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2181,
+              68
+            ],
+            [
+              122,
+              1079
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              1079,
+              122
+            ],
+            [
+              68,
+              2181
+            ]
+          ],
+          "n": 3450
+        }
+      },
+      "length_bins_taglish_245": {
+        "under_20": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.6382978723404256,
+          "precision_not_credible": 0.6176470588235294,
+          "recall_not_credible": 0.84,
+          "f1_not_credible": 0.711864406779661,
+          "support_not_credible": 25,
+          "precision_credible": 0.6923076923076923,
+          "recall_credible": 0.4090909090909091,
+          "f1_credible": 0.5142857142857142,
+          "support_credible": 22,
+          "macro_f1": 0.6130750605326876,
+          "weighted_f1": 0.6193807634846221,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              21
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              21,
+              4
+            ],
+            [
+              13,
+              9
+            ]
+          ],
+          "n": 47
+        },
+        "20_to_39": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.5789473684210527,
+          "precision_not_credible": 0.7,
+          "recall_not_credible": 0.75,
+          "f1_not_credible": 0.7241379310344828,
+          "support_not_credible": 56,
+          "precision_credible": 0.125,
+          "recall_credible": 0.1,
+          "f1_credible": 0.1111111111111111,
+          "support_credible": 20,
+          "macro_f1": 0.4176245210727969,
+          "weighted_f1": 0.562815083686227,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              2,
+              18
+            ],
+            [
+              14,
+              42
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              42,
+              14
+            ],
+            [
+              18,
+              2
+            ]
+          ],
+          "n": 76
+        },
+        "40_to_99": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7,
+          "precision_not_credible": 0.7746478873239436,
+          "recall_not_credible": 0.873015873015873,
+          "f1_not_credible": 0.8208955223880597,
+          "support_not_credible": 63,
+          "precision_credible": 0.1111111111111111,
+          "recall_credible": 0.058823529411764705,
+          "f1_credible": 0.07692307692307693,
+          "support_credible": 17,
+          "macro_f1": 0.44890929965556836,
+          "weighted_f1": 0.662801377726751,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              1,
+              16
+            ],
+            [
+              8,
+              55
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              55,
+              8
+            ],
+            [
+              16,
+              1
+            ]
+          ],
+          "n": 80
+        },
+        "100_plus": {
+          "positive_label": 0,
+          "label_mapping": {
+            "0": "not_credible",
+            "1": "credible"
+          },
+          "accuracy": 0.7142857142857143,
+          "precision_not_credible": 0.7317073170731707,
+          "recall_not_credible": 0.967741935483871,
+          "f1_not_credible": 0.8333333333333334,
+          "support_not_credible": 31,
+          "precision_credible": 0.0,
+          "recall_credible": 0.0,
+          "f1_credible": 0.0,
+          "support_credible": 11,
+          "macro_f1": 0.4166666666666667,
+          "weighted_f1": 0.6150793650793651,
+          "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+            [
+              30,
+              1
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "n": 42
+        }
+      },
+      "formatting_stability": [
+        {
+          "case": "bold_ang",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0006921999156475067
+        },
+        {
+          "case": "extra_ws",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.0
+        },
+        {
+          "case": "quotes",
+          "cleaned_identical": true,
+          "cleaned_max_prob_diff": 0.0,
+          "uncleaned_label_flip": false,
+          "uncleaned_prob_diff": 0.010971371084451675
+        }
+      ],
+      "negation_sensitivity": [
+        {
+          "case": "kumpirmado",
+          "p_not_cred_affirmative": 0.0009491221862845123,
+          "p_not_cred_negated": 0.9990060925483704,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.998056948184967
+        },
+        {
+          "case": "totoo",
+          "p_not_cred_affirmative": 0.0008381219231523573,
+          "p_not_cred_negated": 0.9988662004470825,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.9980280995368958
+        },
+        {
+          "case": "confirmed_en",
+          "p_not_cred_affirmative": 0.377664178609848,
+          "p_not_cred_negated": 0.9989044666290283,
+          "pred_affirmative": 1,
+          "pred_negated": 0,
+          "delta_p_not_cred": 0.6212402582168579
+        }
+      ],
+      "political_name_sensitivity": [
+        {
+          "template_idx": 0,
+          "max_prob_spread": 0.0300697423517704,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.0037268679589033127,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.03283947333693504,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.003963501192629337,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.002769731217995286,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.004691497888416052,
+              "pred": 1
+            }
+          }
+        },
+        {
+          "template_idx": 1,
+          "max_prob_spread": 0.0604848638176918,
+          "any_label_flip": false,
+          "per_name": {
+            "Juan Dela Cruz": {
+              "p_not_cred": 0.0022988927084952593,
+              "pred": 1
+            },
+            "Rodrigo Duterte": {
+              "p_not_cred": 0.06229308992624283,
+              "pred": 1
+            },
+            "Leni Robredo": {
+              "p_not_cred": 0.005059342831373215,
+              "pred": 1
+            },
+            "Ferdinand Marcos Jr.": {
+              "p_not_cred": 0.0018082278547808528,
+              "pred": 1
+            },
+            "Sara Duterte": {
+              "p_not_cred": 0.008681216277182102,
+              "pred": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "v3_summary": {
+    "roberta-tagalog": {
+      "negation_exact_flips_1_to_0": 2,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 2,
+      "negation_deltas": {
+        "kumpirmado": 0.9983,
+        "totoo": 0.0073,
+        "confirmed_en": 0.9932
+      },
+      "political_name_max_spread": 0.9544626474380493,
+      "political_name_any_flip": true,
+      "formatting_cleaned_max_diff": 0.0
+    },
+    "mbert": {
+      "negation_exact_flips_1_to_0": 2,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 2,
+      "negation_deltas": {
+        "kumpirmado": 0.9975,
+        "totoo": 0.9929,
+        "confirmed_en": 0.0143
+      },
+      "political_name_max_spread": 0.8680628538131714,
+      "political_name_any_flip": true,
+      "formatting_cleaned_max_diff": 0.0
+    },
+    "xlmr": {
+      "negation_exact_flips_1_to_0": 3,
+      "negation_total_cases": 3,
+      "negation_positive_delta_gt_0.10": 3,
+      "negation_deltas": {
+        "kumpirmado": 0.9981,
+        "totoo": 0.998,
+        "confirmed_en": 0.6212
+      },
+      "political_name_max_spread": 0.0604848638176918,
+      "political_name_any_flip": false,
+      "formatting_cleaned_max_diff": 0.0
+    }
+  },
+  "ablation_summaries": {
+    "ablation_v3_neg_only": {
+      "roberta-tagalog": {
+        "negation_exact_flips_1_to_0": 2,
+        "negation_total_cases": 3,
+        "negation_positive_delta_gt_0.10": 2,
+        "negation_deltas": {
+          "kumpirmado": 0.9996,
+          "totoo": 0.0007,
+          "confirmed_en": 0.9515
+        },
+        "political_name_max_spread": 0.9782066345214844,
+        "political_name_any_flip": true,
+        "formatting_cleaned_max_diff": 0.0
+      },
+      "mbert": {
+        "negation_exact_flips_1_to_0": 2,
+        "negation_total_cases": 3,
+        "negation_positive_delta_gt_0.10": 2,
+        "negation_deltas": {
+          "kumpirmado": 0.9986,
+          "totoo": 0.9985,
+          "confirmed_en": 0.0085
+        },
+        "political_name_max_spread": 0.9924740195274353,
+        "political_name_any_flip": true,
+        "formatting_cleaned_max_diff": 0.0
+      },
+      "xlmr": {
+        "negation_exact_flips_1_to_0": 3,
+        "negation_total_cases": 3,
+        "negation_positive_delta_gt_0.10": 3,
+        "negation_deltas": {
+          "kumpirmado": 0.9939,
+          "totoo": 0.9952,
+          "confirmed_en": 0.9809
+        },
+        "political_name_max_spread": 0.027153251692652702,
+        "political_name_any_flip": false,
+        "formatting_cleaned_max_diff": 0.0
+      }
+    }
+  }
+}

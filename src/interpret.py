@@ -31,7 +31,7 @@ What is attributed
 
 IG explains what the MODEL relies on, not what is true: labels follow the source, models are single-seed.
 """
-import argparse, bisect, json, re, sys, time
+import argparse, bisect, json, os, re, sys, time
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -57,8 +57,20 @@ NOTES = [
 def model_path(name, overrides=None):
     if overrides and name in overrides:
         return str(overrides[name])
-    local = ROOT / "models" / name
-    return str(local) if local.exists() else f"{CFG['hub']['user']}/{CFG['hub']['repo_names'][name]}"
+    env_dir = os.environ.get("TSEKTXT_MODELS_DIR")
+    candidates = [
+        Path(env_dir) / name if env_dir else None,
+        ROOT / "models" / "revision_v2_2026-12-07" / name,
+        ROOT / "models" / name,
+        ROOT.parent / "models" / name,
+    ]
+    # When vendored inside tsektxt-app/backend/vendor, also locate sibling tsektxt-model-training/models/revision_v2_2026-12-07
+    if len(ROOT.parents) >= 3:
+        candidates.append(ROOT.parents[2] / "tsektxt-model-training" / "models" / "revision_v2_2026-12-07" / name)
+    for local in candidates:
+        if local and local.exists():
+            return str(local)
+    return f"{CFG['hub']['user']}/{CFG['hub']['repo_names'][name]}"
 
 
 def load(name, overrides=None):

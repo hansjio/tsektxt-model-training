@@ -1,0 +1,48 @@
+{
+  "positive_label": 0,
+  "label_mapping": {
+    "0": "not_credible",
+    "1": "credible"
+  },
+  "accuracy": 0.9296998420221169,
+  "precision_not_credible": 0.8853503184713376,
+  "recall_not_credible": 0.922566371681416,
+  "f1_not_credible": 0.9035752979414952,
+  "support_not_credible": 1356,
+  "precision_credible": 0.9559748427672956,
+  "recall_credible": 0.9336609336609336,
+  "f1_credible": 0.944686140459913,
+  "support_credible": 2442,
+  "macro_f1": 0.924130719200704,
+  "weighted_f1": 0.9300083357061019,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      2280,
+      162
+    ],
+    [
+      105,
+      1251
+    ]
+  ],
+  "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+    [
+      1251,
+      105
+    ],
+    [
+      162,
+      2280
+    ]
+  ],
+  "n": 3798,
+  "model": "baseline-tfidf-v2",
+  "selected_variant": "trigram_128w",
+  "ngram_range": [
+    1,
+    3
+  ],
+  "max_words": 128,
+  "cleaner_version": "v2.0.0-rev2026-12-07",
+  "truncation_rate_test": 0.844391785150079
+}

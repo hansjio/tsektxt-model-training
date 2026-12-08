@@ -1,0 +1,43 @@
+{
+  "positive_label": 0,
+  "label_mapping": {
+    "0": "not_credible",
+    "1": "credible"
+  },
+  "accuracy": 0.5510204081632653,
+  "precision_not_credible": 0.7372262773722628,
+  "recall_not_credible": 0.5771428571428572,
+  "f1_not_credible": 0.6474358974358975,
+  "support_not_credible": 175,
+  "precision_credible": 0.3148148148148148,
+  "recall_credible": 0.4857142857142857,
+  "f1_credible": 0.38202247191011235,
+  "support_credible": 70,
+  "macro_f1": 0.5147291846730049,
+  "weighted_f1": 0.571603490142816,
+  "confusion_matrix_[[tn,fp],[fn,tp]]_pos=not_credible": [
+    [
+      34,
+      36
+    ],
+    [
+      74,
+      101
+    ]
+  ],
+  "confusion_matrix_[[tp,fn],[fp,tn]]_not_credible_first": [
+    [
+      101,
+      74
+    ],
+    [
+      36,
+      34
+    ]
+  ],
+  "n": 245,
+  "model": "xlmr",
+  "cohort": "external_taglish_245",
+  "max_length": 128,
+  "seed": 42
+}

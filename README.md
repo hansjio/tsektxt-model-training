@@ -3,7 +3,7 @@
 Corpus audit, `v2` / `v3` fine-tuning, temperature scaling, external `Taglish-245` calibration, Phrase Integrated Gradients (IG), and manuscript figure/table generation for **TsekTxt** — evaluating **RoBERTa-Tagalog**, **mBERT**, and **XLM-RoBERTa** on Tagalog and Taglish credibility assessment.
 
 - **Sibling repositories (expected side by side under the same parent directory, e.g., `E:\repos\`):**
-  - [`tsektxt-thesis`](https://github.com/hansjio/tsektxt-thesis) — IEEE manuscript (`REVISED_MANUSCRIPT_V2.md`, `outputs/TsekTxt_Manuscript_V2.docx`), Colab guides, and shared [`HANDOFF.md`](https://github.com/hansjio/tsektxt-thesis/blob/main/docs/HANDOFF.md)
+  - `tsektxt-thesis` (private) — IEEE manuscript, Colab guides, and project notes. The paper is available on request.
   - [`tsektxt-app`](https://github.com/hansjio/tsektxt-app) — FastAPI + Next.js live demo backed by pinned `v2` checkpoints
 
 ---
@@ -13,6 +13,7 @@ Corpus audit, `v2` / `v3` fine-tuning, temperature scaling, external `Taglish-24
 - **Random seed:** `42`
 - **Maximum sequence length:** `128` subword tokens
 - **Label encoding (`positive_label: 0`):** `0` = *not credible* (positive detection target for precision/recall/F1), `1` = *credible*
+- **External test set labels (`Taglish-245`):** human-labelled. Two team members independently labelled all 300 posts (96.7% agreement, Cohen's κ = 0.9246), then settled disagreements against evidence. The 245 Taglish posts form the main external test set, and the reported v2 Taglish results use these final labels.
 - **Revision v2 Pinned Hugging Face Checkpoints:**
   - `roberta-tagalog` (`jcblaise/roberta-tagalog-base`): [`hansjio/tsektxt-roberta-tagalog`](https://huggingface.co/hansjio/tsektxt-roberta-tagalog) @ `b0ae851645fa55bdaea983d9cdca2a3e1c80660e`
   - `mbert` (`bert-base-multilingual-cased`): [`hansjio/tsektxt-mbert`](https://huggingface.co/hansjio/tsektxt-mbert) @ `f9b77fe071f908e89066148e25f35e9a2b38174e`
@@ -82,10 +83,10 @@ python revision/check_primary_audit.py
   python src/baseline_v2.py
   ```
 - **Transformer training, temperature scaling, external eval, & Phrase IG (Colab T4):**
-  - Follow [`COLAB_RUN_GUIDE.md`](https://github.com/hansjio/tsektxt-thesis/blob/main/revision/COLAB_RUN_GUIDE.md) using `notebooks/colab_revision_v2.ipynb` (and `notebooks/colab_cell7_resume.ipynb` if resuming Cell 7).
+  - Run `notebooks/colab_revision_v2.ipynb` (and `notebooks/colab_cell7_resume.ipynb` if resuming Cell 7).
   - Underlying modules live in `src/train_v2.py`, `src/calibrate.py`, `src/evaluate_v2.py`, `src/diagnostics_v2.py`, `src/interpret.py`, `src/interpret_phrases.py`, `src/text_cleaner.py`, `src/entity_mentions.py`, and `src/eval_metrics.py`.
 - **v3 counterfactual entity/stylistic de-biasing pilot (Colab T4):**
-  - Build bundle locally with `python revision/build_colab_v3_bundle.py`, then run `notebooks/colab_revision_v3.ipynb` per [`COLAB_V3_RUN_GUIDE.md`](https://github.com/hansjio/tsektxt-thesis/blob/main/revision/COLAB_V3_RUN_GUIDE.md) (`src/v3_augment.py`, `src/train_v3.py`, `src/evaluate_v3.py`).
+  - Build bundle locally with `python revision/build_colab_v3_bundle.py`, then run `notebooks/colab_revision_v3.ipynb` (`src/v3_augment.py`, `src/train_v3.py`, `src/evaluate_v3.py`).
 
 ### 3. Calibration Audit, Stage 7 Reports, Figures, App Sync, & Manuscript Export
 

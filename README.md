@@ -2,6 +2,8 @@
 
 Corpus audit, `v2` / `v3` fine-tuning, temperature scaling, external `Taglish-245` calibration, Phrase Integrated Gradients (IG), and manuscript figure/table generation for **TsekTxt** — evaluating **RoBERTa-Tagalog**, **mBERT**, and **XLM-RoBERTa** on Tagalog and Taglish credibility assessment.
 
+4-person undergraduate thesis; I was the technical lead.
+
 - **Sibling repositories (expected side by side under the same parent directory, e.g., `E:\repos\`):**
   - `tsektxt-thesis` (private) — IEEE manuscript, Colab guides, and project notes. The paper is available on request.
   - [`tsektxt-app`](https://github.com/hansjio/tsektxt-app) — FastAPI + Next.js live demo backed by pinned `v2` checkpoints
